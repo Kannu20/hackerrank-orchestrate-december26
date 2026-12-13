@@ -1,0 +1,243 @@
+{
+ "case_id": "case_115",
+ "request": {
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "question": "Which additional spend can we actually use for net fulfilled featured Apple units before the next operating cutoff? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_115"
+   },
+   "result": [
+    {
+     "scope_id": "scope_704",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_705",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_704",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1391"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_705",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1392"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_704",
+     "spend": 801.44,
+     "outcomes": 128,
+     "primary": 128,
+     "secondary": 1.96,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_705",
+     "spend": 801.44,
+     "outcomes": 80,
+     "primary": 80,
+     "secondary": 2.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_704",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_115",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_704"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 128,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 1.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_705"
+    },
+    "spend_usd": 801.44,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 80,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_115",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_704",
+    "detail": "Eligible Twin Cities instagram_feed iPadOS placement; cap none."
+   },
+   {
+    "source_id": "scope_705",
+    "detail": "Eligible Chicago instagram_feed Android placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_154",
+    "detail": "ad_09 limit $125 effective 2026-12-11: Provisional allocation before review of eligible SKU units with a holiday pickup promise."
+   },
+   {
+    "source_id": "ad-limit_155",
+    "detail": "ad_09 limit $125 effective 2026-12-16: Updated operations approval for eligible SKU units with a holiday pickup promise. Availabi"
+   },
+   {
+    "source_id": "ad-limit_156",
+    "detail": "ad_09 limit $125 effective 2026-12-21: Next release for eligible SKU units with a holiday pickup promise."
+   },
+   {
+    "source_id": "delivery_1391",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-04: $801.44 spend, 47,949 impressions, 1340 clicks."
+   },
+   {
+    "source_id": "outcome-report_2930",
+    "detail": "Twin Cities ad_09: 128 qualifying outcomes reported 2026-12-09."
+   },
+   {
+    "source_id": "secondary-report_1460",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 8 of 408 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2932",
+    "detail": "Chicago ad_11: 80 qualifying outcomes reported 2026-12-09."
+   },
+   {
+    "source_id": "secondary-report_1461",
+    "detail": "Chicago ad_11 late_gift_fulfillment_rate: 14 of 553 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_09 in Twin Cities (128 outcomes, 1.96% late gift fulfillment rate)."
+ }
+}

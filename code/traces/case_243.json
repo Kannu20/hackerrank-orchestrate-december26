@@ -1,0 +1,280 @@
+{
+ "case_id": "case_243",
+ "request": {
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_243"
+   },
+   "result": [
+    {
+     "scope_id": "scope_447",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_448",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_447",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_994",
+    "delivery_995"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_448",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_996"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_447",
+     "spend": 969.72,
+     "outcomes": 192,
+     "primary": 7094.28,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_448",
+     "spend": 1212.12,
+     "outcomes": 264,
+     "primary": 9875.88,
+     "secondary": 7.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_447",
+     "spend": 969.72,
+     "outcomes": 132,
+     "primary": 4574.28,
+     "secondary": 6.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_447",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1273,
+    "output_tokens": 220,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_123",
+      "element": "ad_copy",
+      "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+      "proposed_change": "Maintain the current copy highlighting the Bose Sport Open Earbuds in the Coastal Collection.",
+      "reason": "Ad 123 successfully meets the return rate cap of 8.0% while generating $7,094.28 in net contribution compared to $4,574.28 for ad_124.",
+      "source_id": "ad_123"
+     },
+     "proposed_test": null,
+     "rationale": "We funded $155 to ad_123 because it generated $7,094.28 in net contribution with an 8.0% return rate that meets our cap. The alternative, ad_124, was rejected as it produced a lower net contribution of $4,574.28."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_243",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "value": 7094.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_447"
+    },
+    "spend_usd": 969.72,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "net_value",
+     "value": 4574.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "ad_copy",
+    "reference": "Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.",
+    "proposed_change": "Maintain the current copy highlighting the Bose Sport Open Earbuds in the Coastal Collection.",
+    "reason": "Ad 123 successfully meets the return rate cap of 8.0% while generating $7,094.28 in net contribution compared to $4,574.28 for ad_124.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_243",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_447",
+    "detail": "Eligible New York instagram_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_994",
+    "detail": "ad_123 ran in New York on 2026-06-01: $969.72 spend, 93,455 impressions, 1948 clicks."
+   },
+   {
+    "source_id": "outcome-report_2043",
+    "detail": "New York ad_123: 192 qualifying outcomes reported 2026-06-09."
+   },
+   {
+    "source_id": "secondary-report_1063",
+    "detail": "New York ad_123 coastal_collection_return_rate: 46 of 575 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2045",
+    "detail": "New York ad_124: 132 qualifying outcomes reported 2026-06-09."
+   },
+   {
+    "source_id": "secondary-report_1064",
+    "detail": "New York ad_124 coastal_collection_return_rate: 27 of 450 over 7 days."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative of ad_123"
+   }
+  ],
+  "rationale": "We funded $155 to ad_123 because it generated $7,094.28 in net contribution with an 8.0% return rate that meets our cap. The alternative, ad_124, was rejected as it produced a lower net contribution of $4,574.28."
+ }
+}

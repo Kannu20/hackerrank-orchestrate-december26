@@ -1,0 +1,382 @@
+{
+ "case_id": "case_222",
+ "request": {
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "question": "Review the A/B report for net contribution from retained eligible playsets. Can the team apply the proposed creative edit in Northeast before the next flight? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_222"
+   },
+   "result": [
+    {
+     "scope_id": "scope_171",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_172",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_171",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_590",
+    "delivery_591"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_172",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_592"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_159",
+     "scope": "scope_171",
+     "spend": 742.62,
+     "outcomes": 138,
+     "primary": 2845.38,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "pending"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_171",
+     "spend": 742.62,
+     "outcomes": 84,
+     "primary": 1441.38,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_172",
+     "spend": 631.26,
+     "outcomes": 168,
+     "primary": 3736.74,
+     "secondary": 6.98,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_171",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_222"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1790,
+    "output_tokens": 262,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_50",
+      "element": "primary copy",
+      "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_50"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_50 primary copy",
+       "ad_50 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version raises net contribution per dollar and late gift delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $125 to ad_50 in Northeast ($1,441.38 net, 7.14% late gift delivery rate). ad_159 in Northeast ranks higher on the primary metric but has a pending secondary result."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_222",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_159",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "spend_usd": 742.62,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "net_value",
+     "value": 2845.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_171"
+    },
+    "spend_usd": 742.62,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "net_value",
+     "value": 1441.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "primary copy",
+    "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_222",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_50"
+      ],
+      "delivery_ids": [
+       "delivery_590"
+      ],
+      "spend_usd": 742.62,
+      "qualifying_outcomes": 84,
+      "cost_per_outcome_usd": 8.84,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.14,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_159"
+      ],
+      "delivery_ids": [
+       "delivery_591"
+      ],
+      "spend_usd": 742.62,
+      "qualifying_outcomes": 138,
+      "cost_per_outcome_usd": 5.38,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ],
+    "finding": "arm_01 (ad_50) spent $742.62 for 84 qualifying outcomes ($8.84 each); late_gift_delivery_rate 7.14% meets the <= 8% limit. arm_02 (ad_159) spent $742.62 for 138 qualifying outcomes ($5.38 each); late_gift_delivery_rate is pending. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_50 primary copy",
+     "ad_50 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version raises net contribution per dollar and late gift delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_222",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_171",
+    "detail": "Eligible Northeast instagram_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_590",
+    "detail": "ad_50 ran in Northeast on 2026-12-05: $742.62 spend, 41,467 impressions, 1472 clicks."
+   },
+   {
+    "source_id": "outcome-report_1238",
+    "detail": "Northeast ad_159: 138 qualifying outcomes reported 2026-12-15."
+   },
+   {
+    "source_id": "secondary-report_682",
+    "detail": "Northeast ad_159 late_gift_delivery_rate pending; expected 2026-12-23."
+   },
+   {
+    "source_id": "outcome-report_1236",
+    "detail": "Northeast ad_50: 84 qualifying outcomes reported 2026-12-15."
+   },
+   {
+    "source_id": "secondary-report_681",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 18 of 252 over 3 days."
+   },
+   {
+    "source_id": "ab-test_222",
+    "detail": "Completed comparison reported 2026-12-17: Added an opening line to the existing ad copy."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative for ad_50: media/barnes-and-noble/calico-critters-cozy-cottage-1540755104503237.mp4; CTA 'Shop now'."
+   }
+  ],
+  "rationale": "Fund $125 to ad_50 in Northeast ($1,441.38 net, 7.14% late gift delivery rate). ad_159 in Northeast ranks higher on the primary metric but has a pending secondary result."
+ }
+}

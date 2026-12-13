@@ -1,0 +1,302 @@
+{
+ "case_id": "case_364",
+ "request": {
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for net contribution from retained Coastal Collection orders? Use delivery_2207 as the reference extract for this review. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_364"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1257",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1258",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_1259",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1257",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_2207"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1258",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_2204",
+    "delivery_2205"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1259",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_2206"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1257",
+     "spend": 1084.44,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_1258",
+     "spend": 1148.28,
+     "outcomes": 266,
+     "primary": 10023.72,
+     "secondary": 4.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1258",
+     "spend": 1148.28,
+     "outcomes": 210,
+     "primary": 7671.72,
+     "secondary": 6.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1259",
+     "spend": 1352.4,
+     "outcomes": 406,
+     "primary": 15699.6,
+     "secondary": 5.61,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1258",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1644,
+    "output_tokens": 127,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "delivery_2207 is not a usable benchmark because its scope is not an eligible audience, it reports no retained eligible coastal collection order outcomes, and its export covers a partial window. We funded $155 to ad_123 in New York, which generated $10,023.72 net value with a 4.55% return rate, outperforming ad_124's $7,671.72 net value and 6.35% return rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_364",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 266,
+    "primary": {
+     "name": "net_value",
+     "value": 10023.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1258"
+    },
+    "spend_usd": 1148.28,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "net_value",
+     "value": 7671.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_364",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_1258",
+    "detail": "Eligible New York facebook_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_2204",
+    "detail": "ad_123 ran in New York on 2026-06-10: $1,148.28 spend, 86,590 impressions, 2226 clicks."
+   },
+   {
+    "source_id": "outcome-report_4637",
+    "detail": "delivery_2207 landing_engaged_session: 728 (Engaged sessions. The final day is a partial export. Reporting window 2026-05-14 through 2026-05-20.)"
+   },
+   {
+    "source_id": "outcome-report_4638",
+    "detail": "delivery_2207 landing_page_session: 13566 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2207",
+    "detail": "Reference extract: ad_123 (Bose, campaign) in scope_1257 on 2026-05-20, 101,402 impressions, 2,842 clicks, $1,084.44 spend."
+   },
+   {
+    "source_id": "outcome-report_4631",
+    "detail": "New York ad_123: 266 qualifying outcomes reported 2026-06-18."
+   },
+   {
+    "source_id": "secondary-report_2236",
+    "detail": "New York ad_123 coastal_collection_return_rate: 25 of 550 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4633",
+    "detail": "New York ad_124: 210 qualifying outcomes reported 2026-06-18."
+   },
+   {
+    "source_id": "secondary-report_2237",
+    "detail": "New York ad_124 coastal_collection_return_rate: 40 of 630 over 7 days."
+   }
+  ],
+  "rationale": "delivery_2207 is not a usable benchmark: its scope scope_1257 (Audio shoppers comparing available Coastal Collection colors) is not an eligible audience for this request; it reports no retained_eligible_coastal_collection_order outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. delivery_2207 is not a usable benchmark because its scope is not an eligible audience, it reports no retained eligible coastal collection order outcomes, and its export covers a partial window. We funded $155 to ad_123 in New York, which generated $10,023.72 net value with a 4.55% return rate, outperforming ad_124's $7,671.72 net value and 6.35% return rate."
+ }
+}

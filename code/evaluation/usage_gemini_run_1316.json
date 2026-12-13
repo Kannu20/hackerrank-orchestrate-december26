@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "calls": 96,
+ "cache_hits": 0,
+ "failed_calls": 30,
+ "input_tokens": 160428,
+ "output_tokens": 26927,
+ "fallback_cases": 229,
+ "refined_cases": 96,
+ "rejected_outputs": 0,
+ "skipped_cases": 175,
+ "price_in_per_m": 0.3,
+ "price_out_per_m": 2.5,
+ "model_versions": {
+  "gemini-3.5-flash-lite": 96
+ },
+ "rationale_rejected": 11,
+ "error_codes": {
+  "HTTP 429": 30
+ },
+ "wall_seconds": 1425.6,
+ "requests_in_run": 500,
+ "mode": "live"
+}

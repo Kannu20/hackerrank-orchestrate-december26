@@ -1,0 +1,359 @@
+{
+ "case_id": "case_123",
+ "request": {
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_123"
+   },
+   "result": [
+    {
+     "scope_id": "scope_217",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_218",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_217",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    "delivery_660",
+    "delivery_661"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_218",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    "delivery_662"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_218",
+     "spend": 515.16,
+     "outcomes": 192,
+     "primary": 2.68,
+     "secondary": 6.93,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_217",
+     "spend": 606.06,
+     "outcomes": 78,
+     "primary": 7.77,
+     "secondary": 6.6,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_176",
+     "scope": "scope_217",
+     "spend": 606.06,
+     "outcomes": 162,
+     "primary": 3.74,
+     "secondary": 7.5,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_176",
+     "scope": "scope_217",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_123"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1600,
+    "output_tokens": 426,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_176",
+      "element": "The CTA changed from no label to “Learn More”",
+      "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "proposed_change": "Include the introductory line alongside the Learn More CTA on relevant placements.",
+      "reason": "Adding the introductory line and CTA successfully drove 162 fulfilled paid featured-drink orders at a cost of $3.74 each while maintaining a 7.5% paid pickup cancellation rate.",
+      "source_id": "ab-test_123"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_176",
+       "ad_102"
+      ],
+      "varied": [
+       "The CTA changed from no label to “Learn More”"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be lower, and secondary limit paid_pickup_cancellation_rate <= 8%."
+     },
+     "rationale": "We funded $135 to ad_176 in Los Angeles, which achieved 162 fulfilled paid featured-drink orders at $3.74 per outcome and a 7.5% paid pickup cancellation rate that meets the <= 8% limit. The rejected option ad_102 delivered only 78 outcomes at a higher cost of $7.77 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_123",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_176",
+    "scope": {
+     "scope_id": "scope_217"
+    },
+    "spend_usd": 606.06,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.5,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_176",
+    "element": "The CTA changed from no label to “Learn More”",
+    "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "proposed_change": "Include the introductory line alongside the Learn More CTA on relevant placements.",
+    "reason": "Adding the introductory line and CTA successfully drove 162 fulfilled paid featured-drink orders at a cost of $3.74 each while maintaining a 7.5% paid pickup cancellation rate.",
+    "source_id": "ab-test_123"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_123",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The CTA changed from no label to “Learn More”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_102"
+      ],
+      "delivery_ids": [
+       "delivery_660"
+      ],
+      "spend_usd": 606.06,
+      "qualifying_outcomes": 78,
+      "cost_per_outcome_usd": 7.77,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.6,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_176"
+      ],
+      "delivery_ids": [
+       "delivery_661"
+      ],
+      "spend_usd": 606.06,
+      "qualifying_outcomes": 162,
+      "cost_per_outcome_usd": 3.74,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.5,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_102) spent $606.06 for 78 qualifying outcomes ($7.77 each); paid_pickup_cancellation_rate 6.6% meets the <= 8% limit. arm_02 (ad_176) spent $606.06 for 162 qualifying outcomes ($3.74 each); paid_pickup_cancellation_rate 7.5% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_123",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_217",
+    "detail": "Eligible Los Angeles instagram_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_661",
+    "detail": "ad_176 ran in Los Angeles on 2026-07-12: $606.06 spend, 39,277 impressions, 1566 clicks."
+   },
+   {
+    "source_id": "outcome-report_1376",
+    "detail": "Los Angeles ad_102: 78 qualifying outcomes reported 2026-07-15."
+   },
+   {
+    "source_id": "secondary-report_755",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 28 of 424 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1378",
+    "detail": "Los Angeles ad_176: 162 qualifying outcomes reported 2026-07-15."
+   },
+   {
+    "source_id": "secondary-report_756",
+    "detail": "Los Angeles ad_176 paid_pickup_cancellation_rate: 36 of 480 over 3 days."
+   },
+   {
+    "source_id": "ab-test_123",
+    "detail": "Completed comparison reported 2026-07-21: The CTA changed from no label to “Learn More”."
+   }
+  ],
+  "rationale": "We funded $135 to ad_176 in Los Angeles, which achieved 162 fulfilled paid featured-drink orders at $3.74 per outcome and a 7.5% paid pickup cancellation rate that meets the <= 8% limit. The rejected option ad_102 delivered only 78 outcomes at a higher cost of $7.77 per outcome."
+ }
+}

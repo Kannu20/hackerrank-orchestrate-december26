@@ -1,0 +1,306 @@
+{
+ "case_id": "case_377",
+ "request": {
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "question": "Can we use Dunkin’ to set an engagement target for the next creative test? Which client spend still makes sense for first fulfilled orders? Use delivery_2218 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_377"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1266",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1267",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1266",
+    "as_of": "2026-06-06"
+   },
+   "result": [
+    "delivery_2215",
+    "delivery_2216"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1267",
+    "as_of": "2026-06-06"
+   },
+   "result": [
+    "delivery_2217"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1266",
+     "spend": 1414.72,
+     "outcomes": 256,
+     "primary": 5.53,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_1267",
+     "spend": 1666.08,
+     "outcomes": 480,
+     "primary": 3.47,
+     "secondary": 7.87,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1266",
+     "spend": 1414.72,
+     "outcomes": 320,
+     "primary": 4.42,
+     "secondary": 6.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "scope": "scope_1266",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1651,
+    "output_tokens": 286,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_13",
+      "element": "ad_copy",
+      "reference": "Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.",
+      "proposed_change": "Incorporate a specific bundle offer similar to the peer ad copy.",
+      "reason": "Dunkin's creative includes a distinct $6 breakfast deal that drove 808 clicks.",
+      "source_id": "delivery_2218"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_12",
+       "ad_13"
+      ],
+      "varied": [
+       "media_path"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope"
+      ],
+      "decision_rule": "Select the variant with lower cost per outcome while seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "delivery_2218 is not a usable benchmark: it is a peer (Dunkin’) delivery, not this client's. Fund $130 to ad_13 in Seattle ($4.42 per outcome, 6.52% seven day uninstall rate) rather than ad_12 ($5.53 per outcome, 7.69% seven day uninstall rate)."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_377",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1266"
+    },
+    "spend_usd": 1414.72,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "ad_copy",
+    "reference": "Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Dunkin'.",
+    "proposed_change": "Incorporate a specific bundle offer similar to the peer ad copy.",
+    "reason": "Dunkin's creative includes a distinct $6 breakfast deal that drove 808 clicks.",
+    "source_id": "delivery_2218"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_377",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-06."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_1266",
+    "detail": "Eligible Seattle facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_2215",
+    "detail": "ad_13 ran in Seattle on 2026-05-26: $1,414.72 spend, 127,728 impressions, 1888 clicks."
+   },
+   {
+    "source_id": "outcome-report_4661",
+    "detail": "delivery_2218 engagement_interaction: 1296 (All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26.)"
+   },
+   {
+    "source_id": "outcome-report_4662",
+    "detail": "delivery_2218 first_fulfilled_attributed_app_order: 80 (Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.)"
+   },
+   {
+    "source_id": "delivery_2218",
+    "detail": "Reference extract: ad_17 (Dunkin’, peer) in scope_1265 on 2026-05-26, 37,016 impressions, 808 clicks, $555.20 spend."
+   },
+   {
+    "source_id": "outcome-report_4657",
+    "detail": "Seattle ad_12: 256 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_2246",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 60 of 780 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4655",
+    "detail": "Seattle ad_13: 320 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_2245",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 39 of 598 over 7 days."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Creative for ad_13: media/starbucks/scheduled-pickup-1094349916323568.mp4; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "delivery_2218 is not a usable benchmark: it is a peer (Dunkin’) delivery, not this client's. Fund $130 to ad_13 in Seattle ($4.42 per outcome, 6.52% seven day uninstall rate) rather than ad_12 ($5.53 per outcome, 7.69% seven day uninstall rate)."
+ }
+}

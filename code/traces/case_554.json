@@ -1,0 +1,242 @@
+{
+ "case_id": "case_554",
+ "request": {
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "question": "The client asks why starter projects created and the final result disagree. Where should the next $145 go? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_554"
+   },
+   "result": [
+    {
+     "scope_id": "scope_617",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_618",
+     "region": "Singapore",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_617",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    "delivery_1254",
+    "delivery_1255"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_618",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    "delivery_1256"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_617",
+     "spend": 689.76,
+     "outcomes": 96,
+     "primary": 7.18,
+     "secondary": 7.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_618",
+     "spend": 689.76,
+     "outcomes": 276,
+     "primary": 2.5,
+     "secondary": 7.58,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_617",
+     "spend": 689.76,
+     "outcomes": 144,
+     "primary": 4.79,
+     "secondary": 7.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "scope": "scope_617",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_554",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "spend_usd": 689.76,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_617"
+    },
+    "spend_usd": 689.76,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_554",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_617",
+    "detail": "Eligible Northeast instagram_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1255",
+    "detail": "ad_114 ran in Northeast on 2025-05-31: $689.76 spend, 71,553 impressions, 2128 clicks."
+   },
+   {
+    "source_id": "outcome-report_2633",
+    "detail": "Northeast ad_113: 96 qualifying outcomes reported 2025-06-10."
+   },
+   {
+    "source_id": "secondary-report_1323",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 63 of 864 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2632",
+    "detail": "Northeast ad_114: 144 qualifying outcomes reported 2025-06-04."
+   },
+   {
+    "source_id": "secondary-report_1324",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 84 of 1200 over 3 days."
+   }
+  ],
+  "rationale": "Fund $145 to ad_114 in Northeast ($4.79 per outcome, 7.0% post publish verification failure rate)."
+ }
+}

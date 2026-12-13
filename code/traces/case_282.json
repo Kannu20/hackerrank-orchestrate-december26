@@ -1,0 +1,297 @@
+{
+ "case_id": "case_282",
+ "request": {
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "question": "Mumbai asks which DailyObjects ad supports the stronger net contribution after offer credits and media. Compare the two signed reservations with the return ceiling and leave the money open if neither has positive value. Credit only paid and fulfilled eligible Stack Leatherette orders still kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": "150",
+  "objective": "net_value",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.65",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_282"
+   },
+   "result": [
+    {
+     "scope_id": "scope_471",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_472",
+     "region": "Dubai",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_471",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_1031",
+    "delivery_1032"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_472",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_1033"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_471",
+     "spend": 904.12,
+     "outcomes": 196,
+     "primary": 21.2,
+     "secondary": 7.63,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_472",
+     "spend": 904.12,
+     "outcomes": 231,
+     "primary": null,
+     "secondary": 7.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_471",
+     "spend": 904.12,
+     "outcomes": 154,
+     "primary": 68.75,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_34",
+     "scope": "scope_471",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1632,
+    "output_tokens": 279,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_34",
+      "element": "media_path",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+      "proposed_change": "Maintain single-image focus showing finish detail",
+      "reason": "Ad_34 meets the return limit with 7.25% eligible case return rate and yields $68.75 net value.",
+      "source_id": "ad_34"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_33",
+       "ad_34"
+      ],
+      "varied": [
+       "media_path"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "budget_usd"
+      ],
+      "decision_rule": "Select ad variant with higher net contribution provided eligible_case_return_rate <= 10%"
+     },
+     "rationale": "Fund $150 to ad_34 in Mumbai as it supports a confirmed net contribution of $68.75 while maintaining a 7.25% eligible case return rate. Ad_33 was rejected due to a lower net contribution of $21.2. Both ads meet the secondary limit of an eligible case return rate <= 10%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_282",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "net_value",
+     "value": 21.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_471"
+    },
+    "spend_usd": 904.12,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 68.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_34",
+    "element": "media_path",
+    "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "proposed_change": "Maintain single-image focus showing finish detail",
+    "reason": "Ad_34 meets the return limit with 7.25% eligible case return rate and yields $68.75 net value.",
+    "source_id": "ad_34"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_282",
+    "detail": "Budget $150, objective net_value, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_471",
+    "detail": "Eligible Mumbai facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_748",
+    "detail": "ad_34 limit $150 effective 2026-05-14: Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualify"
+   },
+   {
+    "source_id": "delivery_1032",
+    "detail": "ad_34 ran in Mumbai on 2026-05-04: $904.12 spend, 128,939 impressions, 4128 clicks."
+   },
+   {
+    "source_id": "outcome-report_2130",
+    "detail": "Mumbai ad_33: 196 qualifying outcomes reported 2026-05-11."
+   },
+   {
+    "source_id": "secondary-report_1100",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 63 of 826 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2132",
+    "detail": "Mumbai ad_34: 154 qualifying outcomes reported 2026-05-11."
+   },
+   {
+    "source_id": "secondary-report_1101",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "ad_34",
+    "detail": "Creative of ad_34"
+   }
+  ],
+  "rationale": "Fund $150 to ad_34 in Mumbai as it supports a confirmed net contribution of $68.75 while maintaining a 7.25% eligible case return rate. Ad_33 was rejected due to a lower net contribution of $21.2. Both ads meet the secondary limit of an eligible case return rate <= 10%."
+ }
+}

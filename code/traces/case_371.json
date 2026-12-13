@@ -1,0 +1,305 @@
+{
+ "case_id": "case_371",
+ "request": {
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "question": "Can we use Ford Pro UK to set an engagement target for the next creative test? Which client spend still makes sense for attended eligible Kangoo E-Tech test drives? Use delivery_2211 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "found": true,
+    "file": "renault"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_371"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1261",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_1262",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1261",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    "delivery_2208",
+    "delivery_2209"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1262",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    "delivery_2210"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_1261",
+     "spend": 600.88,
+     "outcomes": 120,
+     "primary": 5.01,
+     "secondary": 14.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1261",
+     "spend": 600.88,
+     "outcomes": 88,
+     "primary": 6.83,
+     "secondary": 14.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_1262",
+     "spend": 707.68,
+     "outcomes": 200,
+     "primary": 3.54,
+     "secondary": 15.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_1261",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1784,
+    "output_tokens": 365,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_75",
+      "element": "image",
+      "reference": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "proposed_change": "Incorporate a grant callout box inspired by Ford Pro UK's media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg to highlight incentives.",
+      "reason": "We cannot use Ford Pro UK to set an engagement target because delivery_2211 is a peer delivery, not this client's, and reports no attended_eligible_kangoo_e_tech_test_drive outcomes.",
+      "source_id": "delivery_2211"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_75",
+       "ad_76"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_1261",
+       "budget_usd"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome lower, secondary limit dealer_no_show_rate <= 18%"
+     },
+     "rationale": "delivery_2211 is not a usable benchmark: it is a peer (Ford Pro UK) delivery, not this client's; it reports no attended_eligible_kangoo_e_tech_test_drive outcomes. A client spend of $155 makes sense for ad_75 in Greater London at $5.01 per outcome and a 14.29% dealer no-show rate, compared to ad_76 at $6.83 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_371",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_1261"
+    },
+    "spend_usd": 600.88,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 14.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image",
+    "reference": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "proposed_change": "Incorporate a grant callout box inspired by Ford Pro UK's media/ford-pro-uk/e-transit-custom-grant-1446723580690528.jpg to highlight incentives.",
+    "reason": "We cannot use Ford Pro UK to set an engagement target because delivery_2211 is a peer delivery, not this client's, and reports no attended_eligible_kangoo_e_tech_test_drive outcomes.",
+    "source_id": "delivery_2211"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_371",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+   },
+   {
+    "source_id": "campaign_17",
+    "detail": "Campaign brief renault.md"
+   },
+   {
+    "source_id": "scope_1261",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_2208",
+    "detail": "ad_75 ran in Greater London on 2026-04-15: $600.88 spend, 55,760 impressions, 776 clicks."
+   },
+   {
+    "source_id": "outcome-report_4646",
+    "detail": "delivery_2211 outbound_click: 270 (Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.)"
+   },
+   {
+    "source_id": "outcome-report_4647",
+    "detail": "delivery_2211 qualified_e_transit_enquiry: 8 (Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.)"
+   },
+   {
+    "source_id": "delivery_2211",
+    "detail": "Reference extract: ad_78 (Ford Pro UK, peer) in scope_1260 on 2026-04-15, 9,000 impressions, 270 clicks, $85 spend."
+   },
+   {
+    "source_id": "outcome-report_4640",
+    "detail": "Greater London ad_75: 120 qualifying outcomes reported 2026-04-21."
+   },
+   {
+    "source_id": "secondary-report_2239",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 25 of 175 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4642",
+    "detail": "Greater London ad_76: 88 qualifying outcomes reported 2026-04-21."
+   },
+   {
+    "source_id": "secondary-report_2240",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 27 of 192 over 3 days."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Creative for ad_75: media/renault/discover-kangoo-28046608111677272.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "delivery_2211 is not a usable benchmark: it is a peer (Ford Pro UK) delivery, not this client's; it reports no attended_eligible_kangoo_e_tech_test_drive outcomes (only outbound_click, qualified_e_transit_enquiry). delivery_2211 is not a usable benchmark: it is a peer (Ford Pro UK) delivery, not this client's; it reports no attended_eligible_kangoo_e_tech_test_drive outcomes. A client spend of $155 makes sense for ad_75 in Greater London at $5.01 per outcome and a 14.29% dealer no-show rate, compared to ad_76 at $6.83 per outcome."
+ }
+}

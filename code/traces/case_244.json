@@ -1,0 +1,339 @@
+{
+ "case_id": "case_244",
+ "request": {
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_244"
+   },
+   "result": [
+    {
+     "scope_id": "scope_146",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_147",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_146",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_552",
+    "delivery_553"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_147",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_554"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_150",
+     "scope": "scope_146",
+     "spend": 484.32,
+     "outcomes": 156,
+     "primary": 3.1,
+     "secondary": 6.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_146",
+     "spend": 484.32,
+     "outcomes": 72,
+     "primary": 6.73,
+     "secondary": 7.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_147",
+     "spend": 411.6,
+     "outcomes": 186,
+     "primary": 2.21,
+     "secondary": 7.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_150",
+     "scope": "scope_146",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_244"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1544,
+    "output_tokens": 263,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_150",
+      "element": "CTA and opening hook line",
+      "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "proposed_change": "Use the headline prefix and CTA “Learn More” alongside the exact body copy demonstrated in ad_150.",
+      "reason": "The completed test ab-test_244 confirms changing the CTA to “Learn More” and adding the introductory line improved outcomes from 72 to 156 and lowered cost per outcome from $6.73 to $3.10.",
+      "source_id": "ab-test_244"
+     },
+     "proposed_test": null,
+     "rationale": "We funded $140 to ad_150 in the United States because it delivered 156 outcomes at $3.10 each with a 6.84% failed guide delivery rate, easily clearing our <= 8% limit. We rejected ad_24 because its alternative CTA yielded only 72 outcomes at a higher cost of $6.73 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_244",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_146"
+    },
+    "spend_usd": 484.32,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_150",
+    "element": "CTA and opening hook line",
+    "reference": "Find out who owns each API before your next platform review.\nTeams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "proposed_change": "Use the headline prefix and CTA “Learn More” alongside the exact body copy demonstrated in ad_150.",
+    "reason": "The completed test ab-test_244 confirms changing the CTA to “Learn More” and adding the introductory line improved outcomes from 72 to 156 and lowered cost per outcome from $6.73 to $3.10.",
+    "source_id": "ab-test_244"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_244",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The CTA changed from “Download” to “Learn More”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_24"
+      ],
+      "delivery_ids": [
+       "delivery_552"
+      ],
+      "spend_usd": 484.32,
+      "qualifying_outcomes": 72,
+      "cost_per_outcome_usd": 6.73,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.45,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_150"
+      ],
+      "delivery_ids": [
+       "delivery_553"
+      ],
+      "spend_usd": 484.32,
+      "qualifying_outcomes": 156,
+      "cost_per_outcome_usd": 3.1,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.84,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_24) spent $484.32 for 72 qualifying outcomes ($6.73 each); failed_guide_delivery_rate 7.45% meets the <= 8% limit. arm_02 (ad_150) spent $484.32 for 156 qualifying outcomes ($3.10 each); failed_guide_delivery_rate 6.84% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_244",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_146",
+    "detail": "Eligible United States linkedin_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_553",
+    "detail": "ad_150 ran in United States on 2026-01-16: $484.32 spend, 35,401 impressions, 1560 clicks."
+   },
+   {
+    "source_id": "outcome-report_1162",
+    "detail": "United States ad_150: 156 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_643",
+    "detail": "United States ad_150 failed_guide_delivery_rate: 40 of 585 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1160",
+    "detail": "United States ad_24: 72 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_642",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 28 of 376 over 3 days."
+   },
+   {
+    "source_id": "ab-test_244",
+    "detail": "Completed comparison reported 2026-01-25: The CTA changed from “Download” to “Learn More”."
+   }
+  ],
+  "rationale": "We funded $140 to ad_150 in the United States because it delivered 156 outcomes at $3.10 each with a 6.84% failed guide delivery rate, easily clearing our <= 8% limit. We rejected ad_24 because its alternative CTA yielded only 72 outcomes at a higher cost of $6.73 per outcome."
+ }
+}

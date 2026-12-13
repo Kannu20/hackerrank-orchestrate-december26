@@ -1,0 +1,306 @@
+{
+ "case_id": "case_236",
+ "request": {
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "question": "Seattle has one pickup slot left. Which existing version can we book under the latest placement approval? Use the clip itself and the video segment report to recommend what to bring into the opening of a later test. Count only first paid app orders from attributed installs once a participating store fulfills them.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_236"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1179",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1180",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1179",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    "delivery_2097",
+    "delivery_2098"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1180",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    "delivery_2099"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1179",
+     "spend": 666.32,
+     "outcomes": 104,
+     "primary": 6.41,
+     "secondary": 6.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1179",
+     "spend": 666.32,
+     "outcomes": 104,
+     "primary": 6.41,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 105.0
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_1180",
+     "spend": 753.52,
+     "outcomes": 152,
+     "primary": 4.96,
+     "secondary": 7.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1179",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1851,
+    "output_tokens": 350,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_13",
+      "element": "opening video segment",
+      "reference": "start_s: 0.0, end_s: 3.0",
+      "proposed_change": "Bring the 0.0 to 3.0 second opening segment into a later test opening to evaluate initial retention.",
+      "reason": "The video segment report shows playbacks starting at 12736 and ending at 7739 with a retention percentage of 60.76% for this opening clip.",
+      "source_id": "video-segment_449"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_12",
+       "ad_13"
+      ],
+      "varied": [
+       "media_path"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope_id"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be minimized while secondary_limit seven_day_uninstall_rate <= 10% is satisfied."
+     },
+     "rationale": "We funded $130 to ad_12 in Seattle under scope_1179, achieving $6.41 per outcome with a 6.52% seven-day uninstall rate, which meets the limit. Ad_13 was rejected because its secondary uninstall rate is higher at 7.84%, despite matching primary performance."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_236",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1179"
+    },
+    "spend_usd": 666.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "opening video segment",
+    "reference": "start_s: 0.0, end_s: 3.0",
+    "proposed_change": "Bring the 0.0 to 3.0 second opening segment into a later test opening to evaluate initial retention.",
+    "reason": "The video segment report shows playbacks starting at 12736 and ending at 7739 with a retention percentage of 60.76% for this opening clip.",
+    "source_id": "video-segment_449"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_236",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_1179",
+    "detail": "Eligible Seattle facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_628",
+    "detail": "ad_12 limit $130 effective 2026-05-31: The shared caption is enough during temporary text placement. Motion inventory is paused u"
+   },
+   {
+    "source_id": "ad-limit_629",
+    "detail": "ad_12 limit $130 effective 2026-06-03: Cross-check this unit against the same placement sign-off. Seattle mobile video clearance."
+   },
+   {
+    "source_id": "delivery_2098",
+    "detail": "ad_12 ran in Seattle on 2026-04-21: $666.32 spend, 38,848 impressions, 1136 clicks."
+   },
+   {
+    "source_id": "outcome-report_4408",
+    "detail": "Seattle ad_12: 104 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_2147",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 24 of 368 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4406",
+    "detail": "Seattle ad_13: 104 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_2146",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 32 of 408 over 7 days."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "Creative for ad_12: copy only; CTA 'Install Now'."
+   },
+   {
+    "source_id": "video-segment_449",
+    "detail": "ad_13 segment 0.0-3.0 s: 114 CTA clicks from 12736 playbacks"
+   }
+  ],
+  "rationale": "We funded $130 to ad_12 in Seattle under scope_1179, achieving $6.41 per outcome with a 6.52% seven-day uninstall rate, which meets the limit. Ad_13 was rejected because its secondary uninstall rate is higher at 7.84%, despite matching primary performance."
+ }
+}

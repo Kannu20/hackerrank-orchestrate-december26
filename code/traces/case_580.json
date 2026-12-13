@@ -1,0 +1,280 @@
+{
+ "case_id": "case_580",
+ "request": {
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "question": "Which creative earns the next $160 when the client is optimizing for fulfilled first grocery orders and caps the substitution rate at 10%? Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "found": true,
+    "file": "amazon"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_580"
+   },
+   "result": [
+    {
+     "scope_id": "scope_634",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_635",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_634",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    "delivery_1281",
+    "delivery_1282"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_635",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    "delivery_1283"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_634",
+     "spend": 1198.68,
+     "outcomes": 204,
+     "primary": 5.88,
+     "secondary": 11.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_635",
+     "spend": 1498.32,
+     "outcomes": 276,
+     "primary": 5.43,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_634",
+     "spend": 1198.68,
+     "outcomes": 144,
+     "primary": 8.32,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_82",
+     "scope": "scope_634",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1269,
+    "output_tokens": 213,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_82",
+      "element": "ad_copy",
+      "reference": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
+      "proposed_change": "Maintain the current pantry restock copy that keeps the substitution rate at 8.0%.",
+      "reason": "ad_82 meets the substitution rate cap of 10% while ad_81 fails at 11.0%.",
+      "source_id": "ad_82"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $160 to ad_82 in Atlanta because it achieves $8.32 per outcome and successfully meets the substitution rate limit at 8.0%. The main rejected option, ad_81, was excluded because its substitution rate of 11.0% exceeds the required <= 10% limit despite having a lower cost per outcome of $5.88."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_580",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_634"
+    },
+    "spend_usd": 1198.68,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "element": "ad_copy",
+    "reference": "Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.",
+    "proposed_change": "Maintain the current pantry restock copy that keeps the substitution rate at 8.0%.",
+    "reason": "ad_82 meets the substitution rate cap of 10% while ad_81 fails at 11.0%.",
+    "source_id": "ad_82"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_580",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "campaign_18",
+    "detail": "Campaign brief amazon.md"
+   },
+   {
+    "source_id": "scope_634",
+    "detail": "Eligible Atlanta instagram_reels iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_1282",
+    "detail": "ad_82 ran in Atlanta on 2026-06-22: $1,198.68 spend, 95,409 impressions, 2945 clicks."
+   },
+   {
+    "source_id": "outcome-report_2693",
+    "detail": "Atlanta ad_81: 204 qualifying outcomes reported 2026-06-26."
+   },
+   {
+    "source_id": "secondary-report_1350",
+    "detail": "Atlanta ad_81 substitution_rate: 121 of 1100 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2695",
+    "detail": "Atlanta ad_82: 144 qualifying outcomes reported 2026-06-26."
+   },
+   {
+    "source_id": "secondary-report_1351",
+    "detail": "Atlanta ad_82 substitution_rate: 96 of 1200 over 3 days."
+   },
+   {
+    "source_id": "ad_82",
+    "detail": "Creative of ad_82"
+   }
+  ],
+  "rationale": "Fund $160 to ad_82 in Atlanta because it achieves $8.32 per outcome and successfully meets the substitution rate limit at 8.0%. The main rejected option, ad_81, was excluded because its substitution rate of 11.0% exceeds the required <= 10% limit despite having a lower cost per outcome of $5.88."
+ }
+}

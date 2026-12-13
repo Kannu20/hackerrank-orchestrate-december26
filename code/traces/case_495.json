@@ -1,0 +1,339 @@
+{
+ "case_id": "case_495",
+ "request": {
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support verified first sandbox campaigns published, and how would you test the second variant later? The shared cap covers ad_131 and ad_132 together. The shared cap published and effective on 2026-08-18 was $128. The shared cap published and effective on 2026-08-24 is $120. The draft creative question is ‘should the draft-to-publish step appear before the high-level benefit?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "found": true,
+    "file": "linkedin"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_495"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1433",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 105.0
+    },
+    {
+     "scope_id": "scope_1434",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 85.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1433",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    "delivery_2441"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1434",
+    "as_of": "2026-08-25"
+   },
+   "result": [
+    "delivery_2442"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1433",
+     "spend": 546.0,
+     "outcomes": 84,
+     "primary": 6.5,
+     "secondary": 8.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1434",
+     "spend": 546.0,
+     "outcomes": 60,
+     "primary": 9.1,
+     "secondary": 6.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 50.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_1433",
+     "usd": 70
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_1434",
+     "usd": 50
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1674,
+    "output_tokens": 428,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_131",
+      "element": "image",
+      "reference": "media/linkedin/designed-to-work-1117316390974202.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_131"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_131 image",
+       "ad_131 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Texas audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first sandbox publish failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "The client has $120 left, which fully covers next week's budget allocation of $70 to ad_131 and $50 to ad_132 under the $120 shared cap. Ad_131 is funded with $70 in Texas achieving $6.50 per outcome and an 8.33% first sandbox publish failure rate, while ad_132 receives $50 in New York achieving $9.10 per outcome and a 6.94% failure rate. The rejected alternative is shifting more budget to ad_132, which underperformed at $9.10 per outcome compared to ad_131's $6.50."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_495",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1433"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1434"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_1433"
+    },
+    "spend_usd": 546.0,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_1434"
+    },
+    "spend_usd": 546.0,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "image",
+    "reference": "media/linkedin/designed-to-work-1117316390974202.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_131 image",
+     "ad_131 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Texas audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first sandbox publish failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_495",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-25."
+   },
+   {
+    "source_id": "campaign_28",
+    "detail": "Campaign brief linkedin.md"
+   },
+   {
+    "source_id": "scope_1433",
+    "detail": "Eligible Texas linkedin_feed Linux placement; cap $105."
+   },
+   {
+    "source_id": "scope_1434",
+    "detail": "Eligible New York linkedin_feed Linux placement; cap $85."
+   },
+   {
+    "source_id": "ad-limit_589",
+    "detail": "ad_131 limit $82 effective 2026-08-18: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_590",
+    "detail": "ad_131 limit $70 effective 2026-08-24: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_592",
+    "detail": "ad_131 limit $120 effective 2026-08-29: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2441",
+    "detail": "ad_131 ran in Texas on 2026-01-21: $546 spend, 30,602 impressions, 835 clicks."
+   },
+   {
+    "source_id": "ad-limit_591",
+    "detail": "ad_132 limit $50 effective 2026-08-24: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2442",
+    "detail": "ad_132 ran in New York on 2026-01-21: $546 spend, 35,781 impressions, 1064 clicks."
+   },
+   {
+    "source_id": "outcome-report_5118",
+    "detail": "Texas ad_131: 84 qualifying outcomes reported 2026-01-25."
+   },
+   {
+    "source_id": "secondary-report_2452",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 20 of 240 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5120",
+    "detail": "New York ad_132: 60 qualifying outcomes reported 2026-01-25."
+   },
+   {
+    "source_id": "secondary-report_2453",
+    "detail": "New York ad_132 first_sandbox_publish_failure_rate: 20 of 288 over 3 days."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Creative for ad_131: media/linkedin/designed-to-work-1117316390974202.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "The client has $120 left, which fully covers next week's budget allocation of $70 to ad_131 and $50 to ad_132 under the $120 shared cap. Ad_131 is funded with $70 in Texas achieving $6.50 per outcome and an 8.33% first sandbox publish failure rate, while ad_132 receives $50 in New York achieving $9.10 per outcome and a 6.94% failure rate. The rejected alternative is shifting more budget to ad_132, which underperformed at $9.10 per outcome compared to ad_131's $6.50."
+ }
+}

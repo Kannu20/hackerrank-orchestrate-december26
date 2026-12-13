@@ -1,0 +1,295 @@
+{
+ "case_id": "case_226",
+ "request": {
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "question": "Which creative earns the next $155 when the client is optimizing for attended eligible Kangoo E-Tech test drives and caps the dealer no-show rate at 18%? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "found": true,
+    "file": "renault"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_226"
+   },
+   "result": [
+    {
+     "scope_id": "scope_433",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_434",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_433",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    "delivery_972",
+    "delivery_973"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_434",
+    "as_of": "2026-04-26"
+   },
+   "result": [
+    "delivery_974"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_433",
+     "spend": 485.05,
+     "outcomes": 110,
+     "primary": 4.41,
+     "secondary": 19.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_434",
+     "spend": 606.3,
+     "outcomes": 140,
+     "primary": 4.33,
+     "secondary": 17.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_433",
+     "spend": 485.05,
+     "outcomes": 85,
+     "primary": 5.71,
+     "secondary": 16.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_76",
+     "scope": "scope_433",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1308,
+    "output_tokens": 289,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_76",
+      "element": "ad_copy",
+      "reference": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+      "proposed_change": "Maintain the current booking-focused copy as it successfully meets the dealer no-show rate limit.",
+      "reason": "Ad_76 meets all campaign constraints while delivering valid outcomes.",
+      "source_id": "ad_76"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_76_variant_a",
+       "ad_76_variant_b"
+      ],
+      "varied": [
+       "cta"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "media_path",
+       "scope_433"
+      ],
+      "decision_rule": "Primary metric outcome count maximized while secondary limit dealer_no_show_rate <= 18% is respected."
+     },
+     "rationale": "Fund $155 to ad_76 in Greater London with a cost of $5.71 per outcome and a 16.0% dealer no-show rate, which successfully respects the <= 18% limit. Ad_75 was rejected because its dealer no-show rate of 19.0% misses the required threshold, despite having a lower cost per outcome of $4.41."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_226",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 19.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_433"
+    },
+    "spend_usd": 485.05,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_76",
+    "element": "ad_copy",
+    "reference": "Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.",
+    "proposed_change": "Maintain the current booking-focused copy as it successfully meets the dealer no-show rate limit.",
+    "reason": "Ad_76 meets all campaign constraints while delivering valid outcomes.",
+    "source_id": "ad_76"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_226",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-26."
+   },
+   {
+    "source_id": "campaign_17",
+    "detail": "Campaign brief renault.md"
+   },
+   {
+    "source_id": "scope_433",
+    "detail": "Eligible Greater London google_display iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_973",
+    "detail": "ad_76 ran in Greater London on 2026-04-07: $485.05 spend, 62,802 impressions, 2166 clicks."
+   },
+   {
+    "source_id": "outcome-report_1992",
+    "detail": "Greater London ad_75: 110 qualifying outcomes reported 2026-04-13."
+   },
+   {
+    "source_id": "secondary-report_1041",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 95 of 500 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1994",
+    "detail": "Greater London ad_76: 85 qualifying outcomes reported 2026-04-13."
+   },
+   {
+    "source_id": "secondary-report_1042",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 68 of 425 over 3 days."
+   },
+   {
+    "source_id": "ad_76",
+    "detail": "Creative of ad_76"
+   }
+  ],
+  "rationale": "Fund $155 to ad_76 in Greater London with a cost of $5.71 per outcome and a 16.0% dealer no-show rate, which successfully respects the <= 18% limit. Ad_75 was rejected because its dealer no-show rate of 19.0% misses the required threshold, despite having a lower cost per outcome of $4.41."
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "case_id": "case_545",
+ "request": {
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_545"
+   },
+   "result": [
+    {
+     "scope_id": "scope_608",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_608",
+    "as_of": "2026-10-14"
+   },
+   "result": [
+    "delivery_1240",
+    "delivery_1241"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_608",
+     "spend": 118.68,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_608",
+     "spend": 118.68,
+     "outcomes": 11,
+     "primary": 10.79,
+     "secondary": 7.95,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "scope": "scope_608",
+     "usd": 65
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_545",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_608"
+    },
+    "spend_usd": 118.68,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_545",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_608",
+    "detail": "Eligible Colorado google_display iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_119",
+    "detail": "ad_98 limit $65 effective 2026-10-13: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1241",
+    "detail": "ad_98 ran in Colorado on 2026-10-03: $118.68 spend, 12,172 impressions, 419 clicks."
+   },
+   {
+    "source_id": "outcome-report_2601",
+    "detail": "Colorado ad_97 qualifying outcomes pending; settles 2026-10-19."
+   },
+   {
+    "source_id": "secondary-report_1309",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 5 of 69 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2600",
+    "detail": "Colorado ad_98: 11 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_1310",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 7 of 88 over 7 days."
+   }
+  ],
+  "rationale": "Fund $65 to ad_98 in Colorado ($10.79 per outcome, 7.95% seven day uninstall rate). $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

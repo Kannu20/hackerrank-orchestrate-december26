@@ -1,0 +1,260 @@
+{
+ "case_id": "case_516",
+ "request": {
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should holiday pickup availability lead the ad? Placement approval requires the shipped creative to use AirPods Max 2 creative. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_516"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1325",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_1326",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1325",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2298",
+    "delivery_2299"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1326",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2300"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1325",
+     "spend": 721.8,
+     "outcomes": 170,
+     "primary": 170,
+     "secondary": 4.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1325",
+     "spend": 721.8,
+     "outcomes": 170,
+     "primary": 170,
+     "secondary": 2.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_145",
+     "scope": "scope_1326",
+     "spend": 836.2,
+     "outcomes": 230,
+     "primary": 230,
+     "secondary": 3.7,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1325",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "rationale mentions unknown ads [] or internal machinery; kept deterministic rationale",
+    "input_tokens": 1417,
+    "output_tokens": 114,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "We fund $125.0 to ad_09 in scope_1325 because it achieves 170 confirmed outcomes with a late gift fulfillment rate of 4.17%, which satisfies the secondary limit of <= 6%. The alternative ad_11 is rejected in favor of the deterministically allocated ad_09. Holiday pickup availability should not lead the ad, and placement review requires keeping the Apple Watch Series 12 creative visible."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_516",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1325"
+    },
+    "spend_usd": 721.8,
+    "qualifying_outcomes": 170,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 170,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_516",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_1325",
+    "detail": "Eligible Twin Cities google_display iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_2298",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-07: $721.80 spend, 94,821 impressions, 2130 clicks."
+   },
+   {
+    "source_id": "outcome-report_4827",
+    "detail": "Twin Cities ad_09: 170 qualifying outcomes reported 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_2317",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 20 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4829",
+    "detail": "Twin Cities ad_11: 170 qualifying outcomes reported 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_2318",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 15 of 510 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_09 in Twin Cities (170 outcomes, 4.17% late gift fulfillment rate)."
+ }
+}

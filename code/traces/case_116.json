@@ -1,0 +1,300 @@
+{
+ "case_id": "case_116",
+ "request": {
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "question": "Which creative earns the next $150 when the client is optimizing for receipt-verified eligible in-store purchases and caps the invalid campaign-code rate at 10%? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-23",
+  "decision_deadline": "2026-05-25",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_116"
+   },
+   "result": [
+    {
+     "scope_id": "scope_373",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_374",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_375",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_373",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    "delivery_882"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_374",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    "delivery_883"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_375",
+    "as_of": "2026-05-23"
+   },
+   "result": [
+    "delivery_884"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_374",
+     "spend": 586.98,
+     "outcomes": 60,
+     "primary": 9.78,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_373",
+     "spend": 586.98,
+     "outcomes": 90,
+     "primary": 6.52,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_375",
+     "spend": 733.68,
+     "outcomes": 126,
+     "primary": 5.82,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "scope": "scope_373",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1320,
+    "output_tokens": 197,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_72",
+      "element": "ad_copy",
+      "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+      "proposed_change": "Maintain the current messaging emphasizing local parlour proximity and in-store treats.",
+      "reason": "Ad_72 efficiently drives receipt-verified eligible in-store purchases while meeting the invalid campaign-code rate constraint.",
+      "source_id": "ad_72"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $150 to ad_72 because it achieves a superior primary cost of $6.52 per outcome compared to ad_71 at $9.78 per outcome. Both ads meet the invalid campaign-code rate limit of 10% exactly, but ad_72 delivers better cost-efficiency for verified in-store purchases."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_116",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_373"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_374"
+    },
+    "spend_usd": 586.98,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "ad_copy",
+    "reference": "Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.",
+    "proposed_change": "Maintain the current messaging emphasizing local parlour proximity and in-store treats.",
+    "reason": "Ad_72 efficiently drives receipt-verified eligible in-store purchases while meeting the invalid campaign-code rate constraint.",
+    "source_id": "ad_72"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_116",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-23."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_373",
+    "detail": "Eligible Parbhani facebook_feed iPadOS placement; cap none."
+   },
+   {
+    "source_id": "scope_374",
+    "detail": "Eligible Nashik facebook_feed Android placement; cap $150."
+   },
+   {
+    "source_id": "delivery_882",
+    "detail": "ad_72 ran in Parbhani on 2026-04-02: $586.98 spend, 101,469 impressions, 3393 clicks."
+   },
+   {
+    "source_id": "outcome-report_1785",
+    "detail": "Parbhani ad_72: 90 qualifying outcomes reported 2026-04-05."
+   },
+   {
+    "source_id": "secondary-report_951",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 60 of 600 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1787",
+    "detail": "Nashik ad_71: 60 qualifying outcomes reported 2026-04-05."
+   },
+   {
+    "source_id": "secondary-report_952",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 48 of 600 over 3 days."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Creative of ad_72"
+   }
+  ],
+  "rationale": "Fund $150 to ad_72 because it achieves a superior primary cost of $6.52 per outcome compared to ad_71 at $9.78 per outcome. Both ads meet the invalid campaign-code rate limit of 10% exactly, but ad_72 delivers better cost-efficiency for verified in-store purchases."
+ }
+}

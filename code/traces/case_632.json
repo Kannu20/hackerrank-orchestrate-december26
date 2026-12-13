@@ -1,0 +1,357 @@
+{
+ "case_id": "case_632",
+ "request": {
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "question": "The account team credits a single creative edit for the improvement in attended eligible Kangoo E-Tech test drives. What can we claim and where could we repeat it? Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-25",
+  "decision_deadline": "2026-04-29",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "found": true,
+    "file": "renault"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_632"
+   },
+   "result": [
+    {
+     "scope_id": "scope_194",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_195",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_194",
+    "as_of": "2026-04-25"
+   },
+   "result": [
+    "delivery_625",
+    "delivery_626"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_195",
+    "as_of": "2026-04-25"
+   },
+   "result": [
+    "delivery_627"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_168",
+     "scope": "scope_194",
+     "spend": 461.32,
+     "outcomes": 104,
+     "primary": 4.44,
+     "secondary": 17.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_75",
+     "scope": "scope_194",
+     "spend": 461.32,
+     "outcomes": 48,
+     "primary": 9.61,
+     "secondary": 16.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_195",
+     "spend": 392.16,
+     "outcomes": 124,
+     "primary": 3.16,
+     "secondary": 17.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_168",
+     "scope": "scope_194",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_632"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1581,
+    "output_tokens": 316,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_168",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+      "proposed_change": "Repeat the opening line in future ad variants targeting small fleet buyers for van replacements.",
+      "reason": "Adding this opening line improved performance to 104 outcomes at $4.44 each compared to 48 outcomes at $9.61 each without it.",
+      "source_id": "ab-test_632"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_168",
+       "ad_76"
+      ],
+      "varied": [
+       "CTA label and opening line"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "total arm spend"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome, secondary limit dealer_no_show_rate <= 18%"
+     },
+     "rationale": "We can claim that adding an opening line to the ad copy improved performance, yielding 104 qualifying outcomes at $4.44 each with a 17.14% dealer no-show rate. We funded $155 to ad_168 in Greater London because it outperformed ad_75, which generated only 48 outcomes at $9.61 each and a 16.67% dealer no-show rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_632",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 17.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_194"
+    },
+    "spend_usd": 461.32,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_168",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Ask a participating dealer to book a Kangoo E-Tech electric test drive.",
+    "proposed_change": "Repeat the opening line in future ad variants targeting small fleet buyers for van replacements.",
+    "reason": "Adding this opening line improved performance to 104 outcomes at $4.44 each compared to 48 outcomes at $9.61 each without it.",
+    "source_id": "ab-test_632"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_632",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_75"
+      ],
+      "delivery_ids": [
+       "delivery_625"
+      ],
+      "spend_usd": 461.32,
+      "qualifying_outcomes": 48,
+      "cost_per_outcome_usd": 9.61,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 16.67,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_168"
+      ],
+      "delivery_ids": [
+       "delivery_626"
+      ],
+      "spend_usd": 461.32,
+      "qualifying_outcomes": 104,
+      "cost_per_outcome_usd": 4.44,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 17.14,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_75) spent $461.32 for 48 qualifying outcomes ($9.61 each); dealer_no_show_rate 16.67% meets the <= 18% limit. arm_02 (ad_168) spent $461.32 for 104 qualifying outcomes ($4.44 each); dealer_no_show_rate 17.14% meets the <= 18% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_632",
+    "detail": "Budget $155, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-25."
+   },
+   {
+    "source_id": "campaign_17",
+    "detail": "Campaign brief renault.md"
+   },
+   {
+    "source_id": "scope_194",
+    "detail": "Eligible Greater London instagram_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_626",
+    "detail": "ad_168 ran in Greater London on 2025-08-01: $461.32 spend, 32,951 impressions, 1411 clicks."
+   },
+   {
+    "source_id": "outcome-report_1308",
+    "detail": "Greater London ad_168: 104 qualifying outcomes reported 2025-08-07."
+   },
+   {
+    "source_id": "secondary-report_719",
+    "detail": "Greater London ad_168 dealer_no_show_rate: 72 of 420 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1306",
+    "detail": "Greater London ad_75: 48 qualifying outcomes reported 2025-08-07."
+   },
+   {
+    "source_id": "secondary-report_718",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 63 of 378 over 3 days."
+   },
+   {
+    "source_id": "ab-test_632",
+    "detail": "Completed comparison reported 2025-08-10: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We can claim that adding an opening line to the ad copy improved performance, yielding 104 qualifying outcomes at $4.44 each with a 17.14% dealer no-show rate. We funded $155 to ad_168 in Greater London because it outperformed ad_75, which generated only 48 outcomes at $9.61 each and a 16.67% dealer no-show rate."
+ }
+}

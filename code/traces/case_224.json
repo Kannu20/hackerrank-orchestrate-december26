@@ -1,0 +1,386 @@
+{
+ "case_id": "case_224",
+ "request": {
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "question": "How should we split $130 across the two approved markets for fulfilled first app orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘does moving the first-order cue earlier reduce low-intent installs?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_224"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1398",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1399",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 110.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1398",
+    "as_of": "2026-10-14"
+   },
+   "result": [
+    "delivery_2397",
+    "delivery_2399"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1399",
+    "as_of": "2026-10-14"
+   },
+   "result": [
+    "delivery_2398"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1398",
+     "spend": 880.64,
+     "outcomes": 160,
+     "primary": 5.5,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 45.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1399",
+     "spend": 880.64,
+     "outcomes": 104,
+     "primary": 8.47,
+     "secondary": 6.76,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 75.0
+    },
+    {
+     "ad": "ad_99",
+     "scope": "scope_1398",
+     "spend": 880.64,
+     "outcomes": 224,
+     "primary": 3.93,
+     "secondary": 15.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1398",
+     "usd": 45
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1399",
+     "usd": 75
+    },
+    {
+     "unallocated": 10.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1824,
+    "output_tokens": 285,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_97",
+      "element": "image",
+      "reference": "media/puma/app-early-access-1829335934289583.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_97"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_97 image",
+       "ad_97 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Colorado audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and seven day uninstall rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $45 to ad_97 in Colorado and $75 to ad_98 in Texas for fulfilled first app orders. The pending draft creative question and test cannot justify today's spend while awaiting approval. ad_99 was rejected because its 15.0% secondary metric misses the seven_day_uninstall_rate <= 10% limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_224",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "allocation_usd": 45
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_99",
+    "scope": {
+     "scope_id": "scope_1398"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 15.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1399"
+    },
+    "spend_usd": 880.64,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "image",
+    "reference": "media/puma/app-early-access-1829335934289583.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_97 image",
+     "ad_97 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Colorado audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and seven day uninstall rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_224",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_1398",
+    "detail": "Eligible Colorado instagram_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_1399",
+    "detail": "Eligible Texas instagram_feed Android placement; cap $110."
+   },
+   {
+    "source_id": "ad-limit_521",
+    "detail": "ad_97 limit $60 effective 2026-10-07: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_522",
+    "detail": "ad_97 limit $45 effective 2026-10-13: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_524",
+    "detail": "ad_97 limit $130 effective 2026-10-19: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2397",
+    "detail": "ad_97 ran in Colorado on 2026-10-03: $880.64 spend, 56,290 impressions, 1154 clicks."
+   },
+   {
+    "source_id": "ad-limit_523",
+    "detail": "ad_98 limit $75 effective 2026-10-13: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2398",
+    "detail": "ad_98 ran in Texas on 2026-10-03: $880.64 spend, 59,473 impressions, 1737 clicks."
+   },
+   {
+    "source_id": "outcome-report_5030",
+    "detail": "Colorado ad_97: 160 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_2408",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 24 of 312 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5034",
+    "detail": "Colorado ad_99: 224 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_2410",
+    "detail": "Colorado ad_99 seven_day_uninstall_rate: 48 of 320 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5032",
+    "detail": "Texas ad_98: 104 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_2409",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 35 of 518 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative for ad_97: media/puma/app-early-access-1829335934289583.jpg; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Fund $45 to ad_97 in Colorado and $75 to ad_98 in Texas for fulfilled first app orders. The pending draft creative question and test cannot justify today's spend while awaiting approval. ad_99 was rejected because its 15.0% secondary metric misses the seven_day_uninstall_rate <= 10% limit."
+ }
+}

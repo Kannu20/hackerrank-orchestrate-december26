@@ -1,0 +1,298 @@
+{
+ "case_id": "case_274",
+ "request": {
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified eligible kit requests? Use delivery_2132 as the reference extract for this review. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-31",
+  "decision_deadline": "2026-02-03",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_274"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1201",
+     "region": "New York City",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1202",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1203",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1201",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    "delivery_2132"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1202",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    "delivery_2129",
+    "delivery_2130"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1203",
+    "as_of": "2026-01-31"
+   },
+   "result": [
+    "delivery_2131"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_1201",
+     "spend": 476.15,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_1202",
+     "spend": 504.15,
+     "outcomes": 80,
+     "primary": 6.3,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_1202",
+     "spend": 504.15,
+     "outcomes": 60,
+     "primary": 8.4,
+     "secondary": 9.23,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_1203",
+     "spend": 593.75,
+     "outcomes": 130,
+     "primary": 4.57,
+     "secondary": 9.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_1202",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1578,
+    "output_tokens": 100,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "delivery_2132 is not a usable benchmark because its scope is not an eligible audience and it reports no confirmed kit request outcomes. We fund $120 to ad_01 in New York City, achieving $6.30 per outcome with a 9.09% kit eligibility rejection rate. This outperforms ad_05, which cost $8.40 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_274",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_1202"
+    },
+    "spend_usd": 504.15,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_274",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-31."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_1202",
+    "detail": "Eligible New York City facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_2129",
+    "detail": "ad_01 ran in New York City on 2026-01-20: $504.15 spend, 37,035 impressions, 645 clicks."
+   },
+   {
+    "source_id": "outcome-report_4478",
+    "detail": "delivery_2132 outbound_click: 1180 (Paid outbound clicks. Reporting window 2025-12-24 through 2025-12-30.)"
+   },
+   {
+    "source_id": "delivery_2132",
+    "detail": "Reference extract: ad_01 (IKEA, campaign) in scope_1201 on 2025-12-30, 40,165 impressions, 1,180 clicks, $476.15 spend."
+   },
+   {
+    "source_id": "outcome-report_4472",
+    "detail": "New York City ad_01: 80 qualifying outcomes reported 2026-01-23."
+   },
+   {
+    "source_id": "secondary-report_2176",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 20 of 220 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4474",
+    "detail": "New York City ad_05: 60 qualifying outcomes reported 2026-01-23."
+   },
+   {
+    "source_id": "secondary-report_2177",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 30 of 325 over 3 days."
+   }
+  ],
+  "rationale": "delivery_2132 is not a usable benchmark: its scope scope_1201 (Households replacing missing IKEA wall anchors) is not an eligible audience for this request; it reports no confirmed_eligible_kit_request outcomes (only outbound_click). delivery_2132 is not a usable benchmark because its scope is not an eligible audience and it reports no confirmed kit request outcomes. We fund $120 to ad_01 in New York City, achieving $6.30 per outcome with a 9.09% kit eligibility rejection rate. This outperforms ad_05, which cost $8.40 per outcome."
+ }
+}

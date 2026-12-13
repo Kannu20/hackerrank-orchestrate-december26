@@ -1,0 +1,280 @@
+{
+ "case_id": "case_577",
+ "request": {
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "question": "Which creative earns the next $125 when the client is optimizing for net contribution from retained eligible playsets and caps the late gift delivery rate at 8%? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_577"
+   },
+   "result": [
+    {
+     "scope_id": "scope_630",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_631",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_630",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_1275",
+    "delivery_1276"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_631",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_1277"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_630",
+     "spend": 1191.36,
+     "outcomes": 228,
+     "primary": 4736.64,
+     "secondary": 9.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_631",
+     "spend": 1489.2,
+     "outcomes": 300,
+     "primary": 6310.8,
+     "secondary": 7.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_630",
+     "spend": 1191.36,
+     "outcomes": 168,
+     "primary": 3176.64,
+     "secondary": 6.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "scope": "scope_630",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1322,
+    "output_tokens": 190,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_51",
+      "element": "ad_copy",
+      "reference": "Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.",
+      "proposed_change": "Maintain the current ad copy focusing on the Country Home playset to comply with delivery limits.",
+      "reason": "ad_51 successfully meets the late gift delivery rate limit while ad_50 exceeds it.",
+      "source_id": "ad_51"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $125 to ad_51 in Northeast, yielding $3,176.64 net with a 6.0% late gift delivery rate. ad_50 was rejected because its 9.0% late gift delivery rate violates the <= 8% limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_577",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 228,
+    "primary": {
+     "name": "net_value",
+     "value": 4736.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_630"
+    },
+    "spend_usd": 1191.36,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "net_value",
+     "value": 3176.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "element": "ad_copy",
+    "reference": "Set the scene for a new story with the Calico Critters Country Home playset. See what comes in the set at Barnes & Noble.",
+    "proposed_change": "Maintain the current ad copy focusing on the Country Home playset to comply with delivery limits.",
+    "reason": "ad_51 successfully meets the late gift delivery rate limit while ad_50 exceeds it.",
+    "source_id": "ad_51"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_577",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_630",
+    "detail": "Eligible Northeast instagram_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1276",
+    "detail": "ad_51 ran in Northeast on 2026-11-17: $1,191.36 spend, 69,491 impressions, 3085 clicks."
+   },
+   {
+    "source_id": "outcome-report_2679",
+    "detail": "Northeast ad_50: 228 qualifying outcomes reported 2026-11-24."
+   },
+   {
+    "source_id": "secondary-report_1344",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 81 of 900 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2681",
+    "detail": "Northeast ad_51: 168 qualifying outcomes reported 2026-11-24."
+   },
+   {
+    "source_id": "secondary-report_1345",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 72 of 1200 over 3 days."
+   },
+   {
+    "source_id": "ad_51",
+    "detail": "Creative of ad_51"
+   }
+  ],
+  "rationale": "Fund $125 to ad_51 in Northeast, yielding $3,176.64 net with a 6.0% late gift delivery rate. ad_50 was rejected because its 9.0% late gift delivery rate violates the <= 8% limit."
+ }
+}

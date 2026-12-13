@@ -1,0 +1,250 @@
+{
+ "case_id": "case_303",
+ "request": {
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "question": "Product wants to show DailyObjects shoppers the color choices before the fit detail. With the Mumbai slot in the current placement note, can we use the existing gallery or only the in-hand shot? Give the amount and which cards should survive a refresh. A kept eligible paid and fulfilled Stack Leatherette order is one success.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_303"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1225",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1226",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1225",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_2160",
+    "delivery_2161"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1226",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_2162"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_1226",
+     "spend": 603.47,
+     "outcomes": 154,
+     "primary": 3.92,
+     "secondary": 7.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1225",
+     "spend": 495.46,
+     "outcomes": 112,
+     "primary": 4.42,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1225",
+     "spend": 495.46,
+     "outcomes": 112,
+     "primary": 4.42,
+     "secondary": 7.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1225",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_303",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1225"
+    },
+    "spend_usd": 495.46,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.42,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_303",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_1225",
+    "detail": "Eligible Mumbai instagram_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_667",
+    "detail": "ad_33 limit $150 effective 2026-05-11: Preliminary inventory assumed a single in-hand tile."
+   },
+   {
+    "source_id": "ad-limit_668",
+    "detail": "ad_33 limit $150 effective 2026-05-14: Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showin"
+   },
+   {
+    "source_id": "delivery_2160",
+    "detail": "ad_33 ran in Mumbai on 2025-12-20: $495.46 spend, 72,999 impressions, 1676 clicks."
+   },
+   {
+    "source_id": "outcome-report_4538",
+    "detail": "Mumbai ad_33: 112 qualifying outcomes reported 2025-12-27."
+   },
+   {
+    "source_id": "secondary-report_2200",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 28 of 350 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4540",
+    "detail": "Mumbai ad_34: 112 qualifying outcomes reported 2025-12-27."
+   },
+   {
+    "source_id": "secondary-report_2201",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 28 of 371 over 7 days."
+   }
+  ],
+  "rationale": "Fund $150 to ad_33 in Mumbai ($4.42 per outcome, 8.0% eligible case return rate)."
+ }
+}

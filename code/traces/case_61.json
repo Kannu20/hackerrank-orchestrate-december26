@@ -1,0 +1,294 @@
+{
+ "case_id": "case_61",
+ "request": {
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would explaining the first session more plainly improve verified opens? Placement approval requires the shipped creative to use football-season first-app-session explainer. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-17",
+  "decision_deadline": "2026-09-19",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "found": true,
+    "file": "draftkings"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_61"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1087",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_1088",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1087",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    "delivery_1968",
+    "delivery_1969"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1088",
+    "as_of": "2026-09-17"
+   },
+   "result": [
+    "delivery_1970"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "scope": "scope_1088",
+     "spend": 773.58,
+     "outcomes": 114,
+     "primary": 6.79,
+     "secondary": 2.24,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_1087",
+     "spend": 635.16,
+     "outcomes": 78,
+     "primary": 8.14,
+     "secondary": 1.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1087",
+     "spend": 635.16,
+     "outcomes": 78,
+     "primary": 8.14,
+     "secondary": 2.27,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1087",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1390,
+    "output_tokens": 250,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_63",
+      "element": "ad_copy",
+      "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+      "proposed_change": "Keep the existing copy visible without changes as funded by Python.",
+      "reason": "Ad 63 meets the secondary limit and is funded under scope 1087.",
+      "source_id": "ad_63"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_63",
+       "ad_64"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_1087",
+       "budget_usd"
+      ],
+      "decision_rule": "primary <= 8.14 and secondary_limit <= 5%"
+     },
+     "rationale": "Fund $140 to ad_63 in designated area A with a cost of $8.14 per outcome and a 1.67% install eligibility rejection rate, which meets the limit of <= 5%. Ad 64 was rejected despite identical primary performance due to a higher secondary install eligibility rejection rate of 2.27%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_61",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1087"
+    },
+    "spend_usd": 635.16,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "ad_copy",
+    "reference": "Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.",
+    "proposed_change": "Keep the existing copy visible without changes as funded by Python.",
+    "reason": "Ad 63 meets the secondary limit and is funded under scope 1087.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_61",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-17."
+   },
+   {
+    "source_id": "campaign_14",
+    "detail": "Campaign brief draftkings.md"
+   },
+   {
+    "source_id": "scope_1087",
+    "detail": "Eligible designated area A facebook_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_1968",
+    "detail": "ad_63 ran in designated area A on 2026-08-01: $635.16 spend, 42,890 impressions, 1299 clicks."
+   },
+   {
+    "source_id": "outcome-report_4136",
+    "detail": "designated area A ad_63: 78 qualifying outcomes reported 2026-08-04."
+   },
+   {
+    "source_id": "secondary-report_2035",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 6 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4138",
+    "detail": "designated area A ad_64: 78 qualifying outcomes reported 2026-08-04."
+   },
+   {
+    "source_id": "secondary-report_2036",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 6 of 264 over 3 days."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Creative of ad_63"
+   }
+  ],
+  "rationale": "Fund $140 to ad_63 in designated area A with a cost of $8.14 per outcome and a 1.67% install eligibility rejection rate, which meets the limit of <= 5%. Ad 64 was rejected despite identical primary performance due to a higher secondary install eligibility rejection rate of 2.27%."
+ }
+}

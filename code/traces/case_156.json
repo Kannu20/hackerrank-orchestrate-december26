@@ -1,0 +1,349 @@
+{
+ "case_id": "case_156",
+ "request": {
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "question": "The latest performance deck credits one creative for net fulfilled featured Apple units. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_156"
+   },
+   "result": [
+    {
+     "scope_id": "scope_725",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 62.0
+    },
+    {
+     "scope_id": "scope_726",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_725",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1417",
+    "delivery_1418"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_726",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1419"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_725",
+     "spend": 1090.65,
+     "outcomes": 187,
+     "primary": 187,
+     "secondary": 2.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_725",
+     "spend": 1090.65,
+     "outcomes": 121,
+     "primary": 121,
+     "secondary": 3.7,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_726",
+     "spend": 1158.85,
+     "outcomes": 88,
+     "primary": 88,
+     "secondary": 3.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_725",
+     "usd": 62
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_726",
+     "usd": 35
+    },
+    {
+     "unallocated": 28.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1580,
+    "output_tokens": 274,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_09",
+      "element": "image",
+      "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_09"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_09",
+       "ad_11"
+      ],
+      "varied": [
+       "ad_variant_id"
+      ],
+      "held_fixed": [
+       "scope_725",
+       "budget_usd"
+      ],
+      "decision_rule": "Primary metric net_fulfilled_featured_apple_unit max and secondary limit late_gift_fulfillment_rate <= 6%"
+     },
+     "rationale": "Fund $62 to ad_09 in Twin Cities, yielding 187 outcomes with a 2.41% late gift fulfillment rate, and $35 to ad_11 in Chicago, yielding 88 outcomes with a 3.45% late gift fulfillment rate. The remaining $28 is left unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_156",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 187,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 187,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_725"
+    },
+    "spend_usd": 1090.65,
+    "qualifying_outcomes": 121,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 121,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_726"
+    },
+    "spend_usd": 1158.85,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 88,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image",
+    "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_09"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_156",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_725",
+    "detail": "Eligible Twin Cities instagram_stories iOS placement; cap $62."
+   },
+   {
+    "source_id": "scope_726",
+    "detail": "Eligible Chicago instagram_stories Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_186",
+    "detail": "ad_09 limit $62 effective 2026-12-16: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1417",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-01: $1,090.65 spend, 103,226 impressions, 2457 clicks."
+   },
+   {
+    "source_id": "delivery_1419",
+    "detail": "ad_11 ran in Chicago on 2026-12-01: $1,158.85 spend, 88,193 impressions, 2672 clicks."
+   },
+   {
+    "source_id": "outcome-report_2984",
+    "detail": "Twin Cities ad_09: 187 qualifying outcomes reported 2026-12-06."
+   },
+   {
+    "source_id": "secondary-report_1486",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 22 of 913 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2986",
+    "detail": "Twin Cities ad_11: 121 qualifying outcomes reported 2026-12-06."
+   },
+   {
+    "source_id": "secondary-report_1487",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 52 of 1404 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2988",
+    "detail": "Chicago ad_11: 88 qualifying outcomes reported 2026-12-06."
+   },
+   {
+    "source_id": "secondary-report_1488",
+    "detail": "Chicago ad_11 late_gift_fulfillment_rate: 22 of 638 over 3 days."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Creative for ad_09: media/target/apple-watch-series-12-1413050974101019.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "Fund $62 to ad_09 in Twin Cities, yielding 187 outcomes with a 2.41% late gift fulfillment rate, and $35 to ad_11 in Chicago, yielding 88 outcomes with a 3.45% late gift fulfillment rate. The remaining $28 is left unallocated because no further eligible, limit-passing room exists."
+ }
+}

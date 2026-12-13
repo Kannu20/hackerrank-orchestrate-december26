@@ -1,0 +1,256 @@
+{
+ "case_id": "case_232",
+ "request": {
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for fulfilled paid featured-drink orders. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_102 only if the current cohort has a settled count of zero. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_232"
+   },
+   "result": [
+    {
+     "scope_id": "scope_440",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_441",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_440",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    "delivery_983",
+    "delivery_984"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_441",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    "delivery_985"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_440",
+     "spend": 480.52,
+     "outcomes": 48,
+     "primary": 10.01,
+     "secondary": 5.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 67.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_440",
+     "spend": 404.64,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_441",
+     "spend": 202.32,
+     "outcomes": 8,
+     "primary": 25.29,
+     "secondary": 4.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_440",
+     "usd": 67
+    },
+    {
+     "unallocated": 68.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "fallback_deterministic",
+    "error": "HTTP 429"
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_232",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 480.52,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_440"
+    },
+    "spend_usd": 404.64,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_232",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_440",
+    "detail": "Eligible Los Angeles google_display iOS placement; cap $135."
+   },
+   {
+    "source_id": "ad-limit_93",
+    "detail": "ad_101 limit $67 effective 2026-07-21: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_984",
+    "detail": "ad_101 ran in Los Angeles on 2026-07-11: $480.52 spend, 46,793 impressions, 636 clicks."
+   },
+   {
+    "source_id": "outcome-report_2017",
+    "detail": "Los Angeles ad_101: 48 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_1053",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 12 of 202 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2018",
+    "detail": "Los Angeles ad_102 qualifying outcomes pending; settles 2026-07-25."
+   },
+   {
+    "source_id": "secondary-report_1052",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 11 of 198 over 3 days."
+   }
+  ],
+  "rationale": "Fund $67 to ad_101 in Los Angeles ($10.01 per outcome, 5.94% paid pickup cancellation rate). ad_102's current cohort does not have a settled count of zero, so no follow-up creative test is recommended. $68 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

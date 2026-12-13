@@ -1,0 +1,349 @@
+{
+ "case_id": "case_526",
+ "request": {
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "question": "The latest performance deck credits one creative for fulfilled first app orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_526"
+   },
+   "result": [
+    {
+     "scope_id": "scope_990",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 65.0
+    },
+    {
+     "scope_id": "scope_991",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_990",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    "delivery_1821",
+    "delivery_1822"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_991",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    "delivery_1823"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_990",
+     "spend": 903.87,
+     "outcomes": 154,
+     "primary": 5.87,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_990",
+     "spend": 903.87,
+     "outcomes": 88,
+     "primary": 10.27,
+     "secondary": 7.91,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_991",
+     "spend": 960.41,
+     "outcomes": 55,
+     "primary": 17.46,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_990",
+     "usd": 65
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_991",
+     "usd": 35
+    },
+    {
+     "unallocated": 30.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1565,
+    "output_tokens": 296,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_97",
+      "element": "image",
+      "reference": "media/puma/app-early-access-1829335934289583.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_97"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_97",
+       "ad_98"
+      ],
+      "varied": [
+       "creative_variant"
+      ],
+      "held_fixed": [
+       "scope_id",
+       "daily_budget",
+       "audience"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be lower with seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "Fund $65 to ad_97 in Colorado because it achieved $5.87 per outcome with a 5.88% seven-day uninstall rate, while $35 is allocated to ad_98 in Texas at $17.46 per outcome with a 6.25% uninstall rate. The remaining $30 stays unallocated since no further eligible room exists under the caps. We reject higher-cost options like ad_98 in Colorado, which cost $10.27 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_526",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "allocation_usd": 65
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_990"
+    },
+    "spend_usd": 903.87,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_991"
+    },
+    "spend_usd": 960.41,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 17.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "image",
+    "reference": "media/puma/app-early-access-1829335934289583.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_526",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_990",
+    "detail": "Eligible Colorado facebook_feed iOS placement; cap $65."
+   },
+   {
+    "source_id": "scope_991",
+    "detail": "Eligible Texas facebook_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_407",
+    "detail": "ad_97 limit $65 effective 2026-10-14: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1822",
+    "detail": "ad_97 ran in Colorado on 2026-09-17: $903.87 spend, 63,170 impressions, 2361 clicks."
+   },
+   {
+    "source_id": "delivery_1823",
+    "detail": "ad_98 ran in Texas on 2026-09-17: $960.41 spend, 63,847 impressions, 1730 clicks."
+   },
+   {
+    "source_id": "outcome-report_3828",
+    "detail": "Colorado ad_97: 154 qualifying outcomes reported 2026-09-21."
+   },
+   {
+    "source_id": "secondary-report_1891",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 33 of 561 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3826",
+    "detail": "Colorado ad_98: 88 qualifying outcomes reported 2026-09-21."
+   },
+   {
+    "source_id": "secondary-report_1890",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 66 of 834 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3830",
+    "detail": "Texas ad_98: 55 qualifying outcomes reported 2026-09-21."
+   },
+   {
+    "source_id": "secondary-report_1892",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 22 of 352 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative for ad_97: media/puma/app-early-access-1829335934289583.jpg; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Fund $65 to ad_97 in Colorado because it achieved $5.87 per outcome with a 5.88% seven-day uninstall rate, while $35 is allocated to ad_98 in Texas at $17.46 per outcome with a 6.25% uninstall rate. The remaining $30 stays unallocated since no further eligible room exists under the caps. We reject higher-cost options like ad_98 in Colorado, which cost $10.27 per outcome."
+ }
+}

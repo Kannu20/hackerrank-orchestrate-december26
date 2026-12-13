@@ -1,0 +1,243 @@
+{
+ "case_id": "case_589",
+ "request": {
+  "case_id": "case_589",
+  "campaign_id": "campaign_11",
+  "question": "Which additional spend can we actually use for net contribution from retained eligible playsets before the next operating cutoff? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_589"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1037",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_1038",
+     "region": "Midwest",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1037",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1888"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1038",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1889"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1037",
+     "spend": 1646.88,
+     "outcomes": 352,
+     "primary": 7505.12,
+     "secondary": 5.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1038",
+     "spend": 1646.88,
+     "outcomes": 256,
+     "primary": 5009.12,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1037",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_589",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1037"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1037"
+    },
+    "spend_usd": 1646.88,
+    "qualifying_outcomes": 352,
+    "primary": {
+     "name": "net_value",
+     "value": 7505.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1038"
+    },
+    "spend_usd": 1646.88,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "net_value",
+     "value": 5009.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_589",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_1037",
+    "detail": "Eligible Northeast instagram_feed iPadOS placement; cap $125."
+   },
+   {
+    "source_id": "scope_1038",
+    "detail": "Eligible Midwest instagram_feed Android placement; cap $125."
+   },
+   {
+    "source_id": "ad-limit_460",
+    "detail": "ad_50 limit $125 effective 2026-12-11: Provisional allocation before review of playset SKU stock before the gift-delivery promise"
+   },
+   {
+    "source_id": "ad-limit_461",
+    "detail": "ad_50 limit $125 effective 2026-12-16: Updated operations approval for playset SKU stock before the gift-delivery promise. Availa"
+   },
+   {
+    "source_id": "ad-limit_462",
+    "detail": "ad_50 limit $125 effective 2026-12-21: Next release for playset SKU stock before the gift-delivery promise."
+   },
+   {
+    "source_id": "delivery_1888",
+    "detail": "ad_50 ran in Northeast on 2026-12-03: $1,646.88 spend, 153,380 impressions, 4814 clicks."
+   },
+   {
+    "source_id": "outcome-report_3971",
+    "detail": "Northeast ad_50: 352 qualifying outcomes reported 2026-12-10."
+   },
+   {
+    "source_id": "secondary-report_1957",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 49 of 945 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3973",
+    "detail": "Midwest ad_51: 256 qualifying outcomes reported 2026-12-10."
+   },
+   {
+    "source_id": "secondary-report_1958",
+    "detail": "Midwest ad_51 late_gift_delivery_rate: 35 of 630 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_50 in Northeast ($7,505.12 net, 5.19% late gift delivery rate)."
+ }
+}

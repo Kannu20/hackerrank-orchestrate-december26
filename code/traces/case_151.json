@@ -1,0 +1,296 @@
+{
+ "case_id": "case_151",
+ "request": {
+  "case_id": "case_151",
+  "campaign_id": "campaign_26",
+  "question": "Which creative earns the next $155 when the client is optimizing for net contribution from retained Coastal Collection orders and caps the Coastal Collection return rate at 8%? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_151"
+   },
+   "result": [
+    {
+     "scope_id": "scope_394",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_395",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_394",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_914",
+    "delivery_915"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_395",
+    "as_of": "2026-06-21"
+   },
+   "result": [
+    "delivery_916"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_394",
+     "spend": 541.24,
+     "outcomes": 112,
+     "primary": 4162.76,
+     "secondary": 9.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_123",
+     "scope": "scope_395",
+     "spend": 676.55,
+     "outcomes": 154,
+     "primary": 5791.45,
+     "secondary": 7.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_394",
+     "spend": 541.24,
+     "outcomes": 77,
+     "primary": 2692.76,
+     "secondary": 6.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "scope": "scope_394",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1298,
+    "output_tokens": 262,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_124",
+      "element": "ad_copy",
+      "reference": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+      "proposed_change": "Retain copy structure while ensuring compliance with return rate caps",
+      "reason": "ad_124 satisfies the coastal collection return rate cap of 8.0%",
+      "source_id": "ad_124"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_124_test_a",
+       "ad_124_test_b"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "media_path",
+       "cta",
+       "scope_id",
+       "budget_usd"
+      ],
+      "decision_rule": "Maximize net_value while secondary_limit coastal_collection_return_rate <= 8%"
+     },
+     "rationale": "Fund $155 to ad_124 in New York, which generates $2,692.76 net with a 6.0% coastal collection return rate. ad_123 was rejected because its 9.0% return rate misses the <= 8% limit despite a higher primary metric."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_151",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "net_value",
+     "value": 4162.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 9.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_394"
+    },
+    "spend_usd": 541.24,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 2692.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "ad_copy",
+    "reference": "QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection",
+    "proposed_change": "Retain copy structure while ensuring compliance with return rate caps",
+    "reason": "ad_124 satisfies the coastal collection return rate cap of 8.0%",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_151",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-21."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_394",
+    "detail": "Eligible New York instagram_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_915",
+    "detail": "ad_124 ran in New York on 2026-06-07: $541.24 spend, 31,673 impressions, 944 clicks."
+   },
+   {
+    "source_id": "outcome-report_1859",
+    "detail": "New York ad_123: 112 qualifying outcomes reported 2026-06-15."
+   },
+   {
+    "source_id": "secondary-report_983",
+    "detail": "New York ad_123 coastal_collection_return_rate: 36 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1861",
+    "detail": "New York ad_124: 77 qualifying outcomes reported 2026-06-15."
+   },
+   {
+    "source_id": "secondary-report_984",
+    "detail": "New York ad_124 coastal_collection_return_rate: 18 of 300 over 7 days."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Creative of ad_124"
+   }
+  ],
+  "rationale": "Fund $155 to ad_124 in New York, which generates $2,692.76 net with a 6.0% coastal collection return rate. ad_123 was rejected because its 9.0% return rate misses the <= 8% limit despite a higher primary metric."
+ }
+}

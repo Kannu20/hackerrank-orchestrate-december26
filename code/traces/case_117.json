@@ -1,0 +1,368 @@
+{
+ "case_id": "case_117",
+ "request": {
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for confirmed free-gift claims? Explain which breakdown matters. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-12",
+  "decision_deadline": "2026-12-14",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "found": true,
+    "file": "cadbury"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_117"
+   },
+   "result": [
+    {
+     "scope_id": "scope_706",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_707",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 0.0
+    },
+    {
+     "scope_id": "scope_708",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_706",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    "delivery_1393",
+    "delivery_1394"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_707",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    "delivery_1395",
+    "delivery_1396"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_708",
+    "as_of": "2026-12-12"
+   },
+   "result": [
+    "delivery_1397",
+    "delivery_1398"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_706",
+     "spend": 627.75,
+     "outcomes": 153,
+     "primary": 4.1,
+     "secondary": 4.92,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_707",
+     "spend": 627.75,
+     "outcomes": 72,
+     "primary": 8.72,
+     "secondary": 5.62,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_708",
+     "spend": 1673.82,
+     "outcomes": 180,
+     "primary": 9.3,
+     "secondary": 4.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_706",
+     "spend": 627.75,
+     "outcomes": 81,
+     "primary": 7.75,
+     "secondary": 3.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_707",
+     "spend": 627.75,
+     "outcomes": 189,
+     "primary": 3.32,
+     "secondary": 3.51,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_708",
+     "spend": 1185.57,
+     "outcomes": 261,
+     "primary": 4.54,
+     "secondary": 5.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_706",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_117",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_706"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.75,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_707"
+    },
+    "spend_usd": 627.75,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 3.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_117",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-12."
+   },
+   {
+    "source_id": "campaign_04",
+    "detail": "Campaign brief cadbury.md"
+   },
+   {
+    "source_id": "scope_706",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "scope_707",
+    "detail": "Eligible Greater London facebook_feed web placement; cap $0."
+   },
+   {
+    "source_id": "delivery_1393",
+    "detail": "ad_21 ran in Greater London on 2026-11-22: $627.75 spend, 47,788 impressions, 1258 clicks."
+   },
+   {
+    "source_id": "outcome-report_2934",
+    "detail": "Greater London ad_21: 153 qualifying outcomes reported 2026-11-25."
+   },
+   {
+    "source_id": "secondary-report_1462",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 24 of 488 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2936",
+    "detail": "Greater London ad_23: 81 qualifying outcomes reported 2026-11-25."
+   },
+   {
+    "source_id": "secondary-report_1463",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 9 of 261 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2938",
+    "detail": "Greater London ad_21: 72 qualifying outcomes reported 2026-11-25."
+   },
+   {
+    "source_id": "secondary-report_1464",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 30 of 534 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2940",
+    "detail": "Greater London ad_23: 189 qualifying outcomes reported 2026-11-25."
+   },
+   {
+    "source_id": "secondary-report_1465",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 18 of 513 over 3 days."
+   }
+  ],
+  "rationale": "Fund $135 to ad_21 in Greater London ($4.10 per outcome, 4.92% rejected eligible area claim rate). ad_23 in Greater London ranks higher on the primary metric but has no spend room."
+ }
+}

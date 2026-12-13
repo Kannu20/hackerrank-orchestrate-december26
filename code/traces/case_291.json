@@ -1,0 +1,246 @@
+{
+ "case_id": "case_291",
+ "request": {
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "question": "A Hershey’s Northeast retail partner has approved one Creme Bar placement. Use the signed basket contribution, offer credit and media cost to choose which version to reserve, while protecting the featured bar substitution rate. Count one paid and fulfilled order if it retains a featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "net_value",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.65",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_291"
+   },
+   "result": [
+    {
+     "scope_id": "scope_475",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_476",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_475",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_1037",
+    "delivery_1038"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_476",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_1039"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_475",
+     "spend": 1059.52,
+     "outcomes": 308,
+     "primary": 49.3,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_476",
+     "spend": 1059.52,
+     "outcomes": 363,
+     "primary": null,
+     "secondary": 7.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_475",
+     "spend": 1059.52,
+     "outcomes": 242,
+     "primary": 88.4,
+     "secondary": 7.46,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "scope": "scope_475",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_291",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "spend_usd": 1059.52,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "net_value",
+     "value": 49.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_475"
+    },
+    "spend_usd": 1059.52,
+    "qualifying_outcomes": 242,
+    "primary": {
+     "name": "net_value",
+     "value": 88.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_291",
+    "detail": "Budget $160, objective net_value, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_475",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "ad-limit_763",
+    "detail": "ad_128 limit $160 effective 2026-05-06: Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualify"
+   },
+   {
+    "source_id": "delivery_1038",
+    "detail": "ad_128 ran in Northeast on 2026-04-23: $1,059.52 spend, 76,454 impressions, 3257 clicks."
+   },
+   {
+    "source_id": "outcome-report_2143",
+    "detail": "Northeast ad_127: 308 qualifying outcomes reported 2026-05-01."
+   },
+   {
+    "source_id": "secondary-report_1106",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 75 of 975 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2145",
+    "detail": "Northeast ad_128: 242 qualifying outcomes reported 2026-05-01."
+   },
+   {
+    "source_id": "secondary-report_1107",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 55 of 737 over 3 days."
+   }
+  ],
+  "rationale": "Fund $160 to ad_128 in Northeast ($88.40 net, 7.46% featured bar substitution rate)."
+ }
+}

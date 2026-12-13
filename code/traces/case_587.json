@@ -1,0 +1,322 @@
+{
+ "case_id": "case_587",
+ "request": {
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified two-channel cross-posts? Use delivery_2335 as the reference extract for this review. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-11",
+  "decision_deadline": "2026-04-14",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "found": true,
+    "file": "fanout"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_587"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1350",
+     "region": "US Eastern",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1351",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_1352",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1350",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    "delivery_2335"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1351",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    "delivery_2332",
+    "delivery_2333"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1352",
+    "as_of": "2026-04-11"
+   },
+   "result": [
+    "delivery_2334"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1350",
+     "spend": 320.04,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_1351",
+     "spend": 338.94,
+     "outcomes": 90,
+     "primary": 3.77,
+     "secondary": 10.42,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1351",
+     "spend": 338.94,
+     "outcomes": 66,
+     "primary": 5.14,
+     "secondary": 9.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1352",
+     "spend": 399.18,
+     "outcomes": 150,
+     "primary": 2.66,
+     "secondary": 9.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1351",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1513,
+    "output_tokens": 243,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_58",
+      "element": "ad_copy",
+      "reference": "Schedule a test post\nOpen on the calendar",
+      "proposed_change": "Retain the current copy as it yields stronger performance",
+      "reason": "ad_58 achieves a better cost per outcome of $3.77 compared to ad_61 at $5.14.",
+      "source_id": "ad_58"
+     },
+     "proposed_test": null,
+     "rationale": "delivery_2335 is not a usable benchmark: its scope scope_1350 (New workspaces preparing a first announcement for two channels) is not an eligible audience for this request; it reports no first_confirmed_two_channel_cross_post outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. Fund $135 to ad_58 in US Eastern ($3.77 per outcome, 10.42% two channel publication failure rate). We reject ad_61 because its cost per outcome is higher at $5.14."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_587",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1351"
+    },
+    "spend_usd": 338.94,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad_copy",
+    "reference": "Schedule a test post\nOpen on the calendar",
+    "proposed_change": "Retain the current copy as it yields stronger performance",
+    "reason": "ad_58 achieves a better cost per outcome of $3.77 compared to ad_61 at $5.14.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_587",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-11."
+   },
+   {
+    "source_id": "campaign_13",
+    "detail": "Campaign brief fanout.md"
+   },
+   {
+    "source_id": "scope_1351",
+    "detail": "Eligible US Eastern workspace_prompt web placement; cap $135."
+   },
+   {
+    "source_id": "delivery_2332",
+    "detail": "ad_58 ran in US Eastern on 2026-03-31: $338.94 spend, 31,644 impressions, 1002 clicks."
+   },
+   {
+    "source_id": "outcome-report_4903",
+    "detail": "delivery_2335 landing_engaged_session: 156 (Engaged sessions. The final day is a partial export. Reporting window 2026-03-04 through 2026-03-10.)"
+   },
+   {
+    "source_id": "outcome-report_4904",
+    "detail": "delivery_2335 landing_page_session: 4464 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2335",
+    "detail": "Reference extract: ad_58 (Fanout, campaign) in scope_1350 on 2026-03-10, 32,898 impressions, 870 clicks, $320.04 spend."
+   },
+   {
+    "source_id": "outcome-report_4897",
+    "detail": "US Eastern ad_58: 90 qualifying outcomes reported 2026-04-03."
+   },
+   {
+    "source_id": "secondary-report_2347",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 30 of 288 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4899",
+    "detail": "US Eastern ad_61: 66 qualifying outcomes reported 2026-04-03."
+   },
+   {
+    "source_id": "secondary-report_2348",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 30 of 306 over 3 days."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative of ad_58"
+   }
+  ],
+  "rationale": "delivery_2335 is not a usable benchmark: its scope scope_1350 (New workspaces preparing a first announcement for two channels) is not an eligible audience for this request; it reports no first_confirmed_two_channel_cross_post outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. Fund $135 to ad_58 in US Eastern ($3.77 per outcome, 10.42% two channel publication failure rate). We reject ad_61 because its cost per outcome is higher at $5.14."
+ }
+}

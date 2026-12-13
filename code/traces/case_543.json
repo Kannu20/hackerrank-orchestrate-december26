@@ -1,0 +1,302 @@
+{
+ "case_id": "case_543",
+ "request": {
+  "case_id": "case_543",
+  "campaign_id": "campaign_19",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for first paid delivered eligible app orders? Explain which breakdown matters. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_543"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1003",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1004",
+     "region": "Hyderabad",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1005",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1003",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_1841",
+    "delivery_1842"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1004",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_1843",
+    "delivery_1844"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1005",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_1845",
+    "delivery_1846"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1003",
+     "spend": 761.2,
+     "outcomes": 152,
+     "primary": 5.01,
+     "secondary": 7.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1004",
+     "spend": 761.2,
+     "outcomes": 80,
+     "primary": 9.52,
+     "secondary": 6.9,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1005",
+     "spend": 2029.84,
+     "outcomes": 176,
+     "primary": 11.53,
+     "secondary": 7.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1003",
+     "spend": 761.2,
+     "outcomes": 88,
+     "primary": 8.65,
+     "secondary": 7.32,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1004",
+     "spend": 761.2,
+     "outcomes": 184,
+     "primary": 4.14,
+     "secondary": 7.73,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1005",
+     "spend": 1437.84,
+     "outcomes": 248,
+     "primary": 5.8,
+     "secondary": 8.11,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_1003",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_543",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_1003"
+    },
+    "spend_usd": 761.2,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.65,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_543",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_1003",
+    "detail": "Eligible Hyderabad app_acquisition iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_1841",
+    "detail": "ad_85 ran in Hyderabad on 2026-04-18: $761.20 spend, 144,304 impressions, 4288 clicks."
+   },
+   {
+    "source_id": "outcome-report_3870",
+    "detail": "Hyderabad ad_85: 152 qualifying outcomes reported 2026-04-23."
+   },
+   {
+    "source_id": "secondary-report_1910",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 72 of 976 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3872",
+    "detail": "Hyderabad ad_86: 88 qualifying outcomes reported 2026-04-23."
+   },
+   {
+    "source_id": "secondary-report_1911",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 39 of 533 over 3 days."
+   }
+  ],
+  "rationale": "Fund $120 to ad_85 in Hyderabad ($5.01 per outcome, 7.38% first order delivery failure rate)."
+ }
+}

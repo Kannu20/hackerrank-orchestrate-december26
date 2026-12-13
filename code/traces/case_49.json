@@ -1,0 +1,291 @@
+{
+ "case_id": "case_49",
+ "request": {
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for receipt-verified eligible in-store purchases? Explain which breakdown matters. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_49"
+   },
+   "result": [
+    {
+     "scope_id": "scope_666",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_667",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_668",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_669",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_666",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_1335"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_667",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_1336"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_668",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_1337"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_669",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_1338"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_668",
+     "spend": 382.88,
+     "outcomes": 44,
+     "primary": 8.7,
+     "secondary": 6.76,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_669",
+     "spend": 382.88,
+     "outcomes": 56,
+     "primary": 6.84,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_666",
+     "spend": 382.88,
+     "outcomes": 64,
+     "primary": 5.98,
+     "secondary": 7.59,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_667",
+     "spend": 382.88,
+     "outcomes": 32,
+     "primary": 11.96,
+     "secondary": 8.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "scope": "scope_666",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_49",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_666"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_668"
+    },
+    "spend_usd": 382.88,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 6.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_49",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_666",
+    "detail": "Eligible Parbhani facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "scope_668",
+    "detail": "Eligible Nashik facebook_feed Android placement; cap $150."
+   },
+   {
+    "source_id": "delivery_1335",
+    "detail": "ad_72 ran in Parbhani on 2026-03-13: $382.88 spend, 58,029 impressions, 2052 clicks."
+   },
+   {
+    "source_id": "outcome-report_2811",
+    "detail": "Parbhani ad_72: 64 qualifying outcomes reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1404",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 24 of 316 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2815",
+    "detail": "Nashik ad_71: 44 qualifying outcomes reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1406",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 20 of 296 over 3 days."
+   }
+  ],
+  "rationale": "Fund $150 to ad_72 in Parbhani ($5.98 per outcome, 7.59% invalid campaign code rate)."
+ }
+}

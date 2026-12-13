@@ -1,0 +1,386 @@
+{
+ "case_id": "case_126",
+ "request": {
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "question": "The Northeast Lovable account must reserve one workspace creative. The edits came from the same master, so check the portion that actually ran and the current handoff. Explain what the readout supports and give a follow-up test for the eligible edit. Credit the first qualifying project publication after the assigned starter workflow works and the published URL is verified. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_126"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1120",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_1121",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1120",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    "delivery_2015",
+    "delivery_2016"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1121",
+    "as_of": "2026-02-06"
+   },
+   "result": [
+    "delivery_2017"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_116",
+     "scope": "scope_1121",
+     "spend": 906.93,
+     "outcomes": 153,
+     "primary": 5.93,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_198",
+     "scope": "scope_1120",
+     "spend": 801.9,
+     "outcomes": 39,
+     "primary": 20.56,
+     "secondary": 7.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_199",
+     "scope": "scope_1120",
+     "spend": 801.9,
+     "outcomes": 53,
+     "primary": 15.13,
+     "secondary": 6.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_199",
+     "scope": "scope_1120",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_126"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 2526,
+    "output_tokens": 337,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_199",
+      "element": "video opening",
+      "reference": "00:03.7–00:05.2",
+      "proposed_change": "Cut a version that opens with the 00:03.7–00:05.2 segment of the current video.",
+      "reason": "That segment drew 52 CTA clicks per 8121 playbacks, the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+      "source_id": "video-segment_548"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_199 video opening",
+       "ad_199 with revised video opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and post_publish_verification_failure_rate <= 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "We funded ad_199 in the Northeast scope with $145.00, yielding 53 outcomes at a lower cost of $15.13 per outcome and a post_publish_verification_failure_rate of 6.45%. By contrast, the rejected ad_198 delivered 39 outcomes at a higher cost of $20.56 per outcome and a 7.35% failure rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_126",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_198",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 39,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 20.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_199",
+    "scope": {
+     "scope_id": "scope_1120"
+    },
+    "spend_usd": 801.9,
+    "qualifying_outcomes": 53,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_199",
+    "element": "video opening",
+    "reference": "00:03.7–00:05.2",
+    "proposed_change": "Cut a version that opens with the 00:03.7–00:05.2 segment of the current video.",
+    "reason": "That segment drew 52 CTA clicks per 8121 playbacks, the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+    "source_id": "video-segment_548"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_126",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_198"
+      ],
+      "delivery_ids": [
+       "delivery_2016"
+      ],
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 39,
+      "cost_per_outcome_usd": 20.56,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.35,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_199"
+      ],
+      "delivery_ids": [
+       "delivery_2015"
+      ],
+      "spend_usd": 801.9,
+      "qualifying_outcomes": 53,
+      "cost_per_outcome_usd": 15.13,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.45,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_198) spent $801.90 for 39 qualifying outcomes ($20.56 each); post_publish_verification_failure_rate 7.35% meets the <= 10% limit. arm_02 (ad_199) spent $801.90 for 53 qualifying outcomes ($15.13 each); post_publish_verification_failure_rate 6.45% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_199 video opening",
+     "ad_199 with revised video opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and post_publish_verification_failure_rate <= 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_126",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_1120",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "ad-limit_803",
+    "detail": "ad_199 limit $145 effective 2026-02-03: Preliminary slot spec superseded by the signed handoff. For the workflow-results slot, vie"
+   },
+   {
+    "source_id": "ad-limit_807",
+    "detail": "ad_199 limit $145 effective 2026-02-05: Signed trafficking handoff for both trial variants in this placement. The awareness slot r"
+   },
+   {
+    "source_id": "delivery_2015",
+    "detail": "ad_199 ran in Northeast on 2025-10-07: $801.90 spend, 56,951 impressions, 1323 clicks."
+   },
+   {
+    "source_id": "outcome-report_5231",
+    "detail": "Northeast ad_198: 39 qualifying outcomes reported 2026-02-06."
+   },
+   {
+    "source_id": "secondary-report_2078",
+    "detail": "Northeast ad_198 post_publish_verification_failure_rate: 45 of 612 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5230",
+    "detail": "Northeast ad_199: 53 qualifying outcomes reported 2026-02-06."
+   },
+   {
+    "source_id": "secondary-report_2077",
+    "detail": "Northeast ad_199 post_publish_verification_failure_rate: 36 of 558 over 3 days."
+   },
+   {
+    "source_id": "ab-test_126",
+    "detail": "Completed comparison reported 2026-02-05: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "video-segment_548",
+    "detail": "Segment 00:03.7–00:05.2 drew 52 CTA clicks from 8121 playbacks."
+   },
+   {
+    "source_id": "ad_199",
+    "detail": "Creative for ad_199: media/lovable/tools-that-fit-15s-2671352843267916.mp4; CTA 'None'."
+   }
+  ],
+  "rationale": "We funded ad_199 in the Northeast scope with $145.00, yielding 53 outcomes at a lower cost of $15.13 per outcome and a post_publish_verification_failure_rate of 6.45%. By contrast, the rejected ad_198 delivered 39 outcomes at a higher cost of $20.56 per outcome and a 7.35% failure rate."
+ }
+}

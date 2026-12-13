@@ -1,0 +1,264 @@
+{
+ "case_id": "case_260",
+ "request": {
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_260"
+   },
+   "result": [
+    {
+     "scope_id": "scope_457",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_458",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_457",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_1010",
+    "delivery_1011"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_458",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_1012"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_457",
+     "spend": 160.35,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 5.52,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_458",
+     "spend": 80.16,
+     "outcomes": 6,
+     "primary": 13.36,
+     "secondary": 5.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_457",
+     "spend": 190.41,
+     "outcomes": 36,
+     "primary": 5.29,
+     "secondary": 5.31,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "scope": "scope_457",
+     "usd": 60
+    },
+    {
+     "unallocated": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "input_tokens": 1335,
+    "output_tokens": 122,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "We fund $60 to ad_47 in the Northeast scope, which achieved 36 outcomes at a confirmed cost of $5.29 per outcome and a 5.31% failed guide delivery rate. Ad_46 is rejected because its outcome count is pending rather than a settled count of zero, meaning no follow-up creative test is triggered under the account notes. The remaining $60 stays unallocated as no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_260",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 160.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_457"
+    },
+    "spend_usd": 190.41,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_260",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_457",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "ad-limit_98",
+    "detail": "ad_47 limit $60 effective 2026-08-18: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1011",
+    "detail": "ad_47 ran in Northeast on 2026-08-06: $190.41 spend, 15,498 impressions, 547 clicks."
+   },
+   {
+    "source_id": "outcome-report_2082",
+    "detail": "Northeast ad_46 qualifying outcomes pending; settles 2026-08-23."
+   },
+   {
+    "source_id": "secondary-report_1079",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 16 of 290 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2081",
+    "detail": "Northeast ad_47: 36 qualifying outcomes reported 2026-08-11."
+   },
+   {
+    "source_id": "secondary-report_1080",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 12 of 226 over 3 days."
+   }
+  ],
+  "rationale": "Fund $60 to ad_47 in Northeast ($5.29 per outcome, 5.31% failed guide delivery rate). ad_46's current cohort does not have a settled count of zero, so no follow-up creative test is recommended. $60 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

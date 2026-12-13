@@ -1,0 +1,340 @@
+{
+ "case_id": "case_317",
+ "request": {
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "question": "The account team credits a single creative edit for the improvement in households with four active lines and completed ports. What can we claim and where could we repeat it? Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "found": true,
+    "file": "att"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_317"
+   },
+   "result": [
+    {
+     "scope_id": "scope_148",
+     "region": "Dallas–Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_149",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_148",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    "delivery_555",
+    "delivery_556"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_149",
+    "as_of": "2026-03-14"
+   },
+   "result": [
+    "delivery_557"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_151",
+     "scope": "scope_148",
+     "spend": 475.56,
+     "outcomes": 108,
+     "primary": 4.4,
+     "secondary": 8.73,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_148",
+     "spend": 475.56,
+     "outcomes": 52,
+     "primary": 9.15,
+     "secondary": 8.57,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_149",
+     "spend": 404.24,
+     "outcomes": 128,
+     "primary": 3.16,
+     "secondary": 8.51,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_151",
+     "scope": "scope_148",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_317"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1584,
+    "output_tokens": 274,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_151",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Check all four devices before you start switching your household.",
+      "proposed_change": "Repeat the opening line in future ad expansions to guide users before they switch.",
+      "reason": "The completed comparison isolated this opening line edit, showing it improved outcomes from 52 to 108 and reduced cost per outcome from $9.15 to $4.40 while keeping the transfer failure rate at 8.73% (meeting the <= 10% limit).",
+      "source_id": "ab-test_317"
+     },
+     "proposed_test": null,
+     "rationale": "We are funding $145 to ad_151 in scope_148, which achieved 108 qualifying outcomes at $4.40 each and an 8.73% number transfer failure rate that satisfies the <= 10% secondary limit. The rejected alternative, ad_28, produced 52 outcomes at $9.15 each with an 8.57% failure rate. The completed A/B test confirms that adding the opening line to ad_151 drove the performance improvement."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_317",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_148"
+    },
+    "spend_usd": 475.56,
+    "qualifying_outcomes": 52,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 8.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_151",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Check all four devices before you start switching your household.",
+    "proposed_change": "Repeat the opening line in future ad expansions to guide users before they switch.",
+    "reason": "The completed comparison isolated this opening line edit, showing it improved outcomes from 52 to 108 and reduced cost per outcome from $9.15 to $4.40 while keeping the transfer failure rate at 8.73% (meeting the <= 10% limit).",
+    "source_id": "ab-test_317"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_317",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_28"
+      ],
+      "delivery_ids": [
+       "delivery_555"
+      ],
+      "spend_usd": 475.56,
+      "qualifying_outcomes": 52,
+      "cost_per_outcome_usd": 9.15,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.57,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_151"
+      ],
+      "delivery_ids": [
+       "delivery_556"
+      ],
+      "spend_usd": 475.56,
+      "qualifying_outcomes": 108,
+      "cost_per_outcome_usd": 4.4,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.73,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_28) spent $475.56 for 52 qualifying outcomes ($9.15 each); number_transfer_failure_rate 8.57% meets the <= 10% limit. arm_02 (ad_151) spent $475.56 for 108 qualifying outcomes ($4.40 each); number_transfer_failure_rate 8.73% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_317",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-14."
+   },
+   {
+    "source_id": "campaign_06",
+    "detail": "Campaign brief att.md"
+   },
+   {
+    "source_id": "scope_148",
+    "detail": "Eligible Dallas–Fort Worth instagram_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "delivery_556",
+    "detail": "ad_151 ran in Dallas–Fort Worth on 2026-02-27: $475.56 spend, 31,488 impressions, 1346 clicks."
+   },
+   {
+    "source_id": "outcome-report_1168",
+    "detail": "Dallas–Fort Worth ad_151: 108 qualifying outcomes reported 2026-03-07."
+   },
+   {
+    "source_id": "secondary-report_646",
+    "detail": "Dallas–Fort Worth ad_151 number_transfer_failure_rate: 44 of 504 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1166",
+    "detail": "Dallas–Fort Worth ad_28: 52 qualifying outcomes reported 2026-03-07."
+   },
+   {
+    "source_id": "secondary-report_645",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 24 of 280 over 3 days."
+   },
+   {
+    "source_id": "ab-test_317",
+    "detail": "Completed comparison reported 2026-03-09: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We are funding $145 to ad_151 in scope_148, which achieved 108 qualifying outcomes at $4.40 each and an 8.73% number transfer failure rate that satisfies the <= 10% secondary limit. The rejected alternative, ad_28, produced 52 outcomes at $9.15 each with an 8.57% failure rate. The completed A/B test confirms that adding the opening line to ad_151 drove the performance improvement."
+ }
+}

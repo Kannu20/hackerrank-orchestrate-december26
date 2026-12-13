@@ -1,0 +1,377 @@
+{
+ "case_id": "case_471",
+ "request": {
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "question": "Review the A/B report for retained eligible case orders. Can the team apply the proposed creative edit in Mumbai before the next flight? Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_471"
+   },
+   "result": [
+    {
+     "scope_id": "scope_152",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_153",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_152",
+    "as_of": "2026-05-16"
+   },
+   "result": [
+    "delivery_561",
+    "delivery_562"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_153",
+    "as_of": "2026-05-16"
+   },
+   "result": [
+    "delivery_563"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_152",
+     "spend": 981.6,
+     "outcomes": 184,
+     "primary": 5.33,
+     "secondary": 9.2,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_152",
+     "spend": 981.6,
+     "outcomes": 112,
+     "primary": 8.76,
+     "secondary": 8.74,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_153",
+     "spend": 834.4,
+     "outcomes": 224,
+     "primary": 3.73,
+     "secondary": 9.32,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_152",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_471"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 2561,
+    "output_tokens": 283,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_153",
+      "element": "ad copy",
+      "reference": "Check your iPhone model before choosing a Stack Leatherette color.\nFind the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "proposed_change": "Apply the ad copy edit to ad_153 in Mumbai for the next flight.",
+      "reason": "Ad_153 is the winning variant tested for retained eligible Stack Leatherette orders.",
+      "source_id": "ad_153"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_33",
+       "ad_153"
+      ],
+      "varied": [
+       "ad copy introductory line"
+      ],
+      "held_fixed": [
+       "audience",
+       "placement",
+       "budget",
+       "media asset"
+      ],
+      "decision_rule": "cost_per_outcome <= 8.76 and eligible_case_return_rate <= 10%"
+     },
+     "rationale": "The team can apply ad_153 in Mumbai before the next flight, as it successfully achieved 184 retained eligible case orders at $5.33 each with a 9.2% return rate. The rejected alternative, ad_33, yielded fewer outcomes at a higher cost of $8.76 per outcome and a return rate of 8.74%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_471",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 9.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_152"
+    },
+    "spend_usd": 981.6,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_153",
+    "element": "ad copy",
+    "reference": "Check your iPhone model before choosing a Stack Leatherette color.\nFind the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "proposed_change": "Apply the ad copy edit to ad_153 in Mumbai for the next flight.",
+    "reason": "Ad_153 is the winning variant tested for retained eligible Stack Leatherette orders.",
+    "source_id": "ad_153"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_471",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” The ad has no CTA label"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_33"
+      ],
+      "delivery_ids": [
+       "delivery_561"
+      ],
+      "spend_usd": 981.6,
+      "qualifying_outcomes": 112,
+      "cost_per_outcome_usd": 8.76,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.74,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_153"
+      ],
+      "delivery_ids": [
+       "delivery_562"
+      ],
+      "spend_usd": 981.6,
+      "qualifying_outcomes": 184,
+      "cost_per_outcome_usd": 5.33,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.2,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_33) spent $981.60 for 112 qualifying outcomes ($8.76 each); eligible_case_return_rate 8.74% meets the <= 10% limit. arm_02 (ad_153) spent $981.60 for 184 qualifying outcomes ($5.33 each); eligible_case_return_rate 9.2% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "ad_33",
+     "ad_153"
+    ],
+    "varied": [
+     "ad copy introductory line"
+    ],
+    "held_fixed": [
+     "audience",
+     "placement",
+     "budget",
+     "media asset"
+    ],
+    "decision_rule": "cost_per_outcome <= 8.76 and eligible_case_return_rate <= 10%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_471",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-16."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_152",
+    "detail": "Eligible Mumbai instagram_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "delivery_562",
+    "detail": "ad_153 ran in Mumbai on 2025-12-14: $981.60 spend, 127,649 impressions, 5611 clicks."
+   },
+   {
+    "source_id": "outcome-report_1180",
+    "detail": "Mumbai ad_153: 184 qualifying outcomes reported 2025-12-21."
+   },
+   {
+    "source_id": "secondary-report_652",
+    "detail": "Mumbai ad_153 eligible_case_return_rate: 64 of 696 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1178",
+    "detail": "Mumbai ad_33: 112 qualifying outcomes reported 2025-12-21."
+   },
+   {
+    "source_id": "secondary-report_651",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 72 of 824 over 7 days."
+   },
+   {
+    "source_id": "ab-test_471",
+    "detail": "Completed comparison reported 2025-12-23: ” The ad has no CTA label."
+   },
+   {
+    "source_id": "ad_153",
+    "detail": "Creative for ad_153: media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg; CTA 'None'."
+   }
+  ],
+  "rationale": "The team can apply ad_153 in Mumbai before the next flight, as it successfully achieved 184 retained eligible case orders at $5.33 each with a 9.2% return rate. The rejected alternative, ad_33, yielded fewer outcomes at a higher cost of $8.76 per outcome and a return rate of 8.74%."
+ }
+}

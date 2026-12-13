@@ -1,0 +1,216 @@
+{
+ "case_id": "case_555",
+ "request": {
+  "case_id": "case_555",
+  "campaign_id": "campaign_14",
+  "question": "Can we commit the last $140 today? The client needs eligible attributed first app opens and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "found": true,
+    "file": "draftkings"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_555"
+   },
+   "result": [
+    {
+     "scope_id": "scope_619",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_619",
+    "as_of": "2026-09-15"
+   },
+   "result": [
+    "delivery_1257",
+    "delivery_1258"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_619",
+     "spend": 110.92,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 2.31,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_619",
+     "spend": 110.92,
+     "outcomes": 12,
+     "primary": 9.24,
+     "secondary": 2.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_64",
+     "scope": "scope_619",
+     "usd": 70
+    },
+    {
+     "unallocated": 70.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_555",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 70.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_619"
+    },
+    "spend_usd": 110.92,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_555",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+   },
+   {
+    "source_id": "campaign_14",
+    "detail": "Campaign brief draftkings.md"
+   },
+   {
+    "source_id": "scope_619",
+    "detail": "Eligible designated area A facebook_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "ad-limit_120",
+    "detail": "ad_64 limit $70 effective 2026-09-14: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1258",
+    "detail": "ad_64 ran in designated area A on 2026-09-04: $110.92 spend, 8,355 impressions, 310 clicks."
+   },
+   {
+    "source_id": "outcome-report_2639",
+    "detail": "designated area A ad_63 qualifying outcomes pending; settles 2026-09-18."
+   },
+   {
+    "source_id": "secondary-report_1326",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 3 of 130 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2638",
+    "detail": "designated area A ad_64: 12 qualifying outcomes reported 2026-09-07."
+   },
+   {
+    "source_id": "secondary-report_1327",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 2 of 100 over 3 days."
+   }
+  ],
+  "rationale": "Fund $70 to ad_64 in designated area A ($9.24 per outcome, 2.0% install eligibility rejection rate). $70 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

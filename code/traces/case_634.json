@@ -1,0 +1,212 @@
+{
+ "case_id": "case_634",
+ "request": {
+  "case_id": "case_634",
+  "campaign_id": "campaign_08",
+  "question": "Can we commit the last $155 today? The client needs first completed eligible trade-in estimates and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "found": true,
+    "file": "apple"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_634"
+   },
+   "result": [
+    {
+     "scope_id": "scope_653",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_653",
+    "as_of": "2026-11-04"
+   },
+   "result": [
+    "delivery_1310",
+    "delivery_1311"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_653",
+     "spend": 94.36,
+     "outcomes": 19,
+     "primary": 4.97,
+     "secondary": 6.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_653",
+     "spend": 94.36,
+     "outcomes": 10,
+     "primary": 9.44,
+     "secondary": 5.49,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_653",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_634",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.97,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_653"
+    },
+    "spend_usd": 94.36,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_634",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-04."
+   },
+   {
+    "source_id": "campaign_08",
+    "detail": "Campaign brief apple.md"
+   },
+   {
+    "source_id": "scope_653",
+    "detail": "Eligible California google_display iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1310",
+    "detail": "ad_37 ran in California on 2026-10-24: $94.36 spend, 10,900 impressions, 381 clicks."
+   },
+   {
+    "source_id": "outcome-report_2761",
+    "detail": "California ad_37: 19 qualifying outcomes reported 2026-11-04."
+   },
+   {
+    "source_id": "secondary-report_1379",
+    "detail": "California ad_37 invalid_estimate_rate: 6 of 97 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2759",
+    "detail": "California ad_38: 10 qualifying outcomes reported 2026-10-27."
+   },
+   {
+    "source_id": "secondary-report_1380",
+    "detail": "California ad_38 invalid_estimate_rate: 5 of 91 over 3 days."
+   }
+  ],
+  "rationale": "Fund $155 to ad_37 in California ($4.97 per outcome, 6.19% invalid estimate rate)."
+ }
+}

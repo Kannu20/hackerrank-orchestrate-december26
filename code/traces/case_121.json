@@ -1,0 +1,383 @@
+{
+ "case_id": "case_121",
+ "request": {
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "question": "Nike wants more first purchases to stay sold after the returns window. Propose a test that gives buyers a size cue earlier. Use the mature evidence to fund the approved rollout placements in California and New York up to their applicable caps. Assess a separate test slot in California using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm plus a one-time $6 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": "184",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "found": true,
+    "file": "nike"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_121"
+   },
+   "result": [
+    {
+     "scope_id": "scope_319",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 91.0
+    },
+    {
+     "scope_id": "scope_320",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 70.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_319",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    "delivery_798",
+    "delivery_800"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_320",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    "delivery_799"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_319",
+     "spend": 92.0,
+     "outcomes": 26,
+     "primary": 3.54,
+     "secondary": 7.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 52.0
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_319",
+     "spend": 92.0,
+     "outcomes": 33,
+     "primary": 2.79,
+     "secondary": 13.11,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 91.0
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_320",
+     "spend": 92.0,
+     "outcomes": 19,
+     "primary": 4.84,
+     "secondary": 8.16,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 184.0
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_319",
+     "usd": 52
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_320",
+     "usd": 70
+    },
+    {
+     "unallocated": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1799,
+    "output_tokens": 355,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_92",
+      "element": "image",
+      "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_92"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_92 image",
+       "ad_92 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and eligible air monarch iv return rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $52 to ad_92 in California ($3.54 per outcome, 7.55% eligible air monarch iv return rate) and $70 to ad_93 in New York ($4.84 per outcome, 8.16% eligible air monarch iv return rate) up to their caps. ad_93 in California was rejected because its return rate of 13.11% misses the <= 10% limit despite a lower primary cost of $2.79 per outcome. The remaining $62 allows a separate California test slot meeting the $27 per arm minimum and $6 setup fee rule."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_121",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "allocation_usd": 52
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "allocation_usd": 70
+   }
+  ],
+  "unallocated_budget_usd": 62.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_319"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_320"
+    },
+    "spend_usd": 92.0,
+    "qualifying_outcomes": 19,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "element": "image",
+    "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_92"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_92 image",
+     "ad_92 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and eligible air monarch iv return rate stays at or below 10% once both arms settle; otherwise keep the current version.",
+    "estimated_cost_usd": 60.0,
+    "available_for_test_usd": 62.0,
+    "fits_budget": true,
+    "per_arm_minimum_usd": 27.0,
+    "affordable_per_arm_usd": 28.0
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_121",
+    "detail": "Budget $184, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23."
+   },
+   {
+    "source_id": "campaign_20",
+    "detail": "Campaign brief nike.md"
+   },
+   {
+    "source_id": "scope_319",
+    "detail": "Eligible California facebook_feed iOS placement; cap $91."
+   },
+   {
+    "source_id": "scope_320",
+    "detail": "Eligible New York facebook_feed Android placement; cap $70."
+   },
+   {
+    "source_id": "ad-limit_57",
+    "detail": "ad_92 limit $83 effective 2026-09-18: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_58",
+    "detail": "ad_92 limit $52 effective 2026-09-22: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_798",
+    "detail": "ad_92 ran in California on 2026-09-11: $92 spend, 9,450 impressions, 250 clicks."
+   },
+   {
+    "source_id": "delivery_799",
+    "detail": "ad_93 ran in New York on 2026-09-11: $92 spend, 9,860 impressions, 289 clicks."
+   },
+   {
+    "source_id": "outcome-report_1595",
+    "detail": "California ad_92: 26 qualifying outcomes reported 2026-09-19."
+   },
+   {
+    "source_id": "secondary-report_867",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 4 of 53 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1599",
+    "detail": "California ad_93: 33 qualifying outcomes reported 2026-09-19."
+   },
+   {
+    "source_id": "secondary-report_869",
+    "detail": "California ad_93 eligible_air_monarch_iv_return_rate: 8 of 61 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1597",
+    "detail": "New York ad_93: 19 qualifying outcomes reported 2026-09-19."
+   },
+   {
+    "source_id": "secondary-report_868",
+    "detail": "New York ad_93 eligible_air_monarch_iv_return_rate: 4 of 49 over 7 days."
+   },
+   {
+    "source_id": "ad_92",
+    "detail": "Creative for ad_92: media/nike/air-monarch-on-and-off-field-1362780035846833.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "Fund $52 to ad_92 in California ($3.54 per outcome, 7.55% eligible air monarch iv return rate) and $70 to ad_93 in New York ($4.84 per outcome, 8.16% eligible air monarch iv return rate) up to their caps. ad_93 in California was rejected because its return rate of 13.11% misses the <= 10% limit despite a lower primary cost of $2.79 per outcome. The remaining $62 allows a separate California test slot meeting the $27 per arm minimum and $6 setup fee rule."
+ }
+}

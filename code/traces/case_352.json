@@ -1,0 +1,382 @@
+{
+ "case_id": "case_352",
+ "request": {
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "question": "AT&T is seeing interest from households that may have fewer than four eligible phones. Recommend a test that could qualify them earlier. Use the mature evidence to fund the approved rollout placements in Dallas–Fort Worth and Houston up to their applicable caps. Assess a separate test slot in Dallas–Fort Worth using the balance after those rollout allocations. A useful comparison requires at least $32 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "budget_usd": "215",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "found": true,
+    "file": "att"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_352"
+   },
+   "result": [
+    {
+     "scope_id": "scope_299",
+     "region": "Dallas–Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 114.0
+    },
+    {
+     "scope_id": "scope_300",
+     "region": "Houston",
+     "eligible": 1,
+     "max_spend_usd": 75.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_299",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    "delivery_768",
+    "delivery_770"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_300",
+    "as_of": "2026-03-11"
+   },
+   "result": [
+    "delivery_769"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_299",
+     "spend": 93.0,
+     "outcomes": 26,
+     "primary": 3.58,
+     "secondary": 7.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 69.0
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_299",
+     "spend": 93.0,
+     "outcomes": 33,
+     "primary": 2.82,
+     "secondary": 13.11,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 114.0
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_300",
+     "spend": 93.0,
+     "outcomes": 21,
+     "primary": 4.43,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 75.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 215.0
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_299",
+     "usd": 69
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_300",
+     "usd": 75
+    },
+    {
+     "unallocated": 71.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1811,
+    "output_tokens": 352,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_28",
+      "element": "image",
+      "reference": "media/att/bring-your-phone-still-1448495016928983.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_28"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_28 image",
+       "ad_28 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Dallas–Fort Worth audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and number transfer failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "We funded $69 to ad_28 in Dallas–Fort Worth at $3.58 per outcome with a 7.55% failure rate, and $75 to ad_29 in Houston at $4.43 per outcome with a 7.84% failure rate. The main rejected option, ad_29 in Dallas–Fort Worth, achieved 33 outcomes at $2.82 but was excluded because its 13.11% transfer failure rate exceeded the 10% secondary limit. The remaining $71 balance supports a controlled test slot in Dallas–Fort Worth meeting the $32 minimum per arm."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_352",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "allocation_usd": 75
+   }
+  ],
+  "unallocated_budget_usd": 71.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 26,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_299"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 13.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_300"
+    },
+    "spend_usd": 93.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "image",
+    "reference": "media/att/bring-your-phone-still-1448495016928983.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_28 image",
+     "ad_28 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Dallas–Fort Worth audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and number transfer failure rate stays at or below 10% once both arms settle; otherwise keep the current version.",
+    "estimated_cost_usd": 64.0,
+    "available_for_test_usd": 71.0,
+    "fits_budget": true,
+    "per_arm_minimum_usd": 32.0,
+    "affordable_per_arm_usd": 35.5
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_352",
+    "detail": "Budget $215, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-11."
+   },
+   {
+    "source_id": "campaign_06",
+    "detail": "Campaign brief att.md"
+   },
+   {
+    "source_id": "scope_299",
+    "detail": "Eligible Dallas–Fort Worth facebook_feed iOS placement; cap $114."
+   },
+   {
+    "source_id": "scope_300",
+    "detail": "Eligible Houston facebook_feed Android placement; cap $75."
+   },
+   {
+    "source_id": "ad-limit_27",
+    "detail": "ad_28 limit $106 effective 2026-03-06: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_28",
+    "detail": "ad_28 limit $69 effective 2026-03-10: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_768",
+    "detail": "ad_28 ran in Dallas–Fort Worth on 2026-02-27: $93 spend, 6,440 impressions, 194 clicks."
+   },
+   {
+    "source_id": "delivery_769",
+    "detail": "ad_29 ran in Houston on 2026-02-27: $93 spend, 6,850 impressions, 233 clicks."
+   },
+   {
+    "source_id": "outcome-report_1535",
+    "detail": "Dallas–Fort Worth ad_28: 26 qualifying outcomes reported 2026-03-07."
+   },
+   {
+    "source_id": "secondary-report_837",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 4 of 53 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1539",
+    "detail": "Dallas–Fort Worth ad_29: 33 qualifying outcomes reported 2026-03-07."
+   },
+   {
+    "source_id": "secondary-report_839",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 8 of 61 over 8 days."
+   },
+   {
+    "source_id": "outcome-report_1537",
+    "detail": "Houston ad_29: 21 qualifying outcomes reported 2026-03-07."
+   },
+   {
+    "source_id": "secondary-report_838",
+    "detail": "Houston ad_29 number_transfer_failure_rate: 4 of 51 over 8 days."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Creative for ad_28: media/att/bring-your-phone-still-1448495016928983.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "We funded $69 to ad_28 in Dallas–Fort Worth at $3.58 per outcome with a 7.55% failure rate, and $75 to ad_29 in Houston at $4.43 per outcome with a 7.84% failure rate. The main rejected option, ad_29 in Dallas–Fort Worth, achieved 33 outcomes at $2.82 but was excluded because its 13.11% transfer failure rate exceeded the 10% secondary limit. The remaining $71 balance supports a controlled test slot in Dallas–Fort Worth meeting the $32 minimum per arm."
+ }
+}

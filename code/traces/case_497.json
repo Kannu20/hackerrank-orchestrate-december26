@@ -1,0 +1,294 @@
+{
+ "case_id": "case_497",
+ "request": {
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_497"
+   },
+   "result": [
+    {
+     "scope_id": "scope_581",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_582",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_581",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_1198",
+    "delivery_1199"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_582",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_1200"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_581",
+     "spend": 680.48,
+     "outcomes": 152,
+     "primary": 4.48,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_582",
+     "spend": 850.56,
+     "outcomes": 200,
+     "primary": 4.25,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_581",
+     "spend": 680.48,
+     "outcomes": 112,
+     "primary": 6.08,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_581",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1282,
+    "output_tokens": 303,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_113",
+      "element": "ad_copy",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Keep current copy as it yields the lowest cost per outcome.",
+      "reason": "ad_113 achieves a lower cost per outcome of $4.48 compared to ad_114 at $6.08 while maintaining the required verification failure rate.",
+      "source_id": "ad_113"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_113",
+       "ad_114"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "media_path",
+       "scope_id",
+       "budget_usd"
+      ],
+      "decision_rule": "Select the ad with the lower cost per verified first published working project provided the post_publish_verification_failure_rate is <= 10%"
+     },
+     "rationale": "Ad_113 is funded with the next $145 because it delivers a lower cost per outcome of $4.48 compared to ad_114's $6.08. Both ads meet the post_publish_verification_failure_rate limit of 10.0%, but ad_113 is the more cost-effective choice for achieving verified first published working projects."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_497",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_581"
+    },
+    "spend_usd": 680.48,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "ad_copy",
+    "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+    "proposed_change": "Keep current copy as it yields the lowest cost per outcome.",
+    "reason": "ad_113 achieves a lower cost per outcome of $4.48 compared to ad_114 at $6.08 while maintaining the required verification failure rate.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_497",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_581",
+    "detail": "Eligible Northeast linkedin_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1198",
+    "detail": "ad_113 ran in Northeast on 2025-09-25: $680.48 spend, 49,519 impressions, 1382 clicks."
+   },
+   {
+    "source_id": "outcome-report_2506",
+    "detail": "Northeast ad_113: 152 qualifying outcomes reported 2025-09-29."
+   },
+   {
+    "source_id": "secondary-report_1267",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 80 of 800 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2508",
+    "detail": "Northeast ad_114: 112 qualifying outcomes reported 2025-09-29."
+   },
+   {
+    "source_id": "secondary-report_1268",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 40 of 500 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Creative of ad_113"
+   }
+  ],
+  "rationale": "Ad_113 is funded with the next $145 because it delivers a lower cost per outcome of $4.48 compared to ad_114's $6.08. Both ads meet the post_publish_verification_failure_rate limit of 10.0%, but ad_113 is the more cost-effective choice for achieving verified first published working projects."
+ }
+}

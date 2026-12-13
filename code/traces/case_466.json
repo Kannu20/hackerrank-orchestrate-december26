@@ -1,0 +1,280 @@
+{
+ "case_id": "case_466",
+ "request": {
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "question": "Which creative earns the next $125 when the client is optimizing for net fulfilled featured Apple units and caps the late gift fulfillment rate at 6%? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_466"
+   },
+   "result": [
+    {
+     "scope_id": "scope_562",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_563",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_562",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_1169",
+    "delivery_1170"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_563",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_1171"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_562",
+     "spend": 809.28,
+     "outcomes": 198,
+     "primary": 198,
+     "secondary": 7.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_09",
+     "scope": "scope_563",
+     "spend": 1011.69,
+     "outcomes": 252,
+     "primary": 252,
+     "secondary": 5.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_562",
+     "spend": 809.28,
+     "outcomes": 153,
+     "primary": 153,
+     "secondary": 4.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "scope": "scope_562",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1306,
+    "output_tokens": 211,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_11",
+      "element": "ad_copy",
+      "reference": "Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+      "proposed_change": "Maintain current ad copy while funding the next $125 allocation.",
+      "reason": "ad_11 meets the secondary limit of a 4.0% late gift fulfillment rate.",
+      "source_id": "ad_11"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $125 to ad_11 in Twin Cities because it successfully meets the secondary limit with a 4.0% late gift fulfillment rate and yields 153 confirmed net fulfilled featured Apple units. Although ad_09 delivers 198 outcomes, it is rejected because its 7.0% late gift fulfillment rate exceeds the 6% cap."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_466",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "spend_usd": 809.28,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 198,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_562"
+    },
+    "spend_usd": 809.28,
+    "qualifying_outcomes": 153,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 153,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "element": "ad_copy",
+    "reference": "Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target",
+    "proposed_change": "Maintain current ad copy while funding the next $125 allocation.",
+    "reason": "ad_11 meets the secondary limit of a 4.0% late gift fulfillment rate.",
+    "source_id": "ad_11"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_466",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_562",
+    "detail": "Eligible Twin Cities google_display iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1170",
+    "detail": "ad_11 ran in Twin Cities on 2026-12-09: $809.28 spend, 83,873 impressions, 3915 clicks."
+   },
+   {
+    "source_id": "outcome-report_2443",
+    "detail": "Twin Cities ad_09: 198 qualifying outcomes reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_1238",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 49 of 700 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2445",
+    "detail": "Twin Cities ad_11: 153 qualifying outcomes reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_1239",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 30 of 750 over 3 days."
+   },
+   {
+    "source_id": "ad_11",
+    "detail": "Creative of ad_11"
+   }
+  ],
+  "rationale": "Fund $125 to ad_11 in Twin Cities because it successfully meets the secondary limit with a 4.0% late gift fulfillment rate and yields 153 confirmed net fulfilled featured Apple units. Although ad_09 delivers 198 outcomes, it is rejected because its 7.0% late gift fulfillment rate exceeds the 6% cap."
+ }
+}

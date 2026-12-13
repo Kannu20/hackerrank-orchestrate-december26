@@ -1,0 +1,335 @@
+{
+ "case_id": "case_605",
+ "request": {
+  "case_id": "case_605",
+  "campaign_id": "campaign_15",
+  "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "found": true,
+    "file": "red-bull"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_605"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1053",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 72.0
+    },
+    {
+     "scope_id": "scope_1054",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1053",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1917",
+    "delivery_1918"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1054",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1919"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1053",
+     "spend": 1060.36,
+     "outcomes": 140,
+     "primary": 7.57,
+     "secondary": 4.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1053",
+     "spend": 1060.36,
+     "outcomes": 224,
+     "primary": 4.73,
+     "secondary": 5.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1054",
+     "spend": 1126.58,
+     "outcomes": 98,
+     "primary": 11.5,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "scope": "scope_1053",
+     "usd": 72
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1054",
+     "usd": 35
+    },
+    {
+     "unallocated": 38.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1561,
+    "output_tokens": 219,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_68",
+      "element": "primary copy",
+      "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_68"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $72 to ad_68 in Greater London ($4.73 per outcome, 5.45% stock related cancellation rate) and $35 to ad_68 in West Midlands ($11.50 per outcome, 5.88% stock related cancellation rate) because delivery-level results support it and meet the limit. Ad_67 was rejected due to higher cost per outcome at $7.57 in Greater London. $38 remains unallocated as there is no further eligible room."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_605",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1054"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "spend_usd": 1060.36,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1053"
+    },
+    "spend_usd": 1060.36,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.73,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1054"
+    },
+    "spend_usd": 1126.58,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "element": "primary copy",
+    "reference": "Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_68"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_605",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief red-bull.md"
+   },
+   {
+    "source_id": "scope_1053",
+    "detail": "Eligible Greater London facebook_stories iOS placement; cap $72."
+   },
+   {
+    "source_id": "scope_1054",
+    "detail": "Eligible West Midlands facebook_stories Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_467",
+    "detail": "ad_68 limit $72 effective 2026-12-16: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1918",
+    "detail": "ad_68 ran in Greater London on 2026-11-27: $1,060.36 spend, 127,522 impressions, 3141 clicks."
+   },
+   {
+    "source_id": "delivery_1919",
+    "detail": "ad_68 ran in West Midlands on 2026-11-27: $1,126.58 spend, 98,528 impressions, 3719 clicks."
+   },
+   {
+    "source_id": "outcome-report_4030",
+    "detail": "Greater London ad_67: 140 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1986",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 28 of 602 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4032",
+    "detail": "Greater London ad_68: 224 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1987",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 42 of 770 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4034",
+    "detail": "West Midlands ad_68: 98 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1988",
+    "detail": "West Midlands ad_68 stock_related_cancellation_rate: 56 of 952 over 3 days."
+   },
+   {
+    "source_id": "ad_68",
+    "detail": "Creative for ad_68: media/red-bull/festive-plans-2-4732549503647523.mp4; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Fund $72 to ad_68 in Greater London ($4.73 per outcome, 5.45% stock related cancellation rate) and $35 to ad_68 in West Midlands ($11.50 per outcome, 5.88% stock related cancellation rate) because delivery-level results support it and meet the limit. Ad_67 was rejected due to higher cost per outcome at $7.57 in Greater London. $38 remains unallocated as there is no further eligible room."
+ }
+}

@@ -1,0 +1,339 @@
+{
+ "case_id": "case_333",
+ "request": {
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "question": "The client has $150 left. How many dollars can go into next week’s budget to support receipt-verified eligible in-store purchases, and how would you test the second variant later? The shared cap covers ad_72 and ad_71 together. The shared cap published and effective on 2026-05-12 was $158. The shared cap published and effective on 2026-05-18 is $135. The draft creative question is ‘would showing the correct parlour name first reduce location errors?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_333"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1413",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1414",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1413",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    "delivery_2418"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1414",
+    "as_of": "2026-05-19"
+   },
+   "result": [
+    "delivery_2419"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1414",
+     "spend": 677.65,
+     "outcomes": 100,
+     "primary": 6.78,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1413",
+     "spend": 677.65,
+     "outcomes": 130,
+     "primary": 5.21,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 85.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_72",
+     "scope": "scope_1413",
+     "usd": 85
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_1414",
+     "usd": 50
+    },
+    {
+     "unallocated": 15.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1689,
+    "output_tokens": 310,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_72",
+      "element": "image",
+      "reference": "media/amul/parbhani-parlour-1705825387657865.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_72"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_72 image",
+       "ad_72 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Parbhani audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and invalid campaign code rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Out of your $150 total budget, $85 goes to ad_72 in Parbhani which achieved $5.21 per outcome with an 8.0% invalid campaign code rate, and $50 goes to ad_71 in Nashik at $6.78 per outcome with a 9.09% invalid campaign code rate. The remaining $15 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_333",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "allocation_usd": 85
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1414"
+    },
+    "allocation_usd": 50
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1413"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1414"
+    },
+    "spend_usd": 677.65,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_72",
+    "element": "image",
+    "reference": "media/amul/parbhani-parlour-1705825387657865.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_72"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_72 image",
+     "ad_72 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Parbhani audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and invalid campaign code rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_333",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-19."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_1413",
+    "detail": "Eligible Parbhani google_display iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_1414",
+    "detail": "Eligible Nashik google_display Android placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_549",
+    "detail": "ad_72 limit $97 effective 2026-05-12: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_550",
+    "detail": "ad_72 limit $85 effective 2026-05-18: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_552",
+    "detail": "ad_72 limit $150 effective 2026-05-22: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2418",
+    "detail": "ad_72 ran in Parbhani on 2026-05-05: $677.65 spend, 108,106 impressions, 2529 clicks."
+   },
+   {
+    "source_id": "ad-limit_551",
+    "detail": "ad_71 limit $65 effective 2026-05-18: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2419",
+    "detail": "ad_71 ran in Nashik on 2026-05-05: $677.65 spend, 89,571 impressions, 1314 clicks."
+   },
+   {
+    "source_id": "outcome-report_5072",
+    "detail": "Parbhani ad_72: 130 qualifying outcomes reported 2026-05-08."
+   },
+   {
+    "source_id": "secondary-report_2429",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 30 of 375 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5074",
+    "detail": "Nashik ad_71: 100 qualifying outcomes reported 2026-05-08."
+   },
+   {
+    "source_id": "secondary-report_2430",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 15 of 165 over 3 days."
+   },
+   {
+    "source_id": "ad_72",
+    "detail": "Creative for ad_72: media/amul/parbhani-parlour-1705825387657865.jpg; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Out of your $150 total budget, $85 goes to ad_72 in Parbhani which achieved $5.21 per outcome with an 8.0% invalid campaign code rate, and $50 goes to ad_71 in Nashik at $6.78 per outcome with a 9.09% invalid campaign code rate. The remaining $15 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

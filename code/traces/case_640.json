@@ -1,0 +1,306 @@
+{
+ "case_id": "case_640",
+ "request": {
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "question": "Flipkart wants to know whether the Telugu version earned better first-order results in Hyderabad. Where should the next budget go, and what can the team credit to the translation? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_640"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1458",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1459",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1458",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_2476",
+    "delivery_2477"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1459",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_2478"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_189",
+     "scope": "scope_1458",
+     "spend": 706.79,
+     "outcomes": 196,
+     "primary": 3.61,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_1458",
+     "spend": 706.79,
+     "outcomes": 98,
+     "primary": 7.21,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_1459",
+     "spend": 600.74,
+     "outcomes": 231,
+     "primary": 2.6,
+     "secondary": 9.28,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_189",
+     "scope": "scope_1458",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_640"
+   ]
+  }
+ ],
+ "output": {
+  "case_id": "case_640",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_189",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_1458"
+    },
+    "spend_usd": 706.79,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_640",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Primary ad copy language from English to Telugu"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "destination",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_85"
+      ],
+      "delivery_ids": [
+       "delivery_2476"
+      ],
+      "spend_usd": 706.79,
+      "qualifying_outcomes": 98,
+      "cost_per_outcome_usd": 7.21,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.09,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_189"
+      ],
+      "delivery_ids": [
+       "delivery_2477"
+      ],
+      "spend_usd": 706.79,
+      "qualifying_outcomes": 196,
+      "cost_per_outcome_usd": 3.61,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.09,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_85) spent $706.79 for 98 qualifying outcomes ($7.21 each); first_order_delivery_failure_rate 9.09% meets the <= 10% limit. arm_02 (ad_189) spent $706.79 for 196 qualifying outcomes ($3.61 each); first_order_delivery_failure_rate 9.09% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_640",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_1458",
+    "detail": "Eligible Hyderabad instagram_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_2477",
+    "detail": "ad_189 ran in Hyderabad on 2026-10-11: $706.79 spend, 103,647 impressions, 3734 clicks."
+   },
+   {
+    "source_id": "outcome-report_5190",
+    "detail": "Hyderabad ad_189: 196 qualifying outcomes reported 2026-10-16."
+   },
+   {
+    "source_id": "secondary-report_2488",
+    "detail": "Hyderabad ad_189 first_order_delivery_failure_rate: 77 of 847 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5188",
+    "detail": "Hyderabad ad_85: 98 qualifying outcomes reported 2026-10-16."
+   },
+   {
+    "source_id": "secondary-report_2487",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "ab-test_640",
+    "detail": "Completed comparison reported 2026-10-20: Primary ad copy language from English to Telugu."
+   }
+  ],
+  "rationale": "Fund $120 to ad_189 in Hyderabad ($3.61 per outcome, 9.09% first order delivery failure rate)."
+ }
+}

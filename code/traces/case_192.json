@@ -1,0 +1,386 @@
+{
+ "case_id": "case_192",
+ "request": {
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "question": "JBL has one California open-ear placement. Look at the framing of the actual clips against the latest inventory note. Which version can we buy, what did the completed trial establish, and how would you test a single creative edit next? Count an eligible Soundgear Clips order once it is paid, fulfilled, and kept through the return window. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-07-16",
+  "decision_deadline": "2026-07-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "found": true,
+    "file": "jbl"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_192"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1161",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1162",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1161",
+    "as_of": "2026-07-16"
+   },
+   "result": [
+    "delivery_2072",
+    "delivery_2073"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1162",
+    "as_of": "2026-07-16"
+   },
+   "result": [
+    "delivery_2074"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_181",
+     "scope": "scope_1162",
+     "spend": 512.52,
+     "outcomes": 108,
+     "primary": 4.75,
+     "secondary": 7.08,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_200",
+     "scope": "scope_1161",
+     "spend": 685.71,
+     "outcomes": 51,
+     "primary": 13.45,
+     "secondary": 6.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_201",
+     "scope": "scope_1161",
+     "spend": 685.71,
+     "outcomes": 69,
+     "primary": 9.94,
+     "secondary": 6.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_201",
+     "scope": "scope_1161",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_192"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 2552,
+    "output_tokens": 356,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_201",
+      "element": "video opening",
+      "reference": "00:34.6–00:35.8",
+      "proposed_change": "Cut a version that opens with the 00:34.6–00:35.8 segment of the current video.",
+      "reason": "That segment drew 63 CTA clicks per 9246 playbacks (0.68 per 100), the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+      "source_id": "video-segment_563"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_201 video opening",
+       "ad_201 with revised video opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if primary cost per outcome is lower for the revised version and eligible_soundgear_clips_return_rate <= 10%."
+     },
+     "rationale": "We funded ad_201 with $150 in the California open-ear placement because the completed trial established it achieved 69 qualifying outcomes at $9.94 each with a 6.35% return rate, outperforming ad_200 which cost $13.45 per outcome with a 6.67% return rate. Both met the 10% return rate ceiling, making ad_201 the superior choice to go live today."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_192",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_200",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_201",
+    "scope": {
+     "scope_id": "scope_1161"
+    },
+    "spend_usd": 685.71,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.94,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_201",
+    "element": "video opening",
+    "reference": "00:34.6–00:35.8",
+    "proposed_change": "Cut a version that opens with the 00:34.6–00:35.8 segment of the current video.",
+    "reason": "That segment drew 63 CTA clicks per 9246 playbacks (0.68 per 100), the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+    "source_id": "video-segment_563"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_192",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_201"
+      ],
+      "delivery_ids": [
+       "delivery_2073"
+      ],
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome_usd": 9.94,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.35,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_200"
+      ],
+      "delivery_ids": [
+       "delivery_2072"
+      ],
+      "spend_usd": 685.71,
+      "qualifying_outcomes": 51,
+      "cost_per_outcome_usd": 13.45,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.67,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_201) spent $685.71 for 69 qualifying outcomes ($9.94 each); eligible_soundgear_clips_return_rate 6.35% meets the <= 10% limit. arm_02 (ad_200) spent $685.71 for 51 qualifying outcomes ($13.45 each); eligible_soundgear_clips_return_rate 6.67% meets the <= 10% limit. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_201 video opening",
+     "ad_201 with revised video opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if primary cost per outcome is lower for the revised version and eligible_soundgear_clips_return_rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_192",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-16."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief jbl.md"
+   },
+   {
+    "source_id": "scope_1161",
+    "detail": "Eligible California instagram_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_823",
+    "detail": "ad_201 limit $150 effective 2026-07-13: Preliminary slot spec superseded by the signed handoff. The training-story slot needs the "
+   },
+   {
+    "source_id": "ad-limit_826",
+    "detail": "ad_201 limit $150 effective 2026-07-15: Signed trafficking handoff for both trial variants in this placement. The fit placement re"
+   },
+   {
+    "source_id": "delivery_2073",
+    "detail": "ad_201 ran in California on 2026-06-23: $685.71 spend, 64,839 impressions, 1576 clicks."
+   },
+   {
+    "source_id": "outcome-report_5236",
+    "detail": "California ad_200: 51 qualifying outcomes reported 2026-07-16."
+   },
+   {
+    "source_id": "secondary-report_2125",
+    "detail": "California ad_200 eligible_soundgear_clips_return_rate: 20 of 300 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5237",
+    "detail": "California ad_201: 69 qualifying outcomes reported 2026-07-16."
+   },
+   {
+    "source_id": "secondary-report_2126",
+    "detail": "California ad_201 eligible_soundgear_clips_return_rate: 20 of 315 over 7 days."
+   },
+   {
+    "source_id": "ab-test_192",
+    "detail": "Completed comparison reported 2026-07-15: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "video-segment_563",
+    "detail": "Segment 00:34.6–00:35.8 drew 63 CTA clicks from 9246 playbacks."
+   },
+   {
+    "source_id": "ad_201",
+    "detail": "Creative for ad_201: media/jbl/soundgear-sisters-training-1022795287549995.mp4; CTA 'Shop now'."
+   }
+  ],
+  "rationale": "We funded ad_201 with $150 in the California open-ear placement because the completed trial established it achieved 69 qualifying outcomes at $9.94 each with a 6.35% return rate, outperforming ad_200 which cost $13.45 per outcome with a 6.67% return rate. Both met the 10% return rate ceiling, making ad_201 the superior choice to go live today."
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "case_id": "case_198",
+ "request": {
+  "case_id": "case_198",
+  "campaign_id": "campaign_18",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first grocery orders? Use delivery_2082 as the reference extract for this review. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "found": true,
+    "file": "amazon"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_198"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1166",
+     "region": "Atlanta",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1167",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_1168",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1166",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    "delivery_2082"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1167",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    "delivery_2079",
+    "delivery_2080"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1168",
+    "as_of": "2026-07-05"
+   },
+   "result": [
+    "delivery_2081"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_1166",
+     "spend": 1185.9,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_1167",
+     "spend": 1255.65,
+     "outcomes": 315,
+     "primary": 3.99,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_1167",
+     "spend": 1255.65,
+     "outcomes": 255,
+     "primary": 4.92,
+     "secondary": 7.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_1168",
+     "spend": 1478.85,
+     "outcomes": 465,
+     "primary": 3.18,
+     "secondary": 7.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_1167",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1606,
+    "output_tokens": 236,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_81",
+      "element": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+      "proposed_change": "Maintain current ad copy for ad_81",
+      "reason": "Ad 81 achieves a lower cost per fulfilled first grocery order than ad_82.",
+      "source_id": "ad_81"
+     },
+     "proposed_test": null,
+     "rationale": "delivery_2082 is not a usable benchmark because its scope scope_1166 is not an eligible audience, it reports no fulfilled_eligible_first_grocery_order outcomes, and its export covers a partial window. We fund $160 to ad_81 in Atlanta, which delivers outcomes at $3.99 each with a 6.25% substitution rate, outperforming ad_82's $4.92 cost per outcome and 7.94% substitution rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_198",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 315,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_1167"
+    },
+    "spend_usd": 1255.65,
+    "qualifying_outcomes": 255,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "element": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "reference": "Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.",
+    "proposed_change": "Maintain current ad copy for ad_81",
+    "reason": "Ad 81 achieves a lower cost per fulfilled first grocery order than ad_82.",
+    "source_id": "ad_81"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_198",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-05."
+   },
+   {
+    "source_id": "campaign_18",
+    "detail": "Campaign brief amazon.md"
+   },
+   {
+    "source_id": "scope_1167",
+    "detail": "Eligible Atlanta facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_2079",
+    "detail": "ad_81 ran in Atlanta on 2026-06-24: $1,255.65 spend, 98,595 impressions, 2415 clicks."
+   },
+   {
+    "source_id": "outcome-report_4374",
+    "detail": "delivery_2082 landing_engaged_session: 240 (Engaged sessions. The final day is a partial export. Reporting window 2026-05-28 through 2026-06-03.)"
+   },
+   {
+    "source_id": "outcome-report_4375",
+    "detail": "delivery_2082 landing_page_session: 9750 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2082",
+    "detail": "Reference extract: ad_81 (Amazon, campaign) in scope_1166 on 2026-06-03, 105,795 impressions, 2,880 clicks, $1,185.90 spend."
+   },
+   {
+    "source_id": "outcome-report_4368",
+    "detail": "Atlanta ad_81: 315 qualifying outcomes reported 2026-06-28."
+   },
+   {
+    "source_id": "secondary-report_2131",
+    "detail": "Atlanta ad_81 substitution_rate: 30 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4370",
+    "detail": "Atlanta ad_82: 255 qualifying outcomes reported 2026-06-28."
+   },
+   {
+    "source_id": "secondary-report_2132",
+    "detail": "Atlanta ad_82 substitution_rate: 75 of 945 over 3 days."
+   },
+   {
+    "source_id": "ad_81",
+    "detail": "Creative of ad_81"
+   }
+  ],
+  "rationale": "delivery_2082 is not a usable benchmark: its scope scope_1166 (First-time shoppers pricing their weekly grocery basket) is not an eligible audience for this request; it reports no fulfilled_eligible_first_grocery_order outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. delivery_2082 is not a usable benchmark because its scope scope_1166 is not an eligible audience, it reports no fulfilled_eligible_first_grocery_order outcomes, and its export covers a partial window. We fund $160 to ad_81 in Atlanta, which delivers outcomes at $3.99 each with a 6.25% substitution rate, outperforming ad_82's $4.92 cost per outcome and 7.94% substitution rate."
+ }
+}

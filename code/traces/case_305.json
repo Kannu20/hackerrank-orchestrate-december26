@@ -1,0 +1,381 @@
+{
+ "case_id": "case_305",
+ "request": {
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has a single New York wall-anchoring placement under review. Inspect the delivered safety artwork and apply the current trafficking note. State what the existing comparison supports and a next edit that can be tested inside the clearance. Count each eligible wall-anchoring kit request once after fulfillment confirms it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_305"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1229",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1230",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1229",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    "delivery_2166",
+    "delivery_2167"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1230",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    "delivery_2168"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_02",
+     "scope": "scope_1230",
+     "spend": 818.65,
+     "outcomes": 161,
+     "primary": 5.08,
+     "secondary": 10.1,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_212",
+     "scope": "scope_1229",
+     "spend": 689.43,
+     "outcomes": 36,
+     "primary": 19.15,
+     "secondary": 9.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_213",
+     "scope": "scope_1229",
+     "spend": 689.43,
+     "outcomes": 49,
+     "primary": 14.07,
+     "secondary": 8.82,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_213",
+     "scope": "scope_1229",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_305"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1834,
+    "output_tokens": 297,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_213",
+      "element": "image",
+      "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_213"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_213 image",
+       "ad_213 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "New York City audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and kit eligibility rejection rate stays at or below 12% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $120 to ad_213 in New York City because it achieved 49 qualifying outcomes at $14.07 each with an 8.82% kit eligibility rejection rate, outperforming ad_212's $19.15 cost per outcome. The completed comparison supports ad_213 while rejecting ad_212."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_305",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_212",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 19.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_213",
+    "scope": {
+     "scope_id": "scope_1229"
+    },
+    "spend_usd": 689.43,
+    "qualifying_outcomes": 49,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_213",
+    "element": "image",
+    "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_213"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_305",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_213"
+      ],
+      "delivery_ids": [
+       "delivery_2166"
+      ],
+      "spend_usd": 689.43,
+      "qualifying_outcomes": 49,
+      "cost_per_outcome_usd": 14.07,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.82,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_212"
+      ],
+      "delivery_ids": [
+       "delivery_2167"
+      ],
+      "spend_usd": 689.43,
+      "qualifying_outcomes": 36,
+      "cost_per_outcome_usd": 19.15,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.8,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_213) spent $689.43 for 49 qualifying outcomes ($14.07 each); kit_eligibility_rejection_rate 8.82% meets the <= 12% limit. arm_02 (ad_212) spent $689.43 for 36 qualifying outcomes ($19.15 each); kit_eligibility_rejection_rate 9.8% meets the <= 12% limit. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_213 image",
+     "ad_213 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "New York City audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and kit eligibility rejection rate stays at or below 12% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_305",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_1229",
+    "detail": "Eligible New York City google_display iOS placement; cap $120."
+   },
+   {
+    "source_id": "ad-limit_887",
+    "detail": "ad_213 limit $120 effective 2026-01-26: Preliminary slot spec superseded by the signed handoff. Demonstration inventory is availab"
+   },
+   {
+    "source_id": "ad-limit_891",
+    "detail": "ad_213 limit $120 effective 2026-01-28: Signed trafficking handoff for both trial variants in this placement. The model-check educ"
+   },
+   {
+    "source_id": "delivery_2166",
+    "detail": "ad_213 ran in New York City on 2026-01-02: $689.43 spend, 61,055 impressions, 1192 clicks."
+   },
+   {
+    "source_id": "outcome-report_5259",
+    "detail": "New York City ad_212: 36 qualifying outcomes reported 2026-01-29."
+   },
+   {
+    "source_id": "secondary-report_2207",
+    "detail": "New York City ad_212 kit_eligibility_rejection_rate: 35 of 357 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5258",
+    "detail": "New York City ad_213: 49 qualifying outcomes reported 2026-01-29."
+   },
+   {
+    "source_id": "secondary-report_2206",
+    "detail": "New York City ad_213 kit_eligibility_rejection_rate: 42 of 476 over 3 days."
+   },
+   {
+    "source_id": "ab-test_305",
+    "detail": "Completed comparison reported 2026-01-28: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "ad_213",
+    "detail": "Creative for ad_213: media/ikea/free-kit-family-context-1336231831609815.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $120 to ad_213 in New York City because it achieved 49 qualifying outcomes at $14.07 each with an 8.82% kit eligibility rejection rate, outperforming ad_212's $19.15 cost per outcome. The completed comparison supports ad_213 while rejecting ad_212."
+ }
+}

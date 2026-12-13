@@ -1,0 +1,271 @@
+{
+ "case_id": "case_406",
+ "request": {
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for verified first published working projects. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_406"
+   },
+   "result": [
+    {
+     "scope_id": "scope_534",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_535",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_534",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    "delivery_1127",
+    "delivery_1128"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_535",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    "delivery_1129"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_534",
+     "spend": 352.45,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_535",
+     "spend": 176.25,
+     "outcomes": 10,
+     "primary": 17.62,
+     "secondary": 7.27,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_534",
+     "spend": 418.5,
+     "outcomes": 50,
+     "primary": 8.37,
+     "secondary": 7.48,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "scope": "scope_534",
+     "usd": 72
+    },
+    {
+     "unallocated": 73.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "input_tokens": 1351,
+    "output_tokens": 202,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_113",
+      "element": "ad_copy",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Update copy to match the higher performing ad_114 structure.",
+      "reason": "ad_113 is pending outcomes with a spend of $352.45.",
+      "source_id": "ad_113"
+     },
+     "proposed_test": null,
+     "rationale": "We fund $72 to ad_114 in scope_534 because it achieved confirmed outcomes at $8.37 per outcome with a 7.48% post-publish verification failure rate. ad_113 is rejected for additional funding as its current cohort does not have a settled count of zero outcomes. The remaining $73.0 remains unallocated."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_406",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 352.45,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_534"
+    },
+    "spend_usd": 418.5,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.48,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_406",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_534",
+    "detail": "Eligible Northeast linkedin_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "ad-limit_108",
+    "detail": "ad_114 limit $72 effective 2026-02-03: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1128",
+    "detail": "ad_114 ran in Northeast on 2026-01-20: $418.50 spend, 24,891 impressions, 571 clicks."
+   },
+   {
+    "source_id": "outcome-report_2350",
+    "detail": "Northeast ad_113 qualifying outcomes pending; settles 2026-02-08."
+   },
+   {
+    "source_id": "secondary-report_1196",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 34 of 459 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2349",
+    "detail": "Northeast ad_114: 50 qualifying outcomes reported 2026-01-28."
+   },
+   {
+    "source_id": "secondary-report_1197",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 24 of 321 over 3 days."
+   }
+  ],
+  "rationale": "Fund $72 to ad_114 in Northeast ($8.37 per outcome, 7.48% post publish verification failure rate). ad_113's current cohort does not have a settled count of zero, so no follow-up creative test is recommended. $73 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

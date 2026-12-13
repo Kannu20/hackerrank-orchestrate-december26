@@ -1,0 +1,298 @@
+{
+ "case_id": "case_448",
+ "request": {
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for fulfilled first app orders? Use delivery_2255 as the reference extract for this review. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_448"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1291",
+     "region": "Colorado",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1292",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1293",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1291",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    "delivery_2255"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1292",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    "delivery_2252",
+    "delivery_2253"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1293",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    "delivery_2254"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1291",
+     "spend": 777.2,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_1292",
+     "spend": 822.9,
+     "outcomes": 140,
+     "primary": 5.88,
+     "secondary": 8.51,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1292",
+     "spend": 822.9,
+     "outcomes": 100,
+     "primary": 8.23,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1293",
+     "spend": 969.2,
+     "outcomes": 240,
+     "primary": 4.04,
+     "secondary": 7.5,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1292",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1603,
+    "output_tokens": 129,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "delivery_2255 is not a usable benchmark: its scope scope_1291 (PUMA app users who have yet to place their first order) is not an eligible audience for this request; it reports no fulfilled_first_app_order_from_new_install outcomes (only outbound_click). Fund $130 to ad_97 in Colorado ($5.88 per outcome, 8.51% seven day uninstall rate) rather than ad_98 ($8.23 per outcome)."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_448",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.51,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1292"
+    },
+    "spend_usd": 822.9,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_448",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_1292",
+    "detail": "Eligible Colorado facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_2252",
+    "detail": "ad_97 ran in Colorado on 2026-10-07: $822.90 spend, 71,260 impressions, 1550 clicks."
+   },
+   {
+    "source_id": "outcome-report_4739",
+    "detail": "delivery_2255 outbound_click: 2980 (Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.)"
+   },
+   {
+    "source_id": "delivery_2255",
+    "detail": "Reference extract: ad_97 (PUMA, campaign) in scope_1291 on 2026-09-16, 79,390 impressions, 2,980 clicks, $777.20 spend."
+   },
+   {
+    "source_id": "outcome-report_4733",
+    "detail": "Colorado ad_97: 140 qualifying outcomes reported 2026-10-11."
+   },
+   {
+    "source_id": "secondary-report_2278",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 40 of 470 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4735",
+    "detail": "Colorado ad_98: 100 qualifying outcomes reported 2026-10-11."
+   },
+   {
+    "source_id": "secondary-report_2279",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 28 of 357 over 7 days."
+   }
+  ],
+  "rationale": "delivery_2255 is not a usable benchmark: its scope scope_1291 (PUMA app users who have yet to place their first order) is not an eligible audience for this request; it reports no fulfilled_first_app_order_from_new_install outcomes (only outbound_click). Fund $130 to ad_97 in Colorado ($5.88 per outcome, 8.51% seven day uninstall rate) rather than ad_98 ($8.23 per outcome)."
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "case_id": "case_592",
+ "request": {
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "question": "Renault wants small-fleet buyers to arrive for the right electric van at a participating dealer. Recommend an A/B test of a clearer booking cue. Use the mature evidence to fund the approved rollout placements in Greater London and West Midlands up to their applicable caps. Assess a separate test slot in Greater London using the balance after those rollout allocations. A useful comparison requires at least $28 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count one attended Kangoo E-Tech test drive in the featured trim per eligible business.",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "budget_usd": "204",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_eligible_kangoo_e_tech_test_drive",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "dealer_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "18"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_17"
+   },
+   "result": {
+    "found": true,
+    "file": "renault"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_592"
+   },
+   "result": [
+    {
+     "scope_id": "scope_315",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 103.0
+    },
+    {
+     "scope_id": "scope_316",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 78.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_315",
+    "as_of": "2026-04-22"
+   },
+   "result": [
+    "delivery_792",
+    "delivery_794"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_316",
+    "as_of": "2026-04-22"
+   },
+   "result": [
+    "delivery_793"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_315",
+     "spend": 104.0,
+     "outcomes": 23,
+     "primary": 4.52,
+     "secondary": 16.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 69.0
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_315",
+     "spend": 104.0,
+     "outcomes": 30,
+     "primary": 3.47,
+     "secondary": 20.69,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 103.0
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_316",
+     "spend": 104.0,
+     "outcomes": 16,
+     "primary": 6.5,
+     "secondary": 15.22,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 78.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 204.0
+   },
+   "result": [
+    {
+     "ad": "ad_75",
+     "scope": "scope_315",
+     "usd": 69
+    },
+    {
+     "ad": "ad_76",
+     "scope": "scope_316",
+     "usd": 78
+    },
+    {
+     "unallocated": 57.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1806,
+    "output_tokens": 319,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_75",
+      "element": "image",
+      "reference": "media/renault/discover-kangoo-28046608111677272.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_75"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_75 image",
+       "ad_75 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and dealer no show rate stays at or below 18% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $69 to ad_75 in Greater London ($4.52 per outcome, 16.0% dealer no show rate); $78 to ad_76 in West Midlands ($6.50 per outcome, 15.22% dealer no show rate). ad_76 in Greater London ranks higher on the primary metric but misses the <= 18% limit at 20.69%. $57 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_592",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "allocation_usd": 69
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "allocation_usd": 78
+   }
+  ],
+  "unallocated_budget_usd": 57.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.52,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 16.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_315"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 20.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_76",
+    "scope": {
+     "scope_id": "scope_316"
+    },
+    "spend_usd": 104.0,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "dealer_no_show_rate",
+     "value": 15.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 18.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_75",
+    "element": "image",
+    "reference": "media/renault/discover-kangoo-28046608111677272.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_75"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_75 image",
+     "ad_75 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and dealer no show rate stays at or below 18% once both arms settle; otherwise keep the current version.",
+    "estimated_cost_usd": 56.0,
+    "available_for_test_usd": 57.0,
+    "fits_budget": true,
+    "per_arm_minimum_usd": 28.0,
+    "affordable_per_arm_usd": 28.5
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_592",
+    "detail": "Budget $204, objective cost_per_outcome, dealer_no_show_rate <= 18%, cutoff 2026-04-22."
+   },
+   {
+    "source_id": "campaign_17",
+    "detail": "Campaign brief renault.md"
+   },
+   {
+    "source_id": "scope_315",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $103."
+   },
+   {
+    "source_id": "scope_316",
+    "detail": "Eligible West Midlands facebook_feed Android placement; cap $78."
+   },
+   {
+    "source_id": "ad-limit_51",
+    "detail": "ad_75 limit $95 effective 2026-04-17: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_52",
+    "detail": "ad_75 limit $69 effective 2026-04-21: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_792",
+    "detail": "ad_75 ran in Greater London on 2026-04-11: $104 spend, 8,805 impressions, 238 clicks."
+   },
+   {
+    "source_id": "delivery_793",
+    "detail": "ad_76 ran in West Midlands on 2026-04-11: $104 spend, 9,215 impressions, 277 clicks."
+   },
+   {
+    "source_id": "outcome-report_1583",
+    "detail": "Greater London ad_75: 23 qualifying outcomes reported 2026-04-17."
+   },
+   {
+    "source_id": "secondary-report_861",
+    "detail": "Greater London ad_75 dealer_no_show_rate: 8 of 50 over 6 days."
+   },
+   {
+    "source_id": "outcome-report_1587",
+    "detail": "Greater London ad_76: 30 qualifying outcomes reported 2026-04-17."
+   },
+   {
+    "source_id": "secondary-report_863",
+    "detail": "Greater London ad_76 dealer_no_show_rate: 12 of 58 over 6 days."
+   },
+   {
+    "source_id": "outcome-report_1585",
+    "detail": "West Midlands ad_76: 16 qualifying outcomes reported 2026-04-17."
+   },
+   {
+    "source_id": "secondary-report_862",
+    "detail": "West Midlands ad_76 dealer_no_show_rate: 7 of 46 over 6 days."
+   },
+   {
+    "source_id": "ad_75",
+    "detail": "Creative for ad_75: media/renault/discover-kangoo-28046608111677272.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $69 to ad_75 in Greater London ($4.52 per outcome, 16.0% dealer no show rate); $78 to ad_76 in West Midlands ($6.50 per outcome, 15.22% dealer no show rate). ad_76 in Greater London ranks higher on the primary metric but misses the <= 18% limit at 20.69%. $57 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "case_id": "case_397",
+ "request": {
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "question": "A Northeast retail partner wants one Hershey’s Creme Bar creative for the next placement. Match the delivered opening to the approved context, then tell the partner what the finished A/B result supports and what to test next. Count a paid fulfilled basket only while it retains an eligible featured Creme Bar after returns and substitutions. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_397"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1277",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_1278",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1277",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_2232",
+    "delivery_2233"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1278",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_2234"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_130",
+     "scope": "scope_1278",
+     "spend": 677.04,
+     "outcomes": 147,
+     "primary": 4.61,
+     "secondary": 7.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_208",
+     "scope": "scope_1277",
+     "spend": 791.44,
+     "outcomes": 101,
+     "primary": 7.84,
+     "secondary": 6.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_209",
+     "scope": "scope_1277",
+     "spend": 791.44,
+     "outcomes": 75,
+     "primary": 10.55,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_208",
+     "scope": "scope_1277",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_397"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 2535,
+    "output_tokens": 359,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_208",
+      "element": "video opening",
+      "reference": "00:02.2–00:03.1",
+      "proposed_change": "Cut a version that opens with the 00:02.2–00:03.1 segment of the current video.",
+      "reason": "That segment drew 63 CTA clicks per 9343 playbacks, the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+      "source_id": "video-segment_611"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_208 video opening",
+       "ad_208 with revised video opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and featured bar substitution rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "The completed A/B comparison supports funding ad_208 in the Northeast, which delivered 101 qualifying outcomes at $7.84 each with a 6.52% substitution rate, outperforming ad_209 at $10.55 per outcome. We reject ad_209 due to its higher cost per outcome. For the next placement, we test a revised video opening against the current ad_208 video opening while keeping the audience, placement, offer, and CTA fixed."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_397",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 101,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.84,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_209",
+    "scope": {
+     "scope_id": "scope_1277"
+    },
+    "spend_usd": 791.44,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_208",
+    "element": "video opening",
+    "reference": "00:02.2–00:03.1",
+    "proposed_change": "Cut a version that opens with the 00:02.2–00:03.1 segment of the current video.",
+    "reason": "That segment drew 63 CTA clicks per 9343 playbacks, the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+    "source_id": "video-segment_611"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_397",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_208"
+      ],
+      "delivery_ids": [
+       "delivery_2232"
+      ],
+      "spend_usd": 791.44,
+      "qualifying_outcomes": 101,
+      "cost_per_outcome_usd": 7.84,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.52,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_209"
+      ],
+      "delivery_ids": [
+       "delivery_2233"
+      ],
+      "spend_usd": 791.44,
+      "qualifying_outcomes": 75,
+      "cost_per_outcome_usd": 10.55,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.41,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_208) spent $791.44 for 101 qualifying outcomes ($7.84 each); featured_bar_substitution_rate 6.52% meets the <= 10% limit. arm_02 (ad_209) spent $791.44 for 75 qualifying outcomes ($10.55 each); featured_bar_substitution_rate 7.41% meets the <= 10% limit. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_208 video opening",
+     "ad_208 with revised video opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and featured bar substitution rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_397",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_1277",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "ad-limit_869",
+    "detail": "ad_208 limit $160 effective 2026-05-04: Preliminary slot spec superseded by the signed handoff. The commuter-story placement must "
+   },
+   {
+    "source_id": "ad-limit_873",
+    "detail": "ad_208 limit $160 effective 2026-05-06: Signed trafficking handoff for both trial variants in this placement. The flavor-first ret"
+   },
+   {
+    "source_id": "delivery_2232",
+    "detail": "ad_208 ran in Northeast on 2026-04-24: $791.44 spend, 65,523 impressions, 1581 clicks."
+   },
+   {
+    "source_id": "outcome-report_5252",
+    "detail": "Northeast ad_208: 101 qualifying outcomes reported 2026-05-07."
+   },
+   {
+    "source_id": "secondary-report_2260",
+    "detail": "Northeast ad_208 featured_bar_substitution_rate: 24 of 368 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5253",
+    "detail": "Northeast ad_209: 75 qualifying outcomes reported 2026-05-07."
+   },
+   {
+    "source_id": "secondary-report_2261",
+    "detail": "Northeast ad_209 featured_bar_substitution_rate: 32 of 432 over 3 days."
+   },
+   {
+    "source_id": "ab-test_397",
+    "detail": "Completed comparison reported 2026-05-06: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "video-segment_611",
+    "detail": "Segment 00:02.2–00:03.1 drew 63 CTA clicks from 9343 playbacks."
+   },
+   {
+    "source_id": "ad_208",
+    "detail": "Creative for ad_208: media/hersheys/creme-bars-15s-1419606686685883.mp4; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "The completed A/B comparison supports funding ad_208 in the Northeast, which delivered 101 qualifying outcomes at $7.84 each with a 6.52% substitution rate, outperforming ad_209 at $10.55 per outcome. We reject ad_209 due to its higher cost per outcome. For the next placement, we test a revised video opening against the current ad_208 video opening while keeping the audience, placement, offer, and CTA fixed."
+ }
+}

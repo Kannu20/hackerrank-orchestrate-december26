@@ -1,0 +1,294 @@
+{
+ "case_id": "case_164",
+ "request": {
+  "case_id": "case_164",
+  "campaign_id": "campaign_01",
+  "question": "IKEA has $120 left for eligible New York City anchoring kit requests. The delivery dashboard has a newer result than the eligibility team’s signed seven-day reconciliation. The account counts one eligible request per household within seven days. For each delivery, the latest signed seven-day reconciliation available at the cutoff replaces earlier signed snapshots. A dashboard export marked operational can help explain demand. Which creative should get the money, and which reported counts support the plan? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_164"
+   },
+   "result": [
+    {
+     "scope_id": "scope_400",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_401",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_400",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    "delivery_923",
+    "delivery_924"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_401",
+    "as_of": "2026-01-29"
+   },
+   "result": [
+    "delivery_925"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_400",
+     "spend": 111.83,
+     "outcomes": 27,
+     "primary": 4.14,
+     "secondary": 9.3,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_01",
+     "scope": "scope_401",
+     "spend": 111.83,
+     "outcomes": 28,
+     "primary": 3.99,
+     "secondary": 9.68,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_400",
+     "spend": 111.83,
+     "outcomes": 17,
+     "primary": 6.58,
+     "secondary": 9.62,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_400",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1314,
+    "output_tokens": 284,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_01",
+      "element": "ad_copy",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "proposed_change": "Maintain the current messaging emphasizing eligible IKEA dressers and free anchoring kits.",
+      "reason": "Ad 01 achieved a lower cost per confirmed outcome of $4.14 compared to ad_05 at $6.58.",
+      "source_id": "ad_01"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_01_variant",
+       "ad_05_variant"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_400",
+       "budget_usd"
+      ],
+      "decision_rule": "Select the ad with the lower cost per confirmed_eligible_kit_request provided kit_eligibility_rejection_rate <= 12%"
+     },
+     "rationale": "Fund $120 to ad_01 in New York City because it delivered a lower cost per confirmed outcome of $4.14 versus $6.58 for ad_05. Both ads successfully met the secondary limit with ad_01 recording a 9.3% kit eligibility rejection rate and ad_05 recording 9.62%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_164",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.3,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_400"
+    },
+    "spend_usd": 111.83,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.62,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "ad_copy",
+    "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "proposed_change": "Maintain the current messaging emphasizing eligible IKEA dressers and free anchoring kits.",
+    "reason": "Ad 01 achieved a lower cost per confirmed outcome of $4.14 compared to ad_05 at $6.58.",
+    "source_id": "ad_01"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_164",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-29."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_400",
+    "detail": "Eligible New York City facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_923",
+    "detail": "ad_01 ran in New York City on 2026-01-18: $111.83 spend, 11,022 impressions, 363 clicks."
+   },
+   {
+    "source_id": "outcome-report_5212",
+    "detail": "New York City ad_01: 27 qualifying outcomes reported 2026-01-29."
+   },
+   {
+    "source_id": "secondary-report_992",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 12 of 129 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1881",
+    "detail": "New York City ad_05: 17 qualifying outcomes reported 2026-01-26."
+   },
+   {
+    "source_id": "secondary-report_993",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 10 of 104 over 3 days."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Creative of ad_01"
+   }
+  ],
+  "rationale": "Fund $120 to ad_01 in New York City because it delivered a lower cost per confirmed outcome of $4.14 versus $6.58 for ad_05. Both ads successfully met the secondary limit with ad_01 recording a 9.3% kit eligibility rejection rate and ad_05 recording 9.62%."
+ }
+}

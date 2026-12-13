@@ -1,0 +1,294 @@
+{
+ "case_id": "case_451",
+ "request": {
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would a delivery promise callout help late gift shoppers? Placement approval requires the shipped creative to use Cozy Cottage unboxing or gift-focused copy. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_451"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1294",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_1295",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1294",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2256",
+    "delivery_2257"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1295",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2258"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1294",
+     "spend": 719.12,
+     "outcomes": 88,
+     "primary": 1568.88,
+     "secondary": 5.77,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_1294",
+     "spend": 719.12,
+     "outcomes": 88,
+     "primary": 1568.88,
+     "secondary": 4.92,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_53",
+     "scope": "scope_1295",
+     "spend": 794.32,
+     "outcomes": 136,
+     "primary": 2741.68,
+     "secondary": 6.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_1294",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1421,
+    "output_tokens": 339,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_50",
+      "element": "ad_copy",
+      "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+      "proposed_change": "Keep the existing gift-focused copy mentioning the Cozy Cottage playset visible for the placement review.",
+      "reason": "Ad 50 meets the placement requirement by featuring the Cozy Cottage playset and gift-focused copy while keeping the late gift delivery rate at 5.77%, well within the 8% limit.",
+      "source_id": "ad_50"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_50_delivery_callout",
+       "ad_50_standard"
+      ],
+      "varied": [
+       "delivery promise callout"
+      ],
+      "held_fixed": [
+       "Cozy Cottage gift-focused copy",
+       "Instagram feed placement",
+       "125 USD budget"
+      ],
+      "decision_rule": "Primary metric retained_eligible_playset_order must increase while keeping late_gift_delivery_rate <= 8%"
+     },
+     "rationale": "We funded $125 to ad_50 in scope_1294, generating $1,568.88 net value with a confirmed late gift delivery rate of 5.77%, which meets our secondary limit of <= 8%. Ad_51 was rejected because its copy focuses on the Country Home playset rather than the required Cozy Cottage theme. A delivery promise callout can be tested against the standard copy to see if it helps late gift shoppers while maintaining compliance."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_451",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.77,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_1294"
+    },
+    "spend_usd": 719.12,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "net_value",
+     "value": 1568.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.92,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "element": "ad_copy",
+    "reference": "Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.",
+    "proposed_change": "Keep the existing gift-focused copy mentioning the Cozy Cottage playset visible for the placement review.",
+    "reason": "Ad 50 meets the placement requirement by featuring the Cozy Cottage playset and gift-focused copy while keeping the late gift delivery rate at 5.77%, well within the 8% limit.",
+    "source_id": "ad_50"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_451",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_1294",
+    "detail": "Eligible Northeast instagram_feed iPadOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_2256",
+    "detail": "ad_50 ran in Northeast on 2026-12-01: $719.12 spend, 49,197 impressions, 1398 clicks."
+   },
+   {
+    "source_id": "outcome-report_4741",
+    "detail": "Northeast ad_50: 88 qualifying outcomes reported 2026-12-08."
+   },
+   {
+    "source_id": "secondary-report_2281",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 24 of 416 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4743",
+    "detail": "Northeast ad_51: 88 qualifying outcomes reported 2026-12-08."
+   },
+   {
+    "source_id": "secondary-report_2282",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 24 of 488 over 3 days."
+   },
+   {
+    "source_id": "ad_50",
+    "detail": "Creative of ad_50"
+   }
+  ],
+  "rationale": "We funded $125 to ad_50 in scope_1294, generating $1,568.88 net value with a confirmed late gift delivery rate of 5.77%, which meets our secondary limit of <= 8%. Ad_51 was rejected because its copy focuses on the Country Home playset rather than the required Cozy Cottage theme. A delivery promise callout can be tested against the standard copy to see if it helps late gift shoppers while maintaining compliance."
+ }
+}

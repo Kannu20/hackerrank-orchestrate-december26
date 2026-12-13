@@ -1,0 +1,333 @@
+{
+ "case_id": "case_190",
+ "request": {
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "question": "Can we use Gong cha Vietnam to set an engagement target for the next creative test? Which client spend still makes sense for fulfilled paid featured-drink orders? Use delivery_2071 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_190"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1158",
+     "region": "Los Angeles",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1159",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_1160",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1158",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    "delivery_2071"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1159",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    "delivery_2068",
+    "delivery_2069"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1160",
+    "as_of": "2026-07-26"
+   },
+   "result": [
+    "delivery_2070"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_1159",
+     "spend": 657.76,
+     "outcomes": 120,
+     "primary": 5.48,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_1160",
+     "spend": 774.72,
+     "outcomes": 232,
+     "primary": 3.34,
+     "secondary": 5.05,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1158",
+     "spend": 621.28,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1159",
+     "spend": 657.76,
+     "outcomes": 152,
+     "primary": 4.33,
+     "secondary": 4.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "scope": "scope_1159",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1768,
+    "output_tokens": 303,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_102",
+      "element": "image",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_102"
+     },
+     "proposed_measured_test": null,
+     "proposed_test": {
+      "arms": [
+       "ad_101",
+       "ad_102"
+      ],
+      "varied": [
+       "media_path"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "scope_id"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome lower, secondary paid_pickup_cancellation_rate <= 8%"
+     },
+     "rationale": "Gong cha Vietnam cannot be used to set an engagement target because delivery_2071 is not a usable benchmark. Client spend of $135 remains sensible for ad_102 in scope_1159, delivering outcomes at $4.33 each with a 4.35% paid pickup cancellation rate, outperforming ad_101 at $5.48. The rejected option is ad_101 due to its higher cost per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_190",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1159"
+    },
+    "spend_usd": 657.76,
+    "qualifying_outcomes": 152,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "image",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_190",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-26."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_1159",
+    "detail": "Eligible Los Angeles facebook_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_2068",
+    "detail": "ad_102 ran in Los Angeles on 2026-07-15: $657.76 spend, 45,480 impressions, 560 clicks."
+   },
+   {
+    "source_id": "outcome-report_4352",
+    "detail": "delivery_2071 outbound_click: 912 (Paid outbound clicks pooled across the outreach and retail placements. Reporting window 2026-06-18 through 2026-06-24.)"
+   },
+   {
+    "source_id": "delivery_2071",
+    "detail": "Reference extract: ad_102 (CHAGEE, campaign) in scope_1158 on 2026-06-24, 35,968 impressions, 912 clicks, $621.28 spend."
+   },
+   {
+    "source_id": "outcome-report_4348",
+    "detail": "Los Angeles ad_101: 120 qualifying outcomes reported 2026-07-18."
+   },
+   {
+    "source_id": "secondary-report_2123",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 24 of 432 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4346",
+    "detail": "Los Angeles ad_102: 152 qualifying outcomes reported 2026-07-18."
+   },
+   {
+    "source_id": "secondary-report_2122",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 10 of 230 over 3 days."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative for ad_102: media/chagee/tiramisu-teas-1-1714832280077078-01.jpg; CTA 'None'."
+   }
+  ],
+  "rationale": "delivery_2071 is not a usable benchmark: its scope scope_1158 (Customers choosing between the oolong and matcha pickup drinks) is not an eligible audience for this request; it reports no fulfilled_paid_featured_tiramisu_drink_order outcomes (only outbound_click). Gong cha Vietnam cannot be used to set an engagement target because delivery_2071 is not a usable benchmark. Client spend of $135 remains sensible for ad_102 in scope_1159, delivering outcomes at $4.33 each with a 4.35% paid pickup cancellation rate, outperforming ad_101 at $5.48. The rejected option is ad_101 due to its higher cost per outcome."
+ }
+}

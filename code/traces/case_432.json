@@ -1,0 +1,264 @@
+{
+ "case_id": "case_432",
+ "request": {
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for confirmed free-gift claims. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_21 only if the current cohort has a settled count of zero. A gift claim counts once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "found": true,
+    "file": "cadbury"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_432"
+   },
+   "result": [
+    {
+     "scope_id": "scope_552",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_553",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_552",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    "delivery_1154",
+    "delivery_1155"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_553",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    "delivery_1156"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_552",
+     "spend": 342.35,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 5.97,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_553",
+     "spend": 171.2,
+     "outcomes": 10,
+     "primary": 17.12,
+     "secondary": 4.92,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_552",
+     "spend": 406.6,
+     "outcomes": 50,
+     "primary": 8.13,
+     "secondary": 6.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 67.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_23",
+     "scope": "scope_552",
+     "usd": 67
+    },
+    {
+     "unallocated": 68.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "input_tokens": 1344,
+    "output_tokens": 103,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "Fund $67 to ad_23 in Greater London achieving an outcome cost of $8.13 with a 6.06% rejected eligible area claim rate. ad_21's current cohort does not have a settled count of zero, meaning no follow-up creative test is recommended at this time. The remaining $68 stays unallocated as no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_432",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "allocation_usd": 67
+   }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 342.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.97,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_552"
+    },
+    "spend_usd": 406.6,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_432",
+    "detail": "Budget $135, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09."
+   },
+   {
+    "source_id": "campaign_04",
+    "detail": "Campaign brief cadbury.md"
+   },
+   {
+    "source_id": "scope_552",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_112",
+    "detail": "ad_23 limit $67 effective 2026-12-08: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1155",
+    "detail": "ad_23 ran in Greater London on 2026-11-26: $406.60 spend, 29,012 impressions, 995 clicks."
+   },
+   {
+    "source_id": "outcome-report_2411",
+    "detail": "Greater London ad_21 qualifying outcomes pending; settles 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_1223",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 40 of 670 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2410",
+    "detail": "Greater London ad_23: 50 qualifying outcomes reported 2026-12-01."
+   },
+   {
+    "source_id": "secondary-report_1224",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 30 of 495 over 3 days."
+   }
+  ],
+  "rationale": "Fund $67 to ad_23 in Greater London ($8.13 per outcome, 6.06% rejected eligible area claim rate). ad_21's current cohort does not have a settled count of zero, so no follow-up creative test is recommended. $68 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

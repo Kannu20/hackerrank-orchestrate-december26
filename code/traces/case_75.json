@@ -1,0 +1,250 @@
+{
+ "case_id": "case_75",
+ "request": {
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "question": "The Northeast Ramp account has room for another demo push. Which paid unit would you put into the reserved placement once you reconcile the signed placement note with the actual art and button? Say what visual cue must survive a refresh. Credit one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_75"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1102",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1103",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1102",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    "delivery_1989",
+    "delivery_1990"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1103",
+    "as_of": "2026-01-15"
+   },
+   "result": [
+    "delivery_1991"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "scope": "scope_1103",
+     "spend": 543.25,
+     "outcomes": 70,
+     "primary": 7.76,
+     "secondary": 17.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_1102",
+     "spend": 503.2,
+     "outcomes": 40,
+     "primary": 12.58,
+     "secondary": 17.74,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1102",
+     "spend": 503.2,
+     "outcomes": 40,
+     "primary": 12.58,
+     "secondary": 16.98,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_1102",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_75",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1102"
+    },
+    "spend_usd": 503.2,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 12.58,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 16.98,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_75",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-15."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_1102",
+    "detail": "Eligible Northeast linkedin_feed ChromeOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_637",
+    "detail": "ad_54 limit $130 effective 2026-01-11: The first quote was for the connected-provider demo slot with a direct demo action."
+   },
+   {
+    "source_id": "ad-limit_638",
+    "detail": "ad_54 limit $130 effective 2026-01-14: This awareness placement is for cost ownership. Artwork must show a team, project or key-l"
+   },
+   {
+    "source_id": "delivery_1989",
+    "detail": "ad_54 ran in Northeast on 2025-07-17: $503.20 spend, 32,179 impressions, 625 clicks."
+   },
+   {
+    "source_id": "outcome-report_4180",
+    "detail": "Northeast ad_54: 40 qualifying outcomes reported 2025-07-22."
+   },
+   {
+    "source_id": "secondary-report_2053",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 22 of 124 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4182",
+    "detail": "Northeast ad_55: 40 qualifying outcomes reported 2025-07-22."
+   },
+   {
+    "source_id": "secondary-report_2054",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 27 of 159 over 3 days."
+   }
+  ],
+  "rationale": "Fund $130 to ad_54 in Northeast ($12.58 per outcome, 17.74% qualified demo no show rate)."
+ }
+}

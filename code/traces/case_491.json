@@ -1,0 +1,302 @@
+{
+ "case_id": "case_491",
+ "request": {
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for verified first sandbox campaigns published? Explain which breakdown matters. Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-28",
+  "decision_deadline": "2026-08-31",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "found": true,
+    "file": "linkedin"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_491"
+   },
+   "result": [
+    {
+     "scope_id": "scope_963",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_964",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_965",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_963",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    "delivery_1781",
+    "delivery_1782"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_964",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    "delivery_1783",
+    "delivery_1784"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_965",
+    "as_of": "2026-08-28"
+   },
+   "result": [
+    "delivery_1785",
+    "delivery_1786"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_963",
+     "spend": 648.76,
+     "outcomes": 154,
+     "primary": 4.21,
+     "secondary": 4.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_964",
+     "spend": 648.76,
+     "outcomes": 91,
+     "primary": 7.13,
+     "secondary": 7.85,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_965",
+     "spend": 1729.91,
+     "outcomes": 175,
+     "primary": 9.89,
+     "secondary": 8.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_963",
+     "spend": 648.76,
+     "outcomes": 98,
+     "primary": 6.62,
+     "secondary": 7.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_964",
+     "spend": 648.76,
+     "outcomes": 182,
+     "primary": 3.56,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_965",
+     "spend": 1225.35,
+     "outcomes": 238,
+     "primary": 5.15,
+     "secondary": 7.05,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_132",
+     "scope": "scope_964",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_491",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_964"
+    },
+    "spend_usd": 648.76,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_491",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-28."
+   },
+   {
+    "source_id": "campaign_28",
+    "detail": "Campaign brief linkedin.md"
+   },
+   {
+    "source_id": "scope_964",
+    "detail": "Eligible Texas facebook_feed web placement; cap $120."
+   },
+   {
+    "source_id": "delivery_1784",
+    "detail": "ad_132 ran in Texas on 2026-04-28: $648.76 spend, 41,366 impressions, 765 clicks."
+   },
+   {
+    "source_id": "outcome-report_3746",
+    "detail": "Texas ad_131: 91 qualifying outcomes reported 2026-05-02."
+   },
+   {
+    "source_id": "secondary-report_1852",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 105 of 1337 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3748",
+    "detail": "Texas ad_132: 182 qualifying outcomes reported 2026-05-02."
+   },
+   {
+    "source_id": "secondary-report_1853",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 14 of 196 over 3 days."
+   }
+  ],
+  "rationale": "Fund $120 to ad_132 in Texas ($3.56 per outcome, 7.14% first sandbox publish failure rate)."
+ }
+}

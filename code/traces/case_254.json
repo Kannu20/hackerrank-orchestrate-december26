@@ -1,0 +1,216 @@
+{
+ "case_id": "case_254",
+ "request": {
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "question": "Can we commit the last $160 today? The client needs retained orders containing a featured Creme Bar and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_254"
+   },
+   "result": [
+    {
+     "scope_id": "scope_454",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_454",
+    "as_of": "2026-05-05"
+   },
+   "result": [
+    "delivery_1005",
+    "delivery_1006"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_454",
+     "spend": 81.74,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 7.27,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_454",
+     "spend": 81.74,
+     "outcomes": 13,
+     "primary": 6.29,
+     "secondary": 8.11,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_128",
+     "scope": "scope_454",
+     "usd": 80
+    },
+    {
+     "unallocated": 80.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_254",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.27,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_454"
+    },
+    "spend_usd": 81.74,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.11,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_254",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-05."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_454",
+    "detail": "Eligible Northeast instagram_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_97",
+    "detail": "ad_128 limit $80 effective 2026-05-04: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1006",
+    "detail": "ad_128 ran in Northeast on 2026-04-24: $81.74 spend, 5,237 impressions, 147 clicks."
+   },
+   {
+    "source_id": "outcome-report_2070",
+    "detail": "Northeast ad_127 qualifying outcomes pending; settles 2026-05-10."
+   },
+   {
+    "source_id": "secondary-report_1074",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 4 of 55 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2069",
+    "detail": "Northeast ad_128: 13 qualifying outcomes reported 2026-04-29."
+   },
+   {
+    "source_id": "secondary-report_1075",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 6 of 74 over 3 days."
+   }
+  ],
+  "rationale": "Fund $80 to ad_128 in Northeast ($6.29 per outcome, 8.11% featured bar substitution rate). $80 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

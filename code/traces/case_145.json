@@ -1,0 +1,246 @@
+{
+ "case_id": "case_145",
+ "request": {
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "question": "The California Nike team has reserved one Air Monarch IV media block. Compare the signed per-order contribution, the expected retained mix and the incentive before recommending which ad should fill it. Count an eligible paid and fulfilled Air Monarch IV order after the return window if it was kept. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-09-25",
+  "decision_deadline": "2026-09-28",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "2.00",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "found": true,
+    "file": "nike"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_145"
+   },
+   "result": [
+    {
+     "scope_id": "scope_389",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_390",
+     "region": "São Paulo",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_389",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    "delivery_906",
+    "delivery_907"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_390",
+    "as_of": "2026-09-25"
+   },
+   "result": [
+    "delivery_908"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_389",
+     "spend": 1480.87,
+     "outcomes": 221,
+     "primary": 343.0,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_92",
+     "scope": "scope_390",
+     "spend": 1480.87,
+     "outcomes": 476,
+     "primary": null,
+     "secondary": 7.63,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_389",
+     "spend": 1480.87,
+     "outcomes": 289,
+     "primary": 259.0,
+     "secondary": 7.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_389",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_145",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "net_value",
+     "value": 343.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_389"
+    },
+    "spend_usd": 1480.87,
+    "qualifying_outcomes": 289,
+    "primary": {
+     "name": "net_value",
+     "value": 259.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_145",
+    "detail": "Budget $125, objective net_value, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-25."
+   },
+   {
+    "source_id": "campaign_20",
+    "detail": "Campaign brief nike.md"
+   },
+   {
+    "source_id": "scope_389",
+    "detail": "Eligible California google_display iOS placement; cap $125."
+   },
+   {
+    "source_id": "ad-limit_749",
+    "detail": "ad_92 limit $125 effective 2026-09-24: Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualif"
+   },
+   {
+    "source_id": "delivery_906",
+    "detail": "ad_92 ran in California on 2026-05-14: $1,480.87 spend, 122,039 impressions, 6753 clicks."
+   },
+   {
+    "source_id": "outcome-report_1844",
+    "detail": "California ad_92: 221 qualifying outcomes reported 2026-05-24."
+   },
+   {
+    "source_id": "secondary-report_975",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 102 of 1428 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1843",
+    "detail": "California ad_93: 289 qualifying outcomes reported 2026-05-22."
+   },
+   {
+    "source_id": "secondary-report_976",
+    "detail": "California ad_93 eligible_air_monarch_iv_return_rate: 119 of 1700 over 7 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_92 in California ($343 net, 7.14% eligible air monarch iv return rate)."
+ }
+}

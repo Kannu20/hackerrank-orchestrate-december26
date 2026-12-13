@@ -1,0 +1,368 @@
+{
+ "case_id": "case_297",
+ "request": {
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for retained orders containing a featured Creme Bar? Explain which breakdown matters. Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_297"
+   },
+   "result": [
+    {
+     "scope_id": "scope_831",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_832",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0
+    },
+    {
+     "scope_id": "scope_833",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_831",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    "delivery_1592",
+    "delivery_1593"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_832",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    "delivery_1594",
+    "delivery_1595"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_833",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    "delivery_1596",
+    "delivery_1597"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_831",
+     "spend": 1494.22,
+     "outcomes": 238,
+     "primary": 6.28,
+     "secondary": 8.21,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_832",
+     "spend": 1494.22,
+     "outcomes": 112,
+     "primary": 13.34,
+     "secondary": 6.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_833",
+     "spend": 3984.82,
+     "outcomes": 280,
+     "primary": 14.23,
+     "secondary": 7.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_831",
+     "spend": 1494.22,
+     "outcomes": 126,
+     "primary": 11.86,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_832",
+     "spend": 1494.22,
+     "outcomes": 294,
+     "primary": 5.08,
+     "secondary": 8.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_833",
+     "spend": 2822.68,
+     "outcomes": 406,
+     "primary": 6.95,
+     "secondary": 5.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_831",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_297",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 238,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.21,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_831"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_832"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 13.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 6.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_832"
+    },
+    "spend_usd": 1494.22,
+    "qualifying_outcomes": 294,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_297",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_831",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "scope_832",
+    "detail": "Eligible Northeast facebook_feed web placement; cap $0."
+   },
+   {
+    "source_id": "delivery_1592",
+    "detail": "ad_127 ran in Northeast on 2026-04-20: $1,494.22 spend, 97,849 impressions, 6299 clicks."
+   },
+   {
+    "source_id": "outcome-report_3349",
+    "detail": "Northeast ad_127: 238 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_1661",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 154 of 1876 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3351",
+    "detail": "Northeast ad_128: 126 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_1662",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 84 of 1176 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3353",
+    "detail": "Northeast ad_127: 112 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_1663",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 70 of 1008 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3355",
+    "detail": "Northeast ad_128: 294 qualifying outcomes reported 2026-04-25."
+   },
+   {
+    "source_id": "secondary-report_1664",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 98 of 1176 over 3 days."
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in Northeast ($6.28 per outcome, 8.21% featured bar substitution rate). ad_128 in Northeast ranks higher on the primary metric but has no spend room."
+ }
+}

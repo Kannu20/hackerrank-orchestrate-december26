@@ -1,0 +1,302 @@
+{
+ "case_id": "case_570",
+ "request": {
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "question": "Can we fill Seattle’s pickup placement without commissioning a new asset? Confirm which current version meets the signed placement note, even if the other version has more creative evidence. Suggest one wording change if we test this placement later. Count one first fulfilled paid app order per attributed new install.",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_570"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1335",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1336",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1335",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    "delivery_2312",
+    "delivery_2313"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1336",
+    "as_of": "2026-06-04"
+   },
+   "result": [
+    "delivery_2314"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1335",
+     "spend": 732.08,
+     "outcomes": 104,
+     "primary": 7.04,
+     "secondary": 6.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_1335",
+     "spend": 732.08,
+     "outcomes": 104,
+     "primary": 7.04,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_146",
+     "scope": "scope_1336",
+     "spend": 827.84,
+     "outcomes": 152,
+     "primary": 5.45,
+     "secondary": 7.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_1335",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1853,
+    "output_tokens": 325,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_12",
+      "element": "primary copy",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_12"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_12",
+       "ad_13"
+      ],
+      "varied": [
+       "media_path"
+      ],
+      "held_fixed": [
+       "ad_copy",
+       "cta",
+       "scope_1335"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be lower and seven_day_uninstall_rate <= 10%."
+     },
+     "rationale": "Seattle's pickup placement is funded with $130 allocated to ad_12, achieving $7.04 per outcome and a 6.52% seven-day uninstall rate. Ad_12 meets the signed placement note with static copy, whereas ad_13 introduces video media with a 7.84% uninstall rate. The alternative option ad_13 was rejected because its secondary uninstall rate is higher."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_570",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_1335"
+    },
+    "spend_usd": 732.08,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "element": "primary copy",
+    "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_12"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_570",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-04."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_1335",
+    "detail": "Eligible Seattle facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_631",
+    "detail": "ad_12 limit $130 effective 2026-05-31: The preliminary quote assumed a motion placement that would show the app selector."
+   },
+   {
+    "source_id": "ad-limit_632",
+    "detail": "ad_12 limit $130 effective 2026-06-03: Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with In"
+   },
+   {
+    "source_id": "delivery_2313",
+    "detail": "ad_12 ran in Seattle on 2026-04-19: $732.08 spend, 56,746 impressions, 1266 clicks."
+   },
+   {
+    "source_id": "outcome-report_4859",
+    "detail": "Seattle ad_12: 104 qualifying outcomes reported 2026-04-23."
+   },
+   {
+    "source_id": "secondary-report_2330",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 21 of 322 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4857",
+    "detail": "Seattle ad_13: 104 qualifying outcomes reported 2026-04-23."
+   },
+   {
+    "source_id": "secondary-report_2329",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 24 of 306 over 7 days."
+   },
+   {
+    "source_id": "ad_12",
+    "detail": "Creative for ad_12: copy only; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Seattle's pickup placement is funded with $130 allocated to ad_12, achieving $7.04 per outcome and a 6.52% seven-day uninstall rate. Ad_12 meets the signed placement note with static copy, whereas ad_13 introduces video media with a 7.84% uninstall rate. The alternative option ad_13 was rejected because its secondary uninstall rate is higher."
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "case_id": "case_114",
+ "request": {
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "question": "Can we commit the last $160 today? The client needs fulfilled first grocery orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "found": true,
+    "file": "amazon"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_114"
+   },
+   "result": [
+    {
+     "scope_id": "scope_372",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_372",
+    "as_of": "2026-07-01"
+   },
+   "result": [
+    "delivery_880",
+    "delivery_881"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_372",
+     "spend": 114.08,
+     "outcomes": 21,
+     "primary": 5.43,
+     "secondary": 7.89,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_372",
+     "spend": 114.08,
+     "outcomes": 12,
+     "primary": 9.51,
+     "secondary": 7.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_372",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_114",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_372"
+    },
+    "spend_usd": 114.08,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.51,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_114",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-01."
+   },
+   {
+    "source_id": "campaign_18",
+    "detail": "Campaign brief amazon.md"
+   },
+   {
+    "source_id": "scope_372",
+    "detail": "Eligible Atlanta instagram_reels iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_880",
+    "detail": "ad_81 ran in Atlanta on 2026-06-20: $114.08 spend, 8,027 impressions, 139 clicks."
+   },
+   {
+    "source_id": "outcome-report_1783",
+    "detail": "Atlanta ad_81: 21 qualifying outcomes reported 2026-07-01."
+   },
+   {
+    "source_id": "secondary-report_949",
+    "detail": "Atlanta ad_81 substitution_rate: 6 of 76 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1781",
+    "detail": "Atlanta ad_82: 12 qualifying outcomes reported 2026-06-24."
+   },
+   {
+    "source_id": "secondary-report_950",
+    "detail": "Atlanta ad_82 substitution_rate: 7 of 93 over 3 days."
+   }
+  ],
+  "rationale": "Fund $160 to ad_81 in Atlanta ($5.43 per outcome, 7.89% substitution rate)."
+ }
+}

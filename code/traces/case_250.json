@@ -1,0 +1,358 @@
+{
+ "case_id": "case_250",
+ "request": {
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "question": "The account team credits a single creative edit for the improvement in attended qualified demos. What can we claim and where could we repeat it? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_250"
+   },
+   "result": [
+    {
+     "scope_id": "scope_175",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_176",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_175",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    "delivery_596",
+    "delivery_597"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_176",
+    "as_of": "2026-01-16"
+   },
+   "result": [
+    "delivery_598"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "scope": "scope_175",
+     "spend": 291.06,
+     "outcomes": 75,
+     "primary": 3.88,
+     "secondary": 19.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_175",
+     "spend": 291.06,
+     "outcomes": 33,
+     "primary": 8.82,
+     "secondary": 18.75,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_176",
+     "spend": 247.41,
+     "outcomes": 90,
+     "primary": 2.75,
+     "secondary": 19.54,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_161",
+     "scope": "scope_175",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_250"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1566,
+    "output_tokens": 323,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_161",
+      "element": "CTA change",
+      "reference": "The CTA changed from “Learn More” to “See Details”",
+      "proposed_change": "Apply the “See Details” call to action on other high-intent financial lead placements.",
+      "reason": "Ad_161 achieved 75 qualifying outcomes at $3.88 per outcome with a 19.09% no-show rate, outperforming ad_54.",
+      "source_id": "ab-test_250"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_54",
+       "ad_161"
+      ],
+      "varied": [
+       "CTA text"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "decision_rule": "primary == cost_per_outcome AND secondary <= 20%"
+     },
+     "rationale": "We fund $130 to ad_161 in the Northeast scope because it achieved 75 outcomes at a cost of $3.88 per outcome while meeting the secondary no-show limit of 19.09%. The main rejected option, ad_54, yielded a higher cost per outcome of $8.82 for 33 outcomes."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_250",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 19.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_175"
+    },
+    "spend_usd": 291.06,
+    "qualifying_outcomes": 33,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.82,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_161",
+    "element": "CTA change",
+    "reference": "The CTA changed from “Learn More” to “See Details”",
+    "proposed_change": "Apply the “See Details” call to action on other high-intent financial lead placements.",
+    "reason": "Ad_161 achieved 75 qualifying outcomes at $3.88 per outcome with a 19.09% no-show rate, outperforming ad_54.",
+    "source_id": "ab-test_250"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_250",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The CTA changed from “Learn More” to “See Details”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_54"
+      ],
+      "delivery_ids": [
+       "delivery_596"
+      ],
+      "spend_usd": 291.06,
+      "qualifying_outcomes": 33,
+      "cost_per_outcome_usd": 8.82,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 18.75,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_161"
+      ],
+      "delivery_ids": [
+       "delivery_597"
+      ],
+      "spend_usd": 291.06,
+      "qualifying_outcomes": 75,
+      "cost_per_outcome_usd": 3.88,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 19.09,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_54) spent $291.06 for 33 qualifying outcomes ($8.82 each); qualified_demo_no_show_rate 18.75% meets the <= 20% limit. arm_02 (ad_161) spent $291.06 for 75 qualifying outcomes ($3.88 each); qualified_demo_no_show_rate 19.09% meets the <= 20% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_250",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-16."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_175",
+    "detail": "Eligible Northeast linkedin_feed web placement; cap $130."
+   },
+   {
+    "source_id": "delivery_597",
+    "detail": "ad_161 ran in Northeast on 2025-10-03: $291.06 spend, 19,584 impressions, 958 clicks."
+   },
+   {
+    "source_id": "outcome-report_1250",
+    "detail": "Northeast ad_161: 75 qualifying outcomes reported 2025-10-08."
+   },
+   {
+    "source_id": "secondary-report_689",
+    "detail": "Northeast ad_161 qualified_demo_no_show_rate: 21 of 110 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1248",
+    "detail": "Northeast ad_54: 33 qualifying outcomes reported 2025-10-08."
+   },
+   {
+    "source_id": "secondary-report_688",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 39 of 208 over 3 days."
+   },
+   {
+    "source_id": "ab-test_250",
+    "detail": "Completed comparison reported 2025-10-12: The CTA changed from “Learn More” to “See Details”."
+   }
+  ],
+  "rationale": "We fund $130 to ad_161 in the Northeast scope because it achieved 75 outcomes at a cost of $3.88 per outcome while meeting the secondary no-show limit of 19.09%. The main rejected option, ad_54, yielded a higher cost per outcome of $8.82 for 33 outcomes."
+ }
+}

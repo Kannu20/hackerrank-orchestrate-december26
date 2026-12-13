@@ -1,0 +1,235 @@
+{
+ "case_id": "case_514",
+ "request": {
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "question": "Which additional spend can we actually use for retained eligible Air Monarch IV orders before the next operating cutoff? An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-24",
+  "decision_deadline": "2026-09-27",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "found": true,
+    "file": "nike"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_514"
+   },
+   "result": [
+    {
+     "scope_id": "scope_982",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_983",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 80.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_982",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    "delivery_1812"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_983",
+    "as_of": "2026-09-24"
+   },
+   "result": [
+    "delivery_1813"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_982",
+     "spend": 811.25,
+     "outcomes": 198,
+     "primary": 4.1,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_983",
+     "spend": 811.25,
+     "outcomes": 132,
+     "primary": 6.15,
+     "secondary": 7.64,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "scope": "scope_983",
+     "usd": 62
+    },
+    {
+     "unallocated": 63.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_514",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_982"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_983"
+    },
+    "spend_usd": 811.25,
+    "qualifying_outcomes": 132,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.64,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_514",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-24."
+   },
+   {
+    "source_id": "campaign_20",
+    "detail": "Campaign brief nike.md"
+   },
+   {
+    "source_id": "scope_982",
+    "detail": "Eligible California instagram_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_983",
+    "detail": "Eligible New York instagram_feed Android placement; cap $80."
+   },
+   {
+    "source_id": "ad-limit_403",
+    "detail": "ad_93 limit $62 effective 2026-09-23: Approved local backup capacity."
+   },
+   {
+    "source_id": "delivery_1813",
+    "detail": "ad_93 ran in New York on 2025-10-18: $811.25 spend, 54,308 impressions, 4082 clicks."
+   },
+   {
+    "source_id": "outcome-report_3807",
+    "detail": "California ad_92: 198 qualifying outcomes reported 2025-10-26."
+   },
+   {
+    "source_id": "secondary-report_1881",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 66 of 891 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3809",
+    "detail": "New York ad_93: 132 qualifying outcomes reported 2025-10-26."
+   },
+   {
+    "source_id": "secondary-report_1882",
+    "detail": "New York ad_93 eligible_air_monarch_iv_return_rate: 72 of 942 over 7 days."
+   }
+  ],
+  "rationale": "Fund $62 to ad_93 in New York ($6.15 per outcome, 7.64% eligible air monarch iv return rate). ad_92 in California ranks higher on the primary metric but has no spend room. $63 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

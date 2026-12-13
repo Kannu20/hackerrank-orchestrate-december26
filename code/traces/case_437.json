@@ -1,0 +1,381 @@
+{
+ "case_id": "case_437",
+ "request": {
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "question": "Review the A/B report for retained orders containing a featured Creme Bar. Can the team apply the proposed creative edit in Northeast before the next flight? Count a paid and fulfilled order only if it retains a featured Creme Bar after returns and substitutions.",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_437"
+   },
+   "result": [
+    {
+     "scope_id": "scope_237",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_238",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_237",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    "delivery_690",
+    "delivery_691"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_238",
+    "as_of": "2026-05-08"
+   },
+   "result": [
+    "delivery_692"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_237",
+     "spend": 652.88,
+     "outcomes": 112,
+     "primary": 5.83,
+     "secondary": 8.79,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_238",
+     "spend": 554.96,
+     "outcomes": 224,
+     "primary": 2.48,
+     "secondary": 9.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_183",
+     "scope": "scope_237",
+     "spend": 652.88,
+     "outcomes": 184,
+     "primary": 3.55,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "pending"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_237",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_437"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1785,
+    "output_tokens": 361,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_127",
+      "element": "primary copy",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_127"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_127 primary copy",
+       "ad_127 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Choose the variant if cost_per_outcome is lower and featured_bar_substitution_rate <= 10%."
+     },
+     "rationale": "The team cannot apply the proposed creative edit before the next flight because pending results cannot justify today's spend. ad_127 is funded with $160 in Northeast because it confirmed a cost of $5.83 per outcome and an 8.79% substitution rate, meeting the <= 10% limit. The main rejected option, ad_183, was excluded because its secondary substitution rate status is pending."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_437",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 112,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 8.79,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_183",
+    "scope": {
+     "scope_id": "scope_237"
+    },
+    "spend_usd": 652.88,
+    "qualifying_outcomes": 184,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "primary copy",
+    "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_437",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” The button reads “Shop Now”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_127"
+      ],
+      "delivery_ids": [
+       "delivery_690"
+      ],
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 112,
+      "cost_per_outcome_usd": 5.83,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.79,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_183"
+      ],
+      "delivery_ids": [
+       "delivery_691"
+      ],
+      "spend_usd": 652.88,
+      "qualifying_outcomes": 184,
+      "cost_per_outcome_usd": 3.55,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ],
+    "finding": "arm_01 (ad_127) spent $652.88 for 112 qualifying outcomes ($5.83 each); featured_bar_substitution_rate 8.79% meets the <= 10% limit. arm_02 (ad_183) spent $652.88 for 184 qualifying outcomes ($3.55 each); featured_bar_substitution_rate is pending. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_127 primary copy",
+     "ad_127 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Choose the variant if cost_per_outcome is lower and featured_bar_substitution_rate <= 10%."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_437",
+    "detail": "Budget $160, objective cost_per_outcome, featured_bar_substitution_rate <= 10%, cutoff 2026-05-08."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_237",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_690",
+    "detail": "ad_127 ran in Northeast on 2026-04-25: $652.88 spend, 48,101 impressions, 2118 clicks."
+   },
+   {
+    "source_id": "outcome-report_1436",
+    "detail": "Northeast ad_127: 112 qualifying outcomes reported 2026-05-02."
+   },
+   {
+    "source_id": "secondary-report_787",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 64 of 728 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1438",
+    "detail": "Northeast ad_183: 184 qualifying outcomes reported 2026-05-02."
+   },
+   {
+    "source_id": "secondary-report_788",
+    "detail": "Northeast ad_183 featured_bar_substitution_rate pending; expected 2026-05-13."
+   },
+   {
+    "source_id": "ab-test_437",
+    "detail": "Completed comparison reported 2026-05-06: ” The button reads “Shop Now”."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative for ad_127: media/hersheys/creme-bars-15s-1419606686685883.mp4; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit before the next flight because pending results cannot justify today's spend. ad_127 is funded with $160 in Northeast because it confirmed a cost of $5.83 per outcome and an 8.79% substitution rate, meeting the <= 10% limit. The main rejected option, ad_183, was excluded because its secondary substitution rate status is pending."
+ }
+}

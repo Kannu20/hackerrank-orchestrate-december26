@@ -1,0 +1,307 @@
+{
+ "case_id": "case_176",
+ "request": {
+  "case_id": "case_176",
+  "campaign_id": "campaign_09",
+  "question": "Can we use Google Pixel to set an engagement target for the next creative test? Which client spend still makes sense for retained Fold8 switcher orders? Use delivery_2064 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-28",
+  "decision_deadline": "2026-03-31",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "found": true,
+    "file": "samsung"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_176"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1154",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_1155",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1154",
+    "as_of": "2026-03-28"
+   },
+   "result": [
+    "delivery_2061",
+    "delivery_2062"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1155",
+    "as_of": "2026-03-28"
+   },
+   "result": [
+    "delivery_2063"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_1154",
+     "spend": 1205.36,
+     "outcomes": 195,
+     "primary": 6.18,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1154",
+     "spend": 1205.36,
+     "outcomes": 143,
+     "primary": 8.43,
+     "secondary": 7.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1155",
+     "spend": 1419.6,
+     "outcomes": 325,
+     "primary": 4.37,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_1154",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1732,
+    "output_tokens": 290,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_44",
+      "element": "ad copy",
+      "reference": "Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦",
+      "proposed_change": "Incorporate a messaging glow feature highlight for group chat continuity.",
+      "reason": "Inspired by the peer creative from Google Pixel emphasizing messaging highlights.",
+      "source_id": "delivery_2064"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_41",
+       "ad_42"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_id",
+       "channel",
+       "budget"
+      ],
+      "decision_rule": "primary <= 8.43 and secondary_gap_to_limit_pp <= -2.06"
+     },
+     "rationale": "delivery_2064 is not a usable benchmark: it is a peer (Google Pixel) delivery, not this client's; it reports no retained_eligible_fold8_switcher_order outcomes (only completed_messaging_feature_demo, engagement_interaction). Fund $160 to ad_41 in California ($6.18 per outcome, 7.69% eligible fold8 return rate). The rejected alternative ad_42 produced a higher cost of $8.43 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_176",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.18,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1154"
+    },
+    "spend_usd": 1205.36,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.43,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_44",
+    "element": "ad copy",
+    "reference": "Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦",
+    "proposed_change": "Incorporate a messaging glow feature highlight for group chat continuity.",
+    "reason": "Inspired by the peer creative from Google Pixel emphasizing messaging highlights.",
+    "source_id": "delivery_2064"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_176",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-28."
+   },
+   {
+    "source_id": "campaign_09",
+    "detail": "Campaign brief samsung.md"
+   },
+   {
+    "source_id": "scope_1154",
+    "detail": "Eligible California facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_2061",
+    "detail": "ad_41 ran in California on 2026-03-17: $1,205.36 spend, 91,429 impressions, 2574 clicks."
+   },
+   {
+    "source_id": "outcome-report_4337",
+    "detail": "delivery_2064 engagement_interaction: 6210 (All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17.)"
+   },
+   {
+    "source_id": "outcome-report_4338",
+    "detail": "delivery_2064 completed_messaging_feature_demo: 120 (Google Pixel campaign outcome. A verified completion of the messaging feature demo.)"
+   },
+   {
+    "source_id": "delivery_2064",
+    "detail": "Reference extract: ad_44 (Google Pixel, peer) in scope_1153 on 2026-03-17, 141,135 impressions, 3,045 clicks, $1,531.20 spend."
+   },
+   {
+    "source_id": "outcome-report_4331",
+    "detail": "California ad_41: 195 qualifying outcomes reported 2026-03-25."
+   },
+   {
+    "source_id": "secondary-report_2116",
+    "detail": "California ad_41 eligible_fold8_return_rate: 39 of 507 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4333",
+    "detail": "California ad_42: 143 qualifying outcomes reported 2026-03-25."
+   },
+   {
+    "source_id": "secondary-report_2117",
+    "detail": "California ad_42 eligible_fold8_return_rate: 55 of 693 over 7 days."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative for ad_41: media/samsung/fold8-keep-group-chats-1127073049896464.mp4; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "delivery_2064 is not a usable benchmark: it is a peer (Google Pixel) delivery, not this client's; it reports no retained_eligible_fold8_switcher_order outcomes (only completed_messaging_feature_demo, engagement_interaction). Fund $160 to ad_41 in California ($6.18 per outcome, 7.69% eligible fold8 return rate). The rejected alternative ad_42 produced a higher cost of $8.43 per outcome."
+ }
+}

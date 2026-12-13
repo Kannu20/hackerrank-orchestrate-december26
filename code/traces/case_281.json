@@ -1,0 +1,322 @@
+{
+ "case_id": "case_281",
+ "request": {
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "found": true,
+    "file": "cursor"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_281"
+   },
+   "result": [
+    {
+     "scope_id": "scope_469",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_470",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_469",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    "delivery_1028",
+    "delivery_1029"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_470",
+    "as_of": "2026-10-06"
+   },
+   "result": [
+    "delivery_1030"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_469",
+     "spend": 440.28,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 10.16,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_470",
+     "spend": 220.16,
+     "outcomes": 8,
+     "primary": 27.52,
+     "secondary": 8.47,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_469",
+     "spend": 522.84,
+     "outcomes": 44,
+     "primary": 11.88,
+     "secondary": 10.47,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "scope": "scope_469",
+     "usd": 62
+    },
+    {
+     "unallocated": 63.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "input_tokens": 1539,
+    "output_tokens": 274,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_135",
+      "element": "primary copy",
+      "reference": "Run one prompt across multiple models",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_135"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_135 primary copy",
+       "ad_135 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $62 to ad_136 in Northeast ($11.88 per outcome, 10.47% first exercise test failure rate). ad_135's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $63 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_281",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 440.28,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_469"
+    },
+    "spend_usd": 522.84,
+    "qualifying_outcomes": 44,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "primary copy",
+    "reference": "Run one prompt across multiple models",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_135 primary copy",
+     "ad_135 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first exercise test failure rate stays at or below 12% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_281",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-06."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief cursor.md"
+   },
+   {
+    "source_id": "scope_469",
+    "detail": "Eligible Northeast youtube_in_feed Windows placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_100",
+    "detail": "ad_136 limit $62 effective 2026-10-05: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1029",
+    "detail": "ad_136 ran in Northeast on 2026-09-22: $522.84 spend, 30,261 impressions, 1105 clicks."
+   },
+   {
+    "source_id": "outcome-report_2125",
+    "detail": "Northeast ad_135: 0 qualifying outcomes reported 2026-10-06."
+   },
+   {
+    "source_id": "secondary-report_1097",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 52 of 512 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2123",
+    "detail": "Northeast ad_136: 44 qualifying outcomes reported 2026-09-29."
+   },
+   {
+    "source_id": "secondary-report_1098",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 36 of 344 over 3 days."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Creative for ad_135: media/cursor/review-agent-work-faster-1594766782215046.mp4; CTA 'Open the starter exercise'."
+   }
+  ],
+  "rationale": "Fund $62 to ad_136 in Northeast ($11.88 per outcome, 10.47% first exercise test failure rate). ad_135's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $63 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "case_id": "case_600",
+ "request": {
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "question": "How should we split $140 across the two approved markets for eligible attributed first app opens? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would explaining the first session more plainly improve verified opens?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-15",
+  "decision_deadline": "2026-09-17",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "found": true,
+    "file": "draftkings"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_600"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1445",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_1446",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1445",
+    "as_of": "2026-09-15"
+   },
+   "result": [
+    "delivery_2456",
+    "delivery_2458"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1446",
+    "as_of": "2026-09-15"
+   },
+   "result": [
+    "delivery_2457"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "scope": "scope_1445",
+     "spend": 983.58,
+     "outcomes": 429,
+     "primary": 2.29,
+     "secondary": 9.57,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_1445",
+     "spend": 983.58,
+     "outcomes": 325,
+     "primary": 3.03,
+     "secondary": 2.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 50.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1446",
+     "spend": 983.58,
+     "outcomes": 234,
+     "primary": 4.2,
+     "secondary": 2.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1445",
+     "usd": 50
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1446",
+     "usd": 80
+    },
+    {
+     "unallocated": 10.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1851,
+    "output_tokens": 302,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_63",
+      "element": "image",
+      "reference": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_63"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_63 image",
+       "ad_63 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "designated area A audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and install eligibility rejection rate stays at or below 5% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Allocate $50 to ad_63 in designated area A and $80 to ad_64 in designated area B, leaving $10 unallocated. The proposed creative question is awaiting approval and pending results cannot justify today’s spend. Ad_164 was rejected because it misses the secondary limit of install_eligibility_rejection_rate <= 5% at 9.57%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_600",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "allocation_usd": 50
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "allocation_usd": 80
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 429,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 9.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1445"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 325,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1446"
+    },
+    "spend_usd": 983.58,
+    "qualifying_outcomes": 234,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "image",
+    "reference": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_63 image",
+     "ad_63 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "designated area A audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and install eligibility rejection rate stays at or below 5% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_600",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-15."
+   },
+   {
+    "source_id": "campaign_14",
+    "detail": "Campaign brief draftkings.md"
+   },
+   {
+    "source_id": "scope_1445",
+    "detail": "Eligible designated area A facebook_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "scope_1446",
+    "detail": "Eligible designated area B facebook_feed Android placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_609",
+    "detail": "ad_63 limit $65 effective 2026-09-08: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_610",
+    "detail": "ad_63 limit $50 effective 2026-09-14: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_612",
+    "detail": "ad_63 limit $140 effective 2026-09-18: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2456",
+    "detail": "ad_63 ran in designated area A on 2026-09-04: $983.58 spend, 85,020 impressions, 2369 clicks."
+   },
+   {
+    "source_id": "ad-limit_611",
+    "detail": "ad_64 limit $80 effective 2026-09-14: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2457",
+    "detail": "ad_64 ran in designated area B on 2026-09-04: $983.58 spend, 93,910 impressions, 2282 clicks."
+   },
+   {
+    "source_id": "outcome-report_5152",
+    "detail": "designated area A ad_164: 429 qualifying outcomes reported 2026-09-07."
+   },
+   {
+    "source_id": "secondary-report_2469",
+    "detail": "designated area A ad_164 install_eligibility_rejection_rate: 45 of 470 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5148",
+    "detail": "designated area A ad_63: 325 qualifying outcomes reported 2026-09-07."
+   },
+   {
+    "source_id": "secondary-report_2467",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 21 of 749 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5150",
+    "detail": "designated area B ad_64: 234 qualifying outcomes reported 2026-09-07."
+   },
+   {
+    "source_id": "secondary-report_2468",
+    "detail": "designated area B ad_64 install_eligibility_rejection_rate: 18 of 678 over 3 days."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Creative for ad_63: media/draftkings/battle-royale-app-1697032385453118.jpg; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Allocate $50 to ad_63 in designated area A and $80 to ad_64 in designated area B, leaving $10 unallocated. The proposed creative question is awaiting approval and pending results cannot justify today’s spend. Ad_164 was rejected because it misses the secondary limit of install_eligibility_rejection_rate <= 5% at 9.57%."
+ }
+}

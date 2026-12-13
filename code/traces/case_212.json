@@ -1,0 +1,336 @@
+{
+ "case_id": "case_212",
+ "request": {
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_212"
+   },
+   "result": [
+    {
+     "scope_id": "scope_772",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 77.0
+    },
+    {
+     "scope_id": "scope_773",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_772",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    "delivery_1496",
+    "delivery_1497"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_773",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    "delivery_1498"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_772",
+     "spend": 1233.76,
+     "outcomes": 176,
+     "primary": 6158.24,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_772",
+     "spend": 1233.76,
+     "outcomes": 110,
+     "primary": 3386.24,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_773",
+     "spend": 1310.87,
+     "outcomes": 77,
+     "primary": 1923.13,
+     "secondary": 4.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_772",
+     "usd": 77
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_773",
+     "usd": 35
+    },
+    {
+     "unallocated": 43.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1599,
+    "output_tokens": 208,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_123",
+      "element": "image",
+      "reference": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_123"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $77 to ad_123 in New York ($6,158.24 net, 6.25% coastal collection return rate); $35 to ad_124 in Massachusetts ($1,923.13 net, 4.55% coastal collection return rate). $43 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_212",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6158.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_772"
+    },
+    "spend_usd": 1233.76,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 3386.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_773"
+    },
+    "spend_usd": 1310.87,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1923.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "element": "image",
+    "reference": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_123"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_212",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_772",
+    "detail": "Eligible New York facebook_feed iOS placement; cap $77."
+   },
+   {
+    "source_id": "scope_773",
+    "detail": "Eligible Massachusetts facebook_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_217",
+    "detail": "ad_123 limit $77 effective 2026-06-17: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1497",
+    "detail": "ad_123 ran in New York on 2026-06-03: $1,233.76 spend, 85,315 impressions, 3800 clicks."
+   },
+   {
+    "source_id": "delivery_1498",
+    "detail": "ad_124 ran in Massachusetts on 2026-06-03: $1,310.87 spend, 96,425 impressions, 2931 clicks."
+   },
+   {
+    "source_id": "outcome-report_3149",
+    "detail": "New York ad_123: 176 qualifying outcomes reported 2026-06-11."
+   },
+   {
+    "source_id": "secondary-report_1566",
+    "detail": "New York ad_123 coastal_collection_return_rate: 66 of 1056 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3147",
+    "detail": "New York ad_124: 110 qualifying outcomes reported 2026-06-11."
+   },
+   {
+    "source_id": "secondary-report_1565",
+    "detail": "New York ad_124 coastal_collection_return_rate: 42 of 756 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3151",
+    "detail": "Massachusetts ad_124: 77 qualifying outcomes reported 2026-06-11."
+   },
+   {
+    "source_id": "secondary-report_1567",
+    "detail": "Massachusetts ad_124 coastal_collection_return_rate: 33 of 726 over 7 days."
+   },
+   {
+    "source_id": "ad_123",
+    "detail": "Creative for ad_123: media/bose/coastal-sport-open-earbuds-2400310990780695.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "Fund $77 to ad_123 in New York ($6,158.24 net, 6.25% coastal collection return rate); $35 to ad_124 in Massachusetts ($1,923.13 net, 4.55% coastal collection return rate). $43 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

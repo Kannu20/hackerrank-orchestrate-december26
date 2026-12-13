@@ -1,0 +1,340 @@
+{
+ "case_id": "case_501",
+ "request": {
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "question": "The account team credits a single creative edit for the improvement in eligible attributed first app opens. What can we claim and where could we repeat it? Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "found": true,
+    "file": "draftkings"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_501"
+   },
+   "result": [
+    {
+     "scope_id": "scope_181",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_182",
+     "region": "designated area B",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_181",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    "delivery_605",
+    "delivery_606"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_182",
+    "as_of": "2026-09-18"
+   },
+   "result": [
+    "delivery_607"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "scope": "scope_181",
+     "spend": 516.84,
+     "outcomes": 162,
+     "primary": 3.19,
+     "secondary": 3.74,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_63",
+     "scope": "scope_181",
+     "spend": 516.84,
+     "outcomes": 78,
+     "primary": 6.63,
+     "secondary": 3.66,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_182",
+     "spend": 439.32,
+     "outcomes": 192,
+     "primary": 2.29,
+     "secondary": 3.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_164",
+     "scope": "scope_181",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_501"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1558,
+    "output_tokens": 230,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_164",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+      "proposed_change": "Retain the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to improve first app opens.",
+      "reason": "Adding this opening line successfully improved eligible attributed first app opens compared to ad_63.",
+      "source_id": "ab-test_501"
+     },
+     "proposed_test": null,
+     "rationale": "We can claim that adding an opening line to the ad copy improved performance, yielding 162 outcomes at a cost of $3.19 per outcome with a 3.74% install eligibility rejection rate for ad_164. We funded $140.00 to ad_164 in scope_181 while rejecting ad_63, which delivered a higher cost per outcome of $6.63 for 78 outcomes."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_501",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_181"
+    },
+    "spend_usd": 516.84,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 3.66,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_164",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Eligible adults can open the fantasy app to see the Battle Royale format.",
+    "proposed_change": "Retain the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to improve first app opens.",
+    "reason": "Adding this opening line successfully improved eligible attributed first app opens compared to ad_63.",
+    "source_id": "ab-test_501"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_501",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_63"
+      ],
+      "delivery_ids": [
+       "delivery_605"
+      ],
+      "spend_usd": 516.84,
+      "qualifying_outcomes": 78,
+      "cost_per_outcome_usd": 6.63,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 3.66,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_164"
+      ],
+      "delivery_ids": [
+       "delivery_606"
+      ],
+      "spend_usd": 516.84,
+      "qualifying_outcomes": 162,
+      "cost_per_outcome_usd": 3.19,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 3.74,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_63) spent $516.84 for 78 qualifying outcomes ($6.63 each); install_eligibility_rejection_rate 3.66% meets the <= 5% limit. arm_02 (ad_164) spent $516.84 for 162 qualifying outcomes ($3.19 each); install_eligibility_rejection_rate 3.74% meets the <= 5% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_501",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-18."
+   },
+   {
+    "source_id": "campaign_14",
+    "detail": "Campaign brief draftkings.md"
+   },
+   {
+    "source_id": "scope_181",
+    "detail": "Eligible designated area A facebook_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_606",
+    "detail": "ad_164 ran in designated area A on 2026-08-30: $516.84 spend, 32,430 impressions, 1500 clicks."
+   },
+   {
+    "source_id": "outcome-report_1268",
+    "detail": "designated area A ad_164: 162 qualifying outcomes reported 2026-09-02."
+   },
+   {
+    "source_id": "secondary-report_698",
+    "detail": "designated area A ad_164 install_eligibility_rejection_rate: 12 of 321 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1266",
+    "detail": "designated area A ad_63: 78 qualifying outcomes reported 2026-09-02."
+   },
+   {
+    "source_id": "secondary-report_697",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 12 of 328 over 3 days."
+   },
+   {
+    "source_id": "ab-test_501",
+    "detail": "Completed comparison reported 2026-09-08: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We can claim that adding an opening line to the ad copy improved performance, yielding 162 outcomes at a cost of $3.19 per outcome with a 3.74% install eligibility rejection rate for ad_164. We funded $140.00 to ad_164 in scope_181 while rejecting ad_63, which delivered a higher cost per outcome of $6.63 for 78 outcomes."
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "case_id": "case_307",
+ "request": {
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "question": "The California Fold8 client is measured on retained switcher households this time. Choose one of the two current fixed media bookings and estimate the number of kept orders it can deliver. Credit the first paid and fulfilled eligible Fold8 switcher order per household after its return window closes. Book at most one complete block at its signed amount. No partial blocks. For each block, divide its quoted budget by the historical spend on that ad and multiply by the qualifying outcomes from that same delivery. Round the projected count down to a whole outcome. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "budget_usd": "160",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "found": true,
+    "file": "samsung"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_307"
+   },
+   "result": [
+    {
+     "scope_id": "scope_480",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_481",
+     "region": "Seoul",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_480",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    "delivery_1045",
+    "delivery_1046"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_481",
+    "as_of": "2026-03-26"
+   },
+   "result": [
+    "delivery_1047"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_480",
+     "spend": 1041.5,
+     "outcomes": 190,
+     "primary": 190,
+     "secondary": 7.63,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 75.0
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_481",
+     "spend": 1041.5,
+     "outcomes": 240,
+     "primary": 240,
+     "secondary": 7.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_480",
+     "spend": 1041.5,
+     "outcomes": 130,
+     "primary": 130,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 151.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_480",
+     "usd": 75
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_480",
+     "usd": 85
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_307",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 75
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "allocation_usd": 85
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 190,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_480"
+    },
+    "spend_usd": 1041.5,
+    "qualifying_outcomes": 130,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 130,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_307",
+    "detail": "Budget $160, objective max_confirmed_outcomes, eligible_fold8_return_rate <= 10%, cutoff 2026-03-26."
+   },
+   {
+    "source_id": "campaign_09",
+    "detail": "Campaign brief samsung.md"
+   },
+   {
+    "source_id": "scope_480",
+    "detail": "Eligible California youtube_in_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "ad-limit_717",
+    "detail": "ad_41 limit $81 effective 2026-03-23: Earlier provisional booking quote. The signed quote supersedes it."
+   },
+   {
+    "source_id": "ad-limit_716",
+    "detail": "ad_41 limit $75 effective 2026-03-25: Signed indivisible booking for the next flight: $75 total, one market and ad. This is the "
+   },
+   {
+    "source_id": "delivery_1045",
+    "detail": "ad_41 ran in California on 2026-03-12: $1,041.50 spend, 98,907 impressions, 2633 clicks."
+   },
+   {
+    "source_id": "ad-limit_718",
+    "detail": "ad_42 limit $151 effective 2026-03-25: Signed indivisible booking for the next flight: $151 total, one market and ad. This is the"
+   },
+   {
+    "source_id": "delivery_1046",
+    "detail": "ad_42 ran in California on 2026-03-12: $1,041.50 spend, 94,006 impressions, 3290 clicks."
+   },
+   {
+    "source_id": "outcome-report_2161",
+    "detail": "California ad_41: 190 qualifying outcomes reported 2026-03-23."
+   },
+   {
+    "source_id": "secondary-report_1114",
+    "detail": "California ad_41 eligible_fold8_return_rate: 81 of 1062 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2163",
+    "detail": "California ad_42: 130 qualifying outcomes reported 2026-03-23."
+   },
+   {
+    "source_id": "secondary-report_1115",
+    "detail": "California ad_42 eligible_fold8_return_rate: 60 of 810 over 7 days."
+   }
+  ],
+  "rationale": "Fund $75 to ad_41 in California (190 outcomes, 7.63% eligible fold8 return rate); $85 to ad_42 in California (130 outcomes, 7.41% eligible fold8 return rate)."
+ }
+}

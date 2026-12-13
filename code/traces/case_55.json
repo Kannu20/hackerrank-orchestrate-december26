@@ -1,0 +1,323 @@
+{
+ "case_id": "case_55",
+ "request": {
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for unique confirmed AI factory guide downloads. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_55"
+   },
+   "result": [
+    {
+     "scope_id": "scope_338",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_339",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_338",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_828",
+    "delivery_829"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_339",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_830"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_338",
+     "spend": 266.9,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 5.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_339",
+     "spend": 133.45,
+     "outcomes": 10,
+     "primary": 13.34,
+     "secondary": 5.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_338",
+     "spend": 316.95,
+     "outcomes": 60,
+     "primary": 5.28,
+     "secondary": 5.31,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_47",
+     "scope": "scope_338",
+     "usd": 60
+    },
+    {
+     "unallocated": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1511,
+    "output_tokens": 282,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_46",
+      "element": "image",
+      "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_46"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_46 image",
+       "ad_46 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $60 to ad_47 in Northeast ($5.28 per outcome, 5.31% failed guide delivery rate). ad_46's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $60 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_55",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 266.9,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_338"
+    },
+    "spend_usd": 316.95,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.31,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "image",
+    "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_46 image",
+     "ad_46 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_55",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_338",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "ad-limit_72",
+    "detail": "ad_47 limit $60 effective 2026-08-18: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_829",
+    "detail": "ad_47 ran in Northeast on 2026-08-06: $316.95 spend, 29,469 impressions, 1058 clicks."
+   },
+   {
+    "source_id": "outcome-report_1661",
+    "detail": "Northeast ad_46: 0 qualifying outcomes reported 2026-08-19."
+   },
+   {
+    "source_id": "secondary-report_897",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 40 of 725 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1659",
+    "detail": "Northeast ad_47: 60 qualifying outcomes reported 2026-08-11."
+   },
+   {
+    "source_id": "secondary-report_898",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 30 of 565 over 3 days."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative for ad_46: media/nvidia/ai-factory-build-1713723466935127.jpg; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Fund $60 to ad_47 in Northeast ($5.28 per outcome, 5.31% failed guide delivery rate). ad_46's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $60 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

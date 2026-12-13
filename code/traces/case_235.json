@@ -1,0 +1,264 @@
+{
+ "case_id": "case_235",
+ "request": {
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_235"
+   },
+   "result": [
+    {
+     "scope_id": "scope_442",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_443",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_442",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    "delivery_986",
+    "delivery_987"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_443",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    "delivery_988"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_442",
+     "spend": 415.25,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 17.65,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_443",
+     "spend": 207.6,
+     "outcomes": 10,
+     "primary": 20.76,
+     "secondary": 16.98,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_442",
+     "spend": 493.1,
+     "outcomes": 50,
+     "primary": 9.86,
+     "secondary": 18.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "scope": "scope_442",
+     "usd": 65
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "input_tokens": 1329,
+    "output_tokens": 93,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "We fund $65 to ad_55 in the Northeast scope at $9.86 per outcome with an 18.06% no-show rate, while ad_54 is rejected because its current cohort does not have a settled count of zero. An additional $65 remains unallocated as no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_235",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 415.25,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_442"
+    },
+    "spend_usd": 493.1,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.86,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_235",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_442",
+    "detail": "Eligible Northeast facebook_feed web placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_94",
+    "detail": "ad_55 limit $65 effective 2026-01-12: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_987",
+    "detail": "ad_55 ran in Northeast on 2025-12-30: $493.10 spend, 35,158 impressions, 1086 clicks."
+   },
+   {
+    "source_id": "outcome-report_2026",
+    "detail": "Northeast ad_54 qualifying outcomes pending; settles 2026-01-18."
+   },
+   {
+    "source_id": "secondary-report_1055",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 30 of 170 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2025",
+    "detail": "Northeast ad_55: 50 qualifying outcomes reported 2026-01-07."
+   },
+   {
+    "source_id": "secondary-report_1056",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 52 of 288 over 3 days."
+   }
+  ],
+  "rationale": "Fund $65 to ad_55 in Northeast ($9.86 per outcome, 18.06% qualified demo no show rate). ad_54's current cohort does not have a settled count of zero, so no follow-up creative test is recommended. $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

@@ -1,0 +1,382 @@
+{
+ "case_id": "case_128",
+ "request": {
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "question": "Review the A/B report for net fulfilled featured Apple units. Can the team apply the proposed creative edit in Twin Cities before the next flight? Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_128"
+   },
+   "result": [
+    {
+     "scope_id": "scope_133",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_134",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_133",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_532",
+    "delivery_533"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_134",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_534"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_133",
+     "spend": 814.87,
+     "outcomes": 91,
+     "primary": 91,
+     "secondary": 5.49,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_134",
+     "spend": 692.65,
+     "outcomes": 189,
+     "primary": 189,
+     "secondary": 4.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_145",
+     "scope": "scope_133",
+     "spend": 814.87,
+     "outcomes": 154,
+     "primary": 154,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "pending"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_133",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_128"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1774,
+    "output_tokens": 311,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_09",
+      "element": "image",
+      "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_09"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_09 image",
+       "ad_09 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Twin Cities audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version delivers more confirmed qualifying outcomes at equal spend and late gift fulfillment rate stays at or below 6% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "The team cannot apply the proposed creative edit in Twin Cities before the next flight because ad_145 has a pending secondary result awaiting final settlement by December 23. Therefore, $125 is funded to ad_09 in Twin Cities, which achieved 91 confirmed outcomes at a 5.49% late gift fulfillment rate meeting the <= 6% limit. The rejected option ad_145 cannot be funded today due to its pending status."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_128",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 91,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 5.49,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_145",
+    "scope": {
+     "scope_id": "scope_133"
+    },
+    "spend_usd": 814.87,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 154,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": null
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image",
+    "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_09"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_128",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_09"
+      ],
+      "delivery_ids": [
+       "delivery_532"
+      ],
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 91,
+      "cost_per_outcome_usd": 8.95,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 5.49,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_145"
+      ],
+      "delivery_ids": [
+       "delivery_533"
+      ],
+      "spend_usd": 814.87,
+      "qualifying_outcomes": 154,
+      "cost_per_outcome_usd": 5.29,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ],
+    "finding": "arm_01 (ad_09) spent $814.87 for 91 qualifying outcomes ($8.95 each); late_gift_fulfillment_rate 5.49% meets the <= 6% limit. arm_02 (ad_145) spent $814.87 for 154 qualifying outcomes ($5.29 each); late_gift_fulfillment_rate is pending. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_09 image",
+     "ad_09 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Twin Cities audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version delivers more confirmed qualifying outcomes at equal spend and late gift fulfillment rate stays at or below 6% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_128",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_133",
+    "detail": "Eligible Twin Cities facebook_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_532",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-05: $814.87 spend, 50,095 impressions, 1838 clicks."
+   },
+   {
+    "source_id": "outcome-report_1120",
+    "detail": "Twin Cities ad_09: 91 qualifying outcomes reported 2026-12-13."
+   },
+   {
+    "source_id": "secondary-report_621",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 35 of 637 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1122",
+    "detail": "Twin Cities ad_145: 154 qualifying outcomes reported 2026-12-13."
+   },
+   {
+    "source_id": "secondary-report_622",
+    "detail": "Twin Cities ad_145 late_gift_fulfillment_rate pending; expected 2026-12-23."
+   },
+   {
+    "source_id": "ab-test_128",
+    "detail": "Completed comparison reported 2026-12-17: Added an opening line to the existing ad copy."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Creative for ad_09: media/target/apple-watch-series-12-1413050974101019.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "The team cannot apply the proposed creative edit in Twin Cities before the next flight because ad_145 has a pending secondary result awaiting final settlement by December 23. Therefore, $125 is funded to ad_09 in Twin Cities, which achieved 91 confirmed outcomes at a 5.49% late gift fulfillment rate meeting the <= 6% limit. The rejected option ad_145 cannot be funded today due to its pending status."
+ }
+}

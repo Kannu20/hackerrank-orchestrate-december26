@@ -1,0 +1,332 @@
+{
+ "case_id": "case_459",
+ "request": {
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "question": "Can the Postman team run a meaningful opening-copy test by the February 25 readout after funding the supported US general guide? Use the latest eligible enrollment roster and approved slot quotes. Preserve the PDF, CTA and placement. Choose the larger sample if both fit. Count one successfully delivered intended guide per eligible downloader.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_459"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1305",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1306",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 110.0
+    },
+    {
+     "scope_id": "scope_1307",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1305",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_2274"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1306",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_2271",
+    "delivery_2272"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1307",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_2273"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_1305",
+     "spend": 69.93,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_1306",
+     "spend": 74.04,
+     "outcomes": 14,
+     "primary": 5.29,
+     "secondary": 4.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 110.0
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_1306",
+     "spend": 74.04,
+     "outcomes": 10,
+     "primary": 7.4,
+     "secondary": 6.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 110.0
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_1307",
+     "spend": 87.21,
+     "outcomes": 24,
+     "primary": 3.63,
+     "secondary": 5.26,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_1306",
+     "usd": 110
+    },
+    {
+     "unallocated": 30.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1347,
+    "output_tokens": 241,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_24",
+      "element": "opening copy",
+      "reference": "Teams building the same API twice?",
+      "proposed_change": "Test an alternative opening copy while keeping the PDF, CTA, and placement fixed.",
+      "reason": "Evaluates opening hook variations for the supported US general guide.",
+      "source_id": "ad_24"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_24",
+       "ad_25"
+      ],
+      "varied": [
+       "opening-copy"
+      ],
+      "held_fixed": [
+       "PDF",
+       "CTA",
+       "placement"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be minimized while failed_guide_delivery_rate <= 8%"
+     },
+     "rationale": "Funded $110 to ad_24 in scope_1306 achieving $5.29 per outcome with a 4.65% failed guide delivery rate, meeting the limit. The alternative ad_25 was rejected due to a higher cost per outcome of $7.40, leaving $30 unallocated as no further eligible limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_459",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_1306"
+    },
+    "spend_usd": 74.04,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "opening copy",
+    "reference": "Teams building the same API twice?",
+    "proposed_change": "Test an alternative opening copy while keeping the PDF, CTA, and placement fixed.",
+    "reason": "Evaluates opening hook variations for the supported US general guide.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_459",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_1306",
+    "detail": "Eligible United States facebook_feed iOS placement; cap $110."
+   },
+   {
+    "source_id": "ad-limit_700",
+    "detail": "ad_24 limit $110 effective 2026-02-19: Provisional accelerated quote: $19 and 28 available per arm. The audience roster had not b"
+   },
+   {
+    "source_id": "ad-limit_701",
+    "detail": "ad_24 limit $110 effective 2026-02-21: Both slots attach to this general PDF version and share the same US population rules. Star"
+   },
+   {
+    "source_id": "delivery_2271",
+    "detail": "ad_24 ran in United States on 2026-02-11: $74.04 spend, 5,221 impressions, 98 clicks."
+   },
+   {
+    "source_id": "outcome-report_4771",
+    "detail": "United States ad_24: 14 qualifying outcomes reported 2026-02-14."
+   },
+   {
+    "source_id": "secondary-report_2296",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 2 of 43 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4773",
+    "detail": "United States ad_25: 10 qualifying outcomes reported 2026-02-14."
+   },
+   {
+    "source_id": "secondary-report_2297",
+    "detail": "United States ad_25 failed_guide_delivery_rate: 3 of 47 over 3 days."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Creative of ad_24"
+   }
+  ],
+  "rationale": "Funded $110 to ad_24 in scope_1306 achieving $5.29 per outcome with a 4.65% failed guide delivery rate, meeting the limit. The alternative ad_25 was rejected due to a higher cost per outcome of $7.40, leaving $30 unallocated as no further eligible limit-passing room exists."
+ }
+}

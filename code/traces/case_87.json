@@ -1,0 +1,216 @@
+{
+ "case_id": "case_87",
+ "request": {
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "question": "Can we commit the last $130 today? The client needs first fulfilled orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_87"
+   },
+   "result": [
+    {
+     "scope_id": "scope_360",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_360",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    "delivery_861",
+    "delivery_862"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_360",
+     "spend": 77.87,
+     "outcomes": 13,
+     "primary": 5.99,
+     "secondary": 7.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_360",
+     "spend": 77.87,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 7.38,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_360",
+     "usd": 65
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_87",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.99,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_360"
+    },
+    "spend_usd": 77.87,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_87",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_360",
+    "detail": "Eligible Seattle facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_77",
+    "detail": "ad_12 limit $65 effective 2026-06-01: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_862",
+    "detail": "ad_12 ran in Seattle on 2026-05-22: $77.87 spend, 6,585 impressions, 300 clicks."
+   },
+   {
+    "source_id": "outcome-report_1737",
+    "detail": "Seattle ad_12: 13 qualifying outcomes reported 2026-05-26."
+   },
+   {
+    "source_id": "secondary-report_931",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 8 of 102 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1738",
+    "detail": "Seattle ad_13 qualifying outcomes pending; settles 2026-06-05."
+   },
+   {
+    "source_id": "secondary-report_930",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 9 of 122 over 7 days."
+   }
+  ],
+  "rationale": "Fund $65 to ad_12 in Seattle ($5.99 per outcome, 7.84% seven day uninstall rate). $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

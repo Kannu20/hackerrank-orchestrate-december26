@@ -1,0 +1,355 @@
+{
+ "case_id": "case_337",
+ "request": {
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "question": "The account team credits a single creative edit for the improvement in unique intended PDF downloads. What can we claim and where could we repeat it? Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_337"
+   },
+   "result": [
+    {
+     "scope_id": "scope_144",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_145",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_144",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_549",
+    "delivery_550"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_145",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_551"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_149",
+     "scope": "scope_144",
+     "spend": 525.42,
+     "outcomes": 156,
+     "primary": 3.37,
+     "secondary": 7.26,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_144",
+     "spend": 525.42,
+     "outcomes": 72,
+     "primary": 7.3,
+     "secondary": 7.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_145",
+     "spend": 446.58,
+     "outcomes": 186,
+     "primary": 2.4,
+     "secondary": 7.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_149",
+     "scope": "scope_144",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_337"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1543,
+    "output_tokens": 297,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_149",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Find out who owns each API before your next platform review.",
+      "proposed_change": "Repeat the opening line 'Find out who owns each API before your next platform review.' on related platform engineering ad variations to improve outcome rates.",
+      "reason": "The completed A/B test isolated this exact opening line as the driver of higher outcomes.",
+      "source_id": "ab-test_337"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_149",
+       "ad_25"
+      ],
+      "varied": [
+       "ad copy and media asset"
+      ],
+      "held_fixed": [
+       "scope_144 audience eligibility",
+       "channel",
+       "platform",
+       "budget cap"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be lower for the winner, subject to secondary limit failed_guide_delivery_rate <= 8%"
+     },
+     "rationale": "We fund $140 to ad_149 because it achieved 156 outcomes at $3.37 each with a 7.26% failed guide delivery rate, outperforming ad_24 which cost $7.30 per outcome for 72 outcomes. The main rejected option, ad_24, lacked the opening line added in ad_149."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_337",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.37,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_144"
+    },
+    "spend_usd": 525.42,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_149",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Find out who owns each API before your next platform review.",
+    "proposed_change": "Repeat the opening line 'Find out who owns each API before your next platform review.' on related platform engineering ad variations to improve outcome rates.",
+    "reason": "The completed A/B test isolated this exact opening line as the driver of higher outcomes.",
+    "source_id": "ab-test_337"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_337",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_24"
+      ],
+      "delivery_ids": [
+       "delivery_549"
+      ],
+      "spend_usd": 525.42,
+      "qualifying_outcomes": 72,
+      "cost_per_outcome_usd": 7.3,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.45,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_149"
+      ],
+      "delivery_ids": [
+       "delivery_550"
+      ],
+      "spend_usd": 525.42,
+      "qualifying_outcomes": 156,
+      "cost_per_outcome_usd": 3.37,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.26,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_24) spent $525.42 for 72 qualifying outcomes ($7.30 each); failed_guide_delivery_rate 7.45% meets the <= 8% limit. arm_02 (ad_149) spent $525.42 for 156 qualifying outcomes ($3.37 each); failed_guide_delivery_rate 7.26% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_337",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_144",
+    "detail": "Eligible United States linkedin_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_550",
+    "detail": "ad_149 ran in United States on 2026-01-12: $525.42 spend, 35,954 impressions, 1376 clicks."
+   },
+   {
+    "source_id": "outcome-report_1156",
+    "detail": "United States ad_149: 156 qualifying outcomes reported 2026-01-15."
+   },
+   {
+    "source_id": "secondary-report_640",
+    "detail": "United States ad_149 failed_guide_delivery_rate: 45 of 620 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1154",
+    "detail": "United States ad_24: 72 qualifying outcomes reported 2026-01-15."
+   },
+   {
+    "source_id": "secondary-report_639",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "ab-test_337",
+    "detail": "Completed comparison reported 2026-01-21: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We fund $140 to ad_149 because it achieved 156 outcomes at $3.37 each with a 7.26% failed guide delivery rate, outperforming ad_24 which cost $7.30 per outcome for 72 outcomes. The main rejected option, ad_24, lacked the opening line added in ad_149."
+ }
+}

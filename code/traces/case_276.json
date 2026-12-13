@@ -1,0 +1,280 @@
+{
+ "case_id": "case_276",
+ "request": {
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the sizing guide show its audience more explicitly? Placement approval requires the shipped creative to use AI factory build and infrastructure guide message. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-21",
+  "decision_deadline": "2026-08-24",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_276"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1204",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1205",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1204",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    "delivery_2133",
+    "delivery_2134"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1205",
+    "as_of": "2026-08-21"
+   },
+   "result": [
+    "delivery_2135"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1204",
+     "spend": 400.56,
+     "outcomes": 90,
+     "primary": 4.45,
+     "secondary": 5.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1204",
+     "spend": 400.56,
+     "outcomes": 90,
+     "primary": 4.45,
+     "secondary": 6.12,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_49",
+     "scope": "scope_1205",
+     "spend": 453.0,
+     "outcomes": 126,
+     "primary": 3.6,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1204",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1364,
+    "output_tokens": 222,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_46",
+      "element": "ad_copy",
+      "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+      "proposed_change": "Keep the AI factory build and infrastructure guide message visible as specified.",
+      "reason": "Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message.",
+      "source_id": "ad_46"
+     },
+     "proposed_test": null,
+     "rationale": "We fund $120 to ad_46 in scope_1204, achieving $4.45 per outcome with a 5.0% failed guide delivery rate that meets the limit of <= 8%. Ad_46 is selected over ad_47 because ad_46 features the required AI factory build and infrastructure guide message copy while maintaining a lower failed guide delivery rate of 5.0% compared to ad_47's 6.12%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_276",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1204"
+    },
+    "spend_usd": 400.56,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "ad_copy",
+    "reference": "Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.",
+    "proposed_change": "Keep the AI factory build and infrastructure guide message visible as specified.",
+    "reason": "Placement approval requires the shipped creative to use the AI factory build and infrastructure guide message.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_276",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-21."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_1204",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_2133",
+    "detail": "ad_46 ran in Northeast on 2026-04-07: $400.56 spend, 32,734 impressions, 1046 clicks."
+   },
+   {
+    "source_id": "outcome-report_4480",
+    "detail": "Northeast ad_46: 90 qualifying outcomes reported 2026-04-10."
+   },
+   {
+    "source_id": "secondary-report_2179",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 18 of 360 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4482",
+    "detail": "Northeast ad_47: 90 qualifying outcomes reported 2026-04-10."
+   },
+   {
+    "source_id": "secondary-report_2180",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 18 of 294 over 3 days."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative of ad_46"
+   }
+  ],
+  "rationale": "We fund $120 to ad_46 in scope_1204, achieving $4.45 per outcome with a 5.0% failed guide delivery rate that meets the limit of <= 8%. Ad_46 is selected over ad_47 because ad_46 features the required AI factory build and infrastructure guide message copy while maintaining a lower failed guide delivery rate of 5.0% compared to ad_47's 6.12%."
+ }
+}

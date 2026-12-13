@@ -1,0 +1,339 @@
+{
+ "case_id": "case_332",
+ "request": {
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "question": "The client has $120 left. How many dollars can go into next week’s budget to support unique confirmed AI factory guide downloads, and how would you test the second variant later? The shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128. The shared cap published and effective on 2026-08-18 is $105. The draft creative question is ‘should the sizing guide show its audience more explicitly?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_332"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1411",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1412",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 85.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1411",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_2416"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1412",
+    "as_of": "2026-08-19"
+   },
+   "result": [
+    "delivery_2417"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1411",
+     "spend": 464.12,
+     "outcomes": 96,
+     "primary": 4.83,
+     "secondary": 3.03,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1412",
+     "spend": 464.12,
+     "outcomes": 72,
+     "primary": 6.45,
+     "secondary": 5.26,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 50.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_1411",
+     "usd": 70
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_1412",
+     "usd": 35
+    },
+    {
+     "unallocated": 15.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1680,
+    "output_tokens": 285,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_46",
+      "element": "image",
+      "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_46"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_46 image",
+       "ad_46 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $70 to ad_46 in Northeast ($4.83 per outcome, 3.03% failed guide delivery rate); $35 to ad_47 in West Coast ($6.45 per outcome, 5.26% failed guide delivery rate). $15 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_332",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_1411"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.83,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 3.03,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_1412"
+    },
+    "spend_usd": 464.12,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.45,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.26,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "image",
+    "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_46 image",
+     "ad_46 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_332",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-19."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_1411",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "scope_1412",
+    "detail": "Eligible West Coast facebook_feed Android placement; cap $85."
+   },
+   {
+    "source_id": "ad-limit_545",
+    "detail": "ad_46 limit $82 effective 2026-08-12: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_546",
+    "detail": "ad_46 limit $70 effective 2026-08-18: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_548",
+    "detail": "ad_46 limit $120 effective 2026-08-23: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2416",
+    "detail": "ad_46 ran in Northeast on 2026-05-27: $464.12 spend, 24,978 impressions, 496 clicks."
+   },
+   {
+    "source_id": "ad-limit_547",
+    "detail": "ad_47 limit $50 effective 2026-08-18: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2417",
+    "detail": "ad_47 ran in West Coast on 2026-05-27: $464.12 spend, 37,797 impressions, 1050 clicks."
+   },
+   {
+    "source_id": "outcome-report_5068",
+    "detail": "Northeast ad_46: 96 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_2427",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 4 of 132 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5070",
+    "detail": "West Coast ad_47: 72 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_2428",
+    "detail": "West Coast ad_47 failed_guide_delivery_rate: 20 of 380 over 3 days."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative for ad_46: media/nvidia/ai-factory-build-1713723466935127.jpg; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Fund $70 to ad_46 in Northeast ($4.83 per outcome, 3.03% failed guide delivery rate); $35 to ad_47 in West Coast ($6.45 per outcome, 5.26% failed guide delivery rate). $15 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

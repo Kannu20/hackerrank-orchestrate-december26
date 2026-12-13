@@ -1,0 +1,340 @@
+{
+ "case_id": "case_88",
+ "request": {
+  "case_id": "case_88",
+  "campaign_id": "campaign_01",
+  "question": "Approve the next IKEA bookings in New York City and Chicago, then tell us whether the balance can buy the model-check opening test in New York City. Use the current signed quote, with the setup and settlement included, and give the decision if the January 31 result deadline cannot be met. Only confirmed fulfilled requests for eligible dresser models count.",
+  "as_of": "2026-01-27",
+  "decision_deadline": "2026-01-30",
+  "budget_usd": "166",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_88"
+   },
+   "result": [
+    {
+     "scope_id": "scope_289",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 99.0
+    },
+    {
+     "scope_id": "scope_290",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 68.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_289",
+    "as_of": "2026-01-27"
+   },
+   "result": [
+    "delivery_753",
+    "delivery_755"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_290",
+    "as_of": "2026-01-27"
+   },
+   "result": [
+    "delivery_754"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_289",
+     "spend": 91.0,
+     "outcomes": 21,
+     "primary": 4.33,
+     "secondary": 8.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 81.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_289",
+     "spend": 91.0,
+     "outcomes": 28,
+     "primary": 3.25,
+     "secondary": 14.29,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 99.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_290",
+     "spend": 91.0,
+     "outcomes": 15,
+     "primary": 6.07,
+     "secondary": 8.89,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 68.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 166.0
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_289",
+     "usd": 81
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_290",
+     "usd": 68
+    },
+    {
+     "unallocated": 17.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1501,
+    "output_tokens": 195,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_01",
+      "element": "ad_copy",
+      "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+      "proposed_change": "Keep current copy referencing eligible IKEA dressers",
+      "reason": "Ad ad_01 successfully meets the kit eligibility rejection rate limit in New York City.",
+      "source_id": "ad_01"
+     },
+     "proposed_test": null,
+     "rationale": "We have approved $81 to ad_01 in New York City and $68 to ad_05 in Chicago, leaving $17 unallocated. The remaining balance of $17.00 cannot buy the model-check opening test in New York City because no further eligible, limit-passing room exists. Therefore, the January 31 result deadline decision cannot be met with additional spend."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_88",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "allocation_usd": 81
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "allocation_usd": 68
+   }
+  ],
+  "unallocated_budget_usd": 17.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_289"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 14.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_290"
+    },
+    "spend_usd": 91.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 8.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "ad_copy",
+    "reference": "Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.",
+    "proposed_change": "Keep current copy referencing eligible IKEA dressers",
+    "reason": "Ad ad_01 successfully meets the kit eligibility rejection rate limit in New York City.",
+    "source_id": "ad_01"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_88",
+    "detail": "Budget $166, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_289",
+    "detail": "Eligible New York City facebook_feed iOS placement; cap $99."
+   },
+   {
+    "source_id": "scope_290",
+    "detail": "Eligible Chicago facebook_feed Android placement; cap $68."
+   },
+   {
+    "source_id": "ad-limit_12",
+    "detail": "ad_01 limit $91 effective 2026-01-22: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_13",
+    "detail": "ad_01 limit $81 effective 2026-01-26: Signed placement clearance for the current rollout. The separate New York test slot is Jan"
+   },
+   {
+    "source_id": "delivery_753",
+    "detail": "ad_01 ran in New York City on 2026-01-16: $91 spend, 5,365 impressions, 174 clicks."
+   },
+   {
+    "source_id": "delivery_754",
+    "detail": "ad_05 ran in Chicago on 2026-01-16: $91 spend, 5,775 impressions, 213 clicks."
+   },
+   {
+    "source_id": "outcome-report_1505",
+    "detail": "New York City ad_01: 21 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_822",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 4 of 48 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1509",
+    "detail": "New York City ad_05: 28 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_824",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 8 of 56 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1507",
+    "detail": "Chicago ad_05: 15 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_823",
+    "detail": "Chicago ad_05 kit_eligibility_rejection_rate: 4 of 45 over 3 days."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Creative of ad_01"
+   }
+  ],
+  "rationale": "We have approved $81 to ad_01 in New York City and $68 to ad_05 in Chicago, leaving $17 unallocated. The remaining balance of $17.00 cannot buy the model-check opening test in New York City because no further eligible, limit-passing room exists. Therefore, the January 31 result deadline decision cannot be met with additional spend."
+ }
+}

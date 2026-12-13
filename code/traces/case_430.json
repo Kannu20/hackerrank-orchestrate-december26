@@ -1,0 +1,335 @@
+{
+ "case_id": "case_430",
+ "request": {
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "question": "The latest performance deck credits one creative for fulfilled featured multipack orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "found": true,
+    "file": "red-bull"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_430"
+   },
+   "result": [
+    {
+     "scope_id": "scope_913",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 72.0
+    },
+    {
+     "scope_id": "scope_914",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_913",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1713",
+    "delivery_1714"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_914",
+    "as_of": "2026-12-17"
+   },
+   "result": [
+    "delivery_1715"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_913",
+     "spend": 1076.18,
+     "outcomes": 224,
+     "primary": 4.8,
+     "secondary": 4.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_913",
+     "spend": 1076.18,
+     "outcomes": 140,
+     "primary": 7.69,
+     "secondary": 5.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_914",
+     "spend": 1143.38,
+     "outcomes": 98,
+     "primary": 11.67,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_913",
+     "usd": 72
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_914",
+     "usd": 35
+    },
+    {
+     "unallocated": 38.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1550,
+    "output_tokens": 194,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_67",
+      "element": "primary copy",
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_67"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $72 to ad_67 in Greater London at $4.80 per outcome with a 4.65% stock-related cancellation rate, and $35 to ad_68 in West Midlands at $11.67 per outcome with a 5.88% stock-related cancellation rate. The remaining $38 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_430",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "allocation_usd": 72
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 224,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 4.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_913"
+    },
+    "spend_usd": 1076.18,
+    "qualifying_outcomes": 140,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_914"
+    },
+    "spend_usd": 1143.38,
+    "qualifying_outcomes": 98,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "primary copy",
+    "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_430",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-17."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief red-bull.md"
+   },
+   {
+    "source_id": "scope_913",
+    "detail": "Eligible Greater London facebook_stories iOS placement; cap $72."
+   },
+   {
+    "source_id": "scope_914",
+    "detail": "Eligible West Midlands facebook_stories Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_338",
+    "detail": "ad_67 limit $72 effective 2026-12-16: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1713",
+    "detail": "ad_67 ran in Greater London on 2026-11-27: $1,076.18 spend, 82,973 impressions, 2629 clicks."
+   },
+   {
+    "source_id": "delivery_1715",
+    "detail": "ad_68 ran in West Midlands on 2026-11-27: $1,143.38 spend, 105,217 impressions, 2704 clicks."
+   },
+   {
+    "source_id": "outcome-report_3600",
+    "detail": "Greater London ad_67: 224 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1782",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 28 of 602 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3602",
+    "detail": "Greater London ad_68: 140 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1783",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 30 of 550 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3604",
+    "detail": "West Midlands ad_68: 98 qualifying outcomes reported 2026-12-02."
+   },
+   {
+    "source_id": "secondary-report_1784",
+    "detail": "West Midlands ad_68 stock_related_cancellation_rate: 39 of 663 over 3 days."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative for ad_67: media/red-bull/festive-plans-1-1141689365129194.mp4; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Fund $72 to ad_67 in Greater London at $4.80 per outcome with a 4.65% stock-related cancellation rate, and $35 to ad_68 in West Midlands at $11.67 per outcome with a 5.88% stock-related cancellation rate. The remaining $38 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

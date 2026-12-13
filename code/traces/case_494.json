@@ -1,0 +1,292 @@
+{
+ "case_id": "case_494",
+ "request": {
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "question": "Can we use Best Buy to set an engagement target for the next creative test? Which client spend still makes sense for net fulfilled featured Apple units? Use delivery_2290 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_494"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1318",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_1319",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1318",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_2287",
+    "delivery_2288"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1319",
+    "as_of": "2026-12-20"
+   },
+   "result": [
+    "delivery_2289"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1318",
+     "spend": 1195.36,
+     "outcomes": 320,
+     "primary": 320,
+     "secondary": 2.7,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1318",
+     "spend": 1195.36,
+     "outcomes": 256,
+     "primary": 256,
+     "secondary": 4.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1319",
+     "spend": 1407.84,
+     "outcomes": 480,
+     "primary": 480,
+     "secondary": 3.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1318",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1773,
+    "output_tokens": 246,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_09",
+      "element": "image",
+      "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_09"
+     },
+     "proposed_test": null,
+     "rationale": "delivery_2290 is not a usable benchmark: it is a peer (Best Buy) delivery, not this client's; it reports no net_fulfilled_featured_apple_unit outcomes (only engagement_interaction, fulfilled_garmin_unit). Fund $125 to ad_09 in Twin Cities yielding 320 outcomes at a 2.7% late gift fulfillment rate, while rejecting ad_11 which yields 256 outcomes at a 4.0% rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_494",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 320,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 320,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1318"
+    },
+    "spend_usd": 1195.36,
+    "qualifying_outcomes": 256,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 256,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 4.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "element": "image",
+    "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_09"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_494",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-20."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_1318",
+    "detail": "Eligible Twin Cities facebook_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_2287",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-09: $1,195.36 spend, 106,192 impressions, 2992 clicks."
+   },
+   {
+    "source_id": "outcome-report_4809",
+    "detail": "delivery_2290 engagement_interaction: 3072 (All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09.)"
+   },
+   {
+    "source_id": "outcome-report_4810",
+    "detail": "delivery_2290 fulfilled_garmin_unit: 108 (Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.)"
+   },
+   {
+    "source_id": "delivery_2290",
+    "detail": "Reference extract: ad_10 (Best Buy, peer) in scope_1317 on 2026-12-09, 90,480 impressions, 1,740 clicks, $908.16 spend."
+   },
+   {
+    "source_id": "outcome-report_4803",
+    "detail": "Twin Cities ad_09: 320 qualifying outcomes reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_2308",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 16 of 592 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4805",
+    "detail": "Twin Cities ad_11: 256 qualifying outcomes reported 2026-12-14."
+   },
+   {
+    "source_id": "secondary-report_2309",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 32 of 800 over 3 days."
+   },
+   {
+    "source_id": "ad_09",
+    "detail": "Creative for ad_09: media/target/apple-watch-series-12-1413050974101019.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "delivery_2290 is not a usable benchmark: it is a peer (Best Buy) delivery, not this client's; it reports no net_fulfilled_featured_apple_unit outcomes (only engagement_interaction, fulfilled_garmin_unit). Fund $125 to ad_09 in Twin Cities yielding 320 outcomes at a 2.7% late gift fulfillment rate, while rejecting ad_11 which yields 256 outcomes at a 4.0% rate."
+ }
+}

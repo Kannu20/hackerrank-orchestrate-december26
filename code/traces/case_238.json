@@ -1,0 +1,212 @@
+{
+ "case_id": "case_238",
+ "request": {
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "question": "Can we commit the last $130 today? The client needs fulfilled first app orders and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_238"
+   },
+   "result": [
+    {
+     "scope_id": "scope_444",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_444",
+    "as_of": "2026-10-14"
+   },
+   "result": [
+    "delivery_989",
+    "delivery_990"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_444",
+     "spend": 120.13,
+     "outcomes": 20,
+     "primary": 6.01,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_444",
+     "spend": 120.13,
+     "outcomes": 11,
+     "primary": 10.92,
+     "secondary": 7.95,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_444",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_238",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_444"
+    },
+    "spend_usd": 120.13,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.95,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_238",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-14."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_444",
+    "detail": "Eligible Colorado google_display iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_989",
+    "detail": "ad_97 ran in Colorado on 2026-10-03: $120.13 spend, 7,693 impressions, 218 clicks."
+   },
+   {
+    "source_id": "outcome-report_2035",
+    "detail": "Colorado ad_97: 20 qualifying outcomes reported 2026-10-13."
+   },
+   {
+    "source_id": "secondary-report_1058",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 5 of 69 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2033",
+    "detail": "Colorado ad_98: 11 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_1059",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 7 of 88 over 7 days."
+   }
+  ],
+  "rationale": "Fund $130 to ad_97 in Colorado ($6.01 per outcome, 7.25% seven day uninstall rate)."
+ }
+}

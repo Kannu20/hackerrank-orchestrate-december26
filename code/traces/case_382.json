@@ -1,0 +1,242 @@
+{
+ "case_id": "case_382",
+ "request": {
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "question": "Stripe needs one US Eastern Payment Link booking. Require a clean live-mode audit and a first-attempt routing audit that passes the floor. Then minimize cost per merchant’s first completed checkout on the assigned test-mode link. The audited rate must be at least 95%. Divide audited merchants whose first checkout attempt used their assigned test-mode link by all audited merchants who attempted a checkout. A corrected retry can count as an eventual qualifying checkout but cannot pass this first-attempt check. Require zero live-mode misroutes in the separate live-mode routing review. The first-attempt floor and the zero-misroute requirement apply separately.",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_attempt_assigned_test_link_share",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": "95"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "found": true,
+    "file": "stripe"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_382"
+   },
+   "result": [
+    {
+     "scope_id": "scope_525",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_526",
+     "region": "São Paulo",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_525",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    "delivery_1113",
+    "delivery_1114"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_526",
+    "as_of": "2026-10-23"
+   },
+   "result": [
+    "delivery_1115"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_525",
+     "spend": 632.03,
+     "outcomes": 91,
+     "primary": 6.95,
+     "secondary": 95.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_107",
+     "scope": "scope_526",
+     "spend": 632.03,
+     "outcomes": 196,
+     "primary": 3.22,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_525",
+     "spend": 632.03,
+     "outcomes": 119,
+     "primary": 5.31,
+     "secondary": 91.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_525",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_382",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "value": 95.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 95.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_525"
+    },
+    "spend_usd": 632.03,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.31,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_attempt_assigned_test_link_share",
+     "value": 91.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 95.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_382",
+    "detail": "Budget $140, objective cost_per_outcome, first_attempt_assigned_test_link_share >= 95%, cutoff 2026-10-23."
+   },
+   {
+    "source_id": "campaign_23",
+    "detail": "Campaign brief stripe.md"
+   },
+   {
+    "source_id": "scope_525",
+    "detail": "Eligible US Eastern facebook_feed ChromeOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_1113",
+    "detail": "ad_107 ran in US Eastern on 2026-07-15: $632.03 spend, 50,679 impressions, 788 clicks."
+   },
+   {
+    "source_id": "outcome-report_2320",
+    "detail": "US Eastern ad_107: 91 qualifying outcomes reported 2026-07-25."
+   },
+   {
+    "source_id": "secondary-report_2522",
+    "detail": "US Eastern ad_107 first_attempt_assigned_test_link_share: 95 of 100 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2319",
+    "detail": "US Eastern ad_108: 119 qualifying outcomes reported 2026-07-18."
+   },
+   {
+    "source_id": "secondary-report_2523",
+    "detail": "US Eastern ad_108 first_attempt_assigned_test_link_share: 91 of 100 over 7 days."
+   }
+  ],
+  "rationale": "Fund $140 to ad_107 in US Eastern ($6.95 per outcome, 95.0% first attempt assigned test link share). ad_108 in US Eastern ranks higher on the primary metric but misses the >= 95% limit at 91.0%."
+ }
+}

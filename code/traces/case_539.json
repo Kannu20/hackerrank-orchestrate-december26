@@ -1,0 +1,355 @@
+{
+ "case_id": "case_539",
+ "request": {
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "question": "The account team credits a single creative edit for the improvement in verified eligible kit requests. What can we claim and where could we repeat it? Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_539"
+   },
+   "result": [
+    {
+     "scope_id": "scope_127",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_128",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_127",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    "delivery_523",
+    "delivery_524"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_128",
+    "as_of": "2026-01-30"
+   },
+   "result": [
+    "delivery_525"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_127",
+     "spend": 668.01,
+     "outcomes": 84,
+     "primary": 7.95,
+     "secondary": 10.71,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_128",
+     "spend": 567.84,
+     "outcomes": 217,
+     "primary": 2.62,
+     "secondary": 10.83,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_143",
+     "scope": "scope_127",
+     "spend": 668.01,
+     "outcomes": 182,
+     "primary": 3.67,
+     "secondary": 11.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_143",
+     "scope": "scope_127",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_539"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1567,
+    "output_tokens": 326,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_143",
+      "element": "Ad copy opening line",
+      "reference": "Check your dresser model before requesting the free anchoring kit.",
+      "proposed_change": "Keep the opening line as it effectively qualifies users and improves outcomes.",
+      "reason": "The added opening line clarifies requirements and resulted in 182 verified outcomes at $3.67 each compared to 84 outcomes at $7.95 for ad_01.",
+      "source_id": "ab-test_539"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_143",
+       "ad_05"
+      ],
+      "varied": [
+       "ad copy and media asset"
+      ],
+      "held_fixed": [
+       "scope_127",
+       "budget of $120.00",
+       "audience",
+       "channel"
+      ],
+      "decision_rule": "Select the ad variant that achieves a lower cost per outcome while keeping kit_eligibility_rejection_rate <= 12%"
+     },
+     "rationale": "We can claim that adding an opening line to the ad copy improved verified eligible kit requests, achieving 182 outcomes at $3.67 each for ad_143 compared to 84 outcomes at $7.95 for ad_01. We fund $120.00 to ad_143 in New York City because it successfully meets the secondary limit with a kit eligibility rejection rate of 11.02% while rejecting the higher cost per outcome of ad_01."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_539",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "spend_usd": 668.01,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_143",
+    "scope": {
+     "scope_id": "scope_127"
+    },
+    "spend_usd": 668.01,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 11.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_143",
+    "element": "Ad copy opening line",
+    "reference": "Check your dresser model before requesting the free anchoring kit.",
+    "proposed_change": "Keep the opening line as it effectively qualifies users and improves outcomes.",
+    "reason": "The added opening line clarifies requirements and resulted in 182 verified outcomes at $3.67 each compared to 84 outcomes at $7.95 for ad_01.",
+    "source_id": "ab-test_539"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_539",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_01"
+      ],
+      "delivery_ids": [
+       "delivery_523"
+      ],
+      "spend_usd": 668.01,
+      "qualifying_outcomes": 84,
+      "cost_per_outcome_usd": 7.95,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 10.71,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_143"
+      ],
+      "delivery_ids": [
+       "delivery_524"
+      ],
+      "spend_usd": 668.01,
+      "qualifying_outcomes": 182,
+      "cost_per_outcome_usd": 3.67,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 11.02,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_01) spent $668.01 for 84 qualifying outcomes ($7.95 each); kit_eligibility_rejection_rate 10.71% meets the <= 12% limit. arm_02 (ad_143) spent $668.01 for 182 qualifying outcomes ($3.67 each); kit_eligibility_rejection_rate 11.02% meets the <= 12% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_539",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_127",
+    "detail": "Eligible New York City instagram_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_524",
+    "detail": "ad_143 ran in New York City on 2025-12-06: $668.01 spend, 37,020 impressions, 1820 clicks."
+   },
+   {
+    "source_id": "outcome-report_1102",
+    "detail": "New York City ad_01: 84 qualifying outcomes reported 2025-12-09."
+   },
+   {
+    "source_id": "secondary-report_612",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 63 of 588 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1104",
+    "detail": "New York City ad_143: 182 qualifying outcomes reported 2025-12-09."
+   },
+   {
+    "source_id": "secondary-report_613",
+    "detail": "New York City ad_143 kit_eligibility_rejection_rate: 78 of 708 over 3 days."
+   },
+   {
+    "source_id": "ab-test_539",
+    "detail": "Completed comparison reported 2025-12-15: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We can claim that adding an opening line to the ad copy improved verified eligible kit requests, achieving 182 outcomes at $3.67 each for ad_143 compared to 84 outcomes at $7.95 for ad_01. We fund $120.00 to ad_143 in New York City because it successfully meets the secondary limit with a kit eligibility rejection rate of 11.02% while rejecting the higher cost per outcome of ad_01."
+ }
+}

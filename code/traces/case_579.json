@@ -1,0 +1,381 @@
+{
+ "case_id": "case_579",
+ "request": {
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs one guide placement for its US engineering audience. The two thumbnails look almost the same at a glance. Inspect their covers and the active handoff, explain the completed comparison, and propose a clean audience-message test. Credit the first successful delivery of the exact guide advertised to each eligible person. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_579"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1342",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_1343",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1342",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    "delivery_2322",
+    "delivery_2323"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1343",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    "delivery_2324"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_210",
+     "scope": "scope_1342",
+     "spend": 558.46,
+     "outcomes": 92,
+     "primary": 6.07,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_211",
+     "scope": "scope_1342",
+     "spend": 558.46,
+     "outcomes": 68,
+     "primary": 8.21,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_26",
+     "scope": "scope_1343",
+     "spend": 466.15,
+     "outcomes": 125,
+     "primary": 3.73,
+     "secondary": 6.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_210",
+     "scope": "scope_1342",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_579"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "rationale mentions unknown ads [] or internal machinery; kept deterministic rationale",
+    "input_tokens": 1815,
+    "output_tokens": 306,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_210",
+      "element": "image",
+      "reference": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_210"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_210 image",
+       "ad_210 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "United States audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $140 to ad_210 because it achieved 92 outcomes at $6.07 each with a 5.88% failed guide delivery rate, outperforming ad_211 which cost $8.21 per outcome. Both arms met the secondary limit of failed_guide_delivery_rate <= 8%, but ad_210 delivered superior cost efficiency for the United States engineering audience."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_579",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 92,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_211",
+    "scope": {
+     "scope_id": "scope_1342"
+    },
+    "spend_usd": 558.46,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_210",
+    "element": "image",
+    "reference": "media/postman/api-platform-finserv-guide-4126846444292440.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_210"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_579",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_211"
+      ],
+      "delivery_ids": [
+       "delivery_2322"
+      ],
+      "spend_usd": 558.46,
+      "qualifying_outcomes": 68,
+      "cost_per_outcome_usd": 8.21,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 5.56,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_210"
+      ],
+      "delivery_ids": [
+       "delivery_2323"
+      ],
+      "spend_usd": 558.46,
+      "qualifying_outcomes": 92,
+      "cost_per_outcome_usd": 6.07,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 5.88,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_211) spent $558.46 for 68 qualifying outcomes ($8.21 each); failed_guide_delivery_rate 5.56% meets the <= 8% limit. arm_02 (ad_210) spent $558.46 for 92 qualifying outcomes ($6.07 each); failed_guide_delivery_rate 5.88% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_210 image",
+     "ad_210 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "United States audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and failed guide delivery rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_579",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_1342",
+    "detail": "Eligible United States linkedin_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "ad-limit_883",
+    "detail": "ad_210 limit $140 effective 2026-02-17: Preliminary slot spec superseded by the signed handoff. Use the general engineering PDF th"
+   },
+   {
+    "source_id": "ad-limit_886",
+    "detail": "ad_210 limit $140 effective 2026-02-19: Signed trafficking handoff for both trial variants in this placement. The sponsor has clea"
+   },
+   {
+    "source_id": "delivery_2323",
+    "detail": "ad_210 ran in United States on 2025-11-21: $558.46 spend, 25,901 impressions, 638 clicks."
+   },
+   {
+    "source_id": "outcome-report_5257",
+    "detail": "United States ad_210: 92 qualifying outcomes reported 2026-02-20."
+   },
+   {
+    "source_id": "secondary-report_2339",
+    "detail": "United States ad_210 failed_guide_delivery_rate: 17 of 289 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5256",
+    "detail": "United States ad_211: 68 qualifying outcomes reported 2026-02-20."
+   },
+   {
+    "source_id": "secondary-report_2338",
+    "detail": "United States ad_211 failed_guide_delivery_rate: 20 of 360 over 3 days."
+   },
+   {
+    "source_id": "ab-test_579",
+    "detail": "Completed comparison reported 2026-02-19: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "ad_210",
+    "detail": "Creative for ad_210: media/postman/api-platform-finserv-guide-4126846444292440.jpg; CTA 'Download'."
+   }
+  ],
+  "rationale": "Fund $140 to ad_210 in United States ($6.07 per outcome, 5.88% failed guide delivery rate)."
+ }
+}

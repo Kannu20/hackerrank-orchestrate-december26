@@ -1,0 +1,295 @@
+{
+ "case_id": "case_111",
+ "request": {
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "question": "Which creative earns the next $130 when the client is optimizing for first verified assigned workflows after install and caps the workflow verification failure rate at 12%? Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "found": true,
+    "file": "github"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_111"
+   },
+   "result": [
+    {
+     "scope_id": "scope_370",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_371",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_370",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    "delivery_877",
+    "delivery_878"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_371",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    "delivery_879"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_370",
+     "spend": 440.05,
+     "outcomes": 105,
+     "primary": 4.19,
+     "secondary": 13.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_139",
+     "scope": "scope_371",
+     "spend": 550.05,
+     "outcomes": 135,
+     "primary": 4.07,
+     "secondary": 11.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_370",
+     "spend": 440.05,
+     "outcomes": 80,
+     "primary": 5.5,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_140",
+     "scope": "scope_370",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1302,
+    "output_tokens": 266,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_140",
+      "element": "ad_copy",
+      "reference": "Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.",
+      "proposed_change": "Retain copy instructing users to verify output for compliant performance.",
+      "reason": "ad_140 meets the workflow verification failure rate limit.",
+      "source_id": "ad_140"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_140_variant",
+       "ad_140_control"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "cta",
+       "media_path",
+       "scope_370"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome with secondary_limit workflow_verification_failure_rate <= 12%"
+     },
+     "rationale": "Fund $130 to ad_140 in Northeast because it successfully meets the required workflow verification failure rate limit of 10.0%, which is at or below the 12% cap. The main rejected option, ad_139, was skipped because its verification failure rate of 13.0% misses the limit despite having a lower cost per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_111",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "spend_usd": 440.05,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 13.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_370"
+    },
+    "spend_usd": 440.05,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_140",
+    "element": "ad_copy",
+    "reference": "Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.",
+    "proposed_change": "Retain copy instructing users to verify output for compliant performance.",
+    "reason": "ad_140 meets the workflow verification failure rate limit.",
+    "source_id": "ad_140"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_111",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "campaign_30",
+    "detail": "Campaign brief github.md"
+   },
+   {
+    "source_id": "scope_370",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_878",
+    "detail": "ad_140 ran in Northeast on 2026-10-02: $440.05 spend, 28,114 impressions, 1133 clicks."
+   },
+   {
+    "source_id": "outcome-report_1774",
+    "detail": "Northeast ad_139: 105 qualifying outcomes reported 2026-10-06."
+   },
+   {
+    "source_id": "secondary-report_946",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 39 of 300 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1776",
+    "detail": "Northeast ad_140: 80 qualifying outcomes reported 2026-10-06."
+   },
+   {
+    "source_id": "secondary-report_947",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 42 of 420 over 3 days."
+   },
+   {
+    "source_id": "ad_140",
+    "detail": "Creative of ad_140"
+   }
+  ],
+  "rationale": "Fund $130 to ad_140 in Northeast because it successfully meets the required workflow verification failure rate limit of 10.0%, which is at or below the 12% cap. The main rejected option, ad_139, was skipped because its verification failure rate of 13.0% misses the limit despite having a lower cost per outcome."
+ }
+}

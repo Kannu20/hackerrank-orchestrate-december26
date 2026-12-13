@@ -1,0 +1,295 @@
+{
+ "case_id": "case_461",
+ "request": {
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "question": "Which creative earns the next $130 when the client is optimizing for fulfilled first app orders and caps the seven-day uninstall rate at 10%? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-18",
+  "decision_deadline": "2026-10-22",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_461"
+   },
+   "result": [
+    {
+     "scope_id": "scope_560",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_561",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_560",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    "delivery_1166",
+    "delivery_1167"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_561",
+    "as_of": "2026-10-18"
+   },
+   "result": [
+    "delivery_1168"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_560",
+     "spend": 775.4,
+     "outcomes": 210,
+     "primary": 3.69,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_561",
+     "spend": 969.2,
+     "outcomes": 270,
+     "primary": 3.59,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_560",
+     "spend": 775.4,
+     "outcomes": 160,
+     "primary": 4.85,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_560",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1257,
+    "output_tokens": 276,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_97",
+      "element": "ad_copy",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "proposed_change": "Maintain current copy as it yields strong performance within the secondary limit.",
+      "reason": "Ad_97 achieved a lower cost per fulfilled first app order at $3.69 compared to ad_98 at $4.85 while respecting the 10% seven-day uninstall rate limit.",
+      "source_id": "ad_97"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_97",
+       "ad_98"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "channel",
+       "audience",
+       "region",
+       "os"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome lower than $4.85 with seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "Fund $130 to ad_97 in Colorado because it achieved a better primary cost per outcome of $3.69 compared to ad_98 at $4.85, while both met the seven-day uninstall rate limit of 10%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_461",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.69,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_560"
+    },
+    "spend_usd": 775.4,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy",
+    "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "proposed_change": "Maintain current copy as it yields strong performance within the secondary limit.",
+    "reason": "Ad_97 achieved a lower cost per fulfilled first app order at $3.69 compared to ad_98 at $4.85 while respecting the 10% seven-day uninstall rate limit.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_461",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-18."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_560",
+    "detail": "Eligible Colorado google_display iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1166",
+    "detail": "ad_97 ran in Colorado on 2026-06-23: $775.40 spend, 73,501 impressions, 2129 clicks."
+   },
+   {
+    "source_id": "outcome-report_2437",
+    "detail": "Colorado ad_97: 210 qualifying outcomes reported 2026-06-27."
+   },
+   {
+    "source_id": "secondary-report_1235",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 67 of 670 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2439",
+    "detail": "Colorado ad_98: 160 qualifying outcomes reported 2026-06-27."
+   },
+   {
+    "source_id": "secondary-report_1236",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 40 of 500 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative of ad_97"
+   }
+  ],
+  "rationale": "Fund $130 to ad_97 in Colorado because it achieved a better primary cost per outcome of $3.69 compared to ad_98 at $4.85, while both met the seven-day uninstall rate limit of 10%."
+ }
+}

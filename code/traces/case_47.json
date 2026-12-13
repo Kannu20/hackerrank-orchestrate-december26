@@ -1,0 +1,341 @@
+{
+ "case_id": "case_47",
+ "request": {
+  "case_id": "case_47",
+  "campaign_id": "campaign_13",
+  "question": "The account team credits a single creative edit for the improvement in first verified two-channel cross-posts. What can we claim and where could we repeat it? A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "found": true,
+    "file": "fanout"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_47"
+   },
+   "result": [
+    {
+     "scope_id": "scope_177",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_178",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_177",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    "delivery_599",
+    "delivery_600"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_178",
+    "as_of": "2026-04-10"
+   },
+   "result": [
+    "delivery_601"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_162",
+     "scope": "scope_177",
+     "spend": 453.12,
+     "outcomes": 104,
+     "primary": 4.36,
+     "secondary": 10.75,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_58",
+     "scope": "scope_177",
+     "spend": 453.12,
+     "outcomes": 48,
+     "primary": 9.44,
+     "secondary": 11.24,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_178",
+     "spend": 385.16,
+     "outcomes": 124,
+     "primary": 3.11,
+     "secondary": 11.11,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_162",
+     "scope": "scope_177",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_47"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1448,
+    "output_tokens": 231,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_162",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Open the preview and check both publishing destinations.",
+      "proposed_change": "Repeat the opening line 'Open the preview and check both publishing destinations.' in future creative briefs or companion placements targeting small marketing teams.",
+      "reason": "The completed comparison isolated this opening line edit, showing it achieved 104 outcomes at $4.36 each compared to 48 outcomes at $9.44 each for the baseline ad.",
+      "source_id": "ab-test_47"
+     },
+     "proposed_test": null,
+     "rationale": "We fund $135 to ad_162 because it delivered 104 qualifying outcomes at $4.36 each while maintaining a two-channel publication failure rate of 10.75%, which satisfies our secondary limit of <= 12%. We rejected ad_58 as it yielded a higher cost per outcome of $9.44 for 48 qualifying outcomes."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_47",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.36,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 10.75,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_177"
+    },
+    "spend_usd": 453.12,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 11.24,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_162",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Open the preview and check both publishing destinations.",
+    "proposed_change": "Repeat the opening line 'Open the preview and check both publishing destinations.' in future creative briefs or companion placements targeting small marketing teams.",
+    "reason": "The completed comparison isolated this opening line edit, showing it achieved 104 outcomes at $4.36 each compared to 48 outcomes at $9.44 each for the baseline ad.",
+    "source_id": "ab-test_47"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_47",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_58"
+      ],
+      "delivery_ids": [
+       "delivery_599"
+      ],
+      "spend_usd": 453.12,
+      "qualifying_outcomes": 48,
+      "cost_per_outcome_usd": 9.44,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 11.24,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_162"
+      ],
+      "delivery_ids": [
+       "delivery_600"
+      ],
+      "spend_usd": 453.12,
+      "qualifying_outcomes": 104,
+      "cost_per_outcome_usd": 4.36,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 10.75,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_58) spent $453.12 for 48 qualifying outcomes ($9.44 each); two_channel_publication_failure_rate 11.24% meets the <= 12% limit. arm_02 (ad_162) spent $453.12 for 104 qualifying outcomes ($4.36 each); two_channel_publication_failure_rate 10.75% meets the <= 12% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_47",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-10."
+   },
+   {
+    "source_id": "campaign_13",
+    "detail": "Campaign brief fanout.md"
+   },
+   {
+    "source_id": "scope_177",
+    "detail": "Eligible US Eastern workspace_home_prompt web placement; cap $135."
+   },
+   {
+    "source_id": "delivery_600",
+    "detail": "ad_162 ran in US Eastern on 2025-10-11: $453.12 spend, 28,189 impressions, 1407 clicks."
+   },
+   {
+    "source_id": "outcome-report_1256",
+    "detail": "US Eastern ad_162: 104 qualifying outcomes reported 2025-10-14."
+   },
+   {
+    "source_id": "secondary-report_692",
+    "detail": "US Eastern ad_162 two_channel_publication_failure_rate: 40 of 372 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1254",
+    "detail": "US Eastern ad_58: 48 qualifying outcomes reported 2025-10-14."
+   },
+   {
+    "source_id": "secondary-report_691",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 40 of 356 over 3 days."
+   },
+   {
+    "source_id": "ab-test_47",
+    "detail": "Completed comparison reported 2025-10-20: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We fund $135 to ad_162 because it delivered 104 qualifying outcomes at $4.36 each while maintaining a two-channel publication failure rate of 10.75%, which satisfies our secondary limit of <= 12%. We rejected ad_58 as it yielded a higher cost per outcome of $9.44 for 48 qualifying outcomes."
+ }
+}

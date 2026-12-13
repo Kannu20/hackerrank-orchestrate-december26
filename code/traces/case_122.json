@@ -1,0 +1,384 @@
+{
+ "case_id": "case_122",
+ "request": {
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "question": "CHAGEE wants to know whether a larger product crop helps people place and collect an oolong tiramisu drink order. Design a test for the next pickup flight. Use the mature evidence to fund the approved rollout placements in Los Angeles and Orange County up to their applicable caps. Assess a separate test slot in Los Angeles using the balance after those rollout allocations. A useful comparison requires at least $27 of media per arm. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "budget_usd": "176",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_122"
+   },
+   "result": [
+    {
+     "scope_id": "scope_325",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 86.0
+    },
+    {
+     "scope_id": "scope_326",
+     "region": "Orange County",
+     "eligible": 1,
+     "max_spend_usd": 71.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_325",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    "delivery_807",
+    "delivery_809"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_326",
+    "as_of": "2026-07-22"
+   },
+   "result": [
+    "delivery_808"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_325",
+     "spend": 106.0,
+     "outcomes": 28,
+     "primary": 3.79,
+     "secondary": 10.71,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 86.0
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_326",
+     "spend": 106.0,
+     "outcomes": 15,
+     "primary": 7.07,
+     "secondary": 6.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 71.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_325",
+     "spend": 106.0,
+     "outcomes": 21,
+     "primary": 5.05,
+     "secondary": 4.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 68.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 176.0
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "scope": "scope_325",
+     "usd": 68
+    },
+    {
+     "ad": "ad_101",
+     "scope": "scope_326",
+     "usd": 71
+    },
+    {
+     "unallocated": 37.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1859,
+    "output_tokens": 330,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_102",
+      "element": "image",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_102"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_102 image",
+       "ad_102 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Los Angeles audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and paid pickup cancellation rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $68 to ad_102 in Los Angeles ($5.05 per outcome, 4.17% paid pickup cancellation rate); $71 to ad_101 in Orange County ($7.07 per outcome, 6.67% paid pickup cancellation rate). ad_101 in Los Angeles ranks higher on the primary metric but misses the <= 8% limit at 10.71%. $37 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_122",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "allocation_usd": 68
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "allocation_usd": 71
+   }
+  ],
+  "unallocated_budget_usd": 37.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 10.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_325"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 4.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_326"
+    },
+    "spend_usd": 106.0,
+    "qualifying_outcomes": 15,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.07,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "image",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_102 image",
+     "ad_102 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Los Angeles audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and paid pickup cancellation rate stays at or below 8% once both arms settle; otherwise keep the current version.",
+    "estimated_cost_usd": 54.0,
+    "available_for_test_usd": 37.0,
+    "fits_budget": false,
+    "per_arm_minimum_usd": 27.0,
+    "affordable_per_arm_usd": 18.5,
+    "shortfall_usd": 17.0
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_122",
+    "detail": "Budget $176, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-22."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_325",
+    "detail": "Eligible Los Angeles facebook_feed iOS placement; cap $86."
+   },
+   {
+    "source_id": "scope_326",
+    "detail": "Eligible Orange County facebook_feed Android placement; cap $71."
+   },
+   {
+    "source_id": "ad-limit_66",
+    "detail": "ad_102 limit $78 effective 2026-07-17: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_67",
+    "detail": "ad_102 limit $68 effective 2026-07-21: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_807",
+    "detail": "ad_102 ran in Los Angeles on 2026-07-11: $106 spend, 9,880 impressions, 258 clicks."
+   },
+   {
+    "source_id": "delivery_808",
+    "detail": "ad_101 ran in Orange County on 2026-07-11: $106 spend, 10,290 impressions, 297 clicks."
+   },
+   {
+    "source_id": "outcome-report_1617",
+    "detail": "Los Angeles ad_101: 28 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_878",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 6 of 56 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1613",
+    "detail": "Los Angeles ad_102: 21 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_876",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 2 of 48 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1615",
+    "detail": "Orange County ad_101: 15 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_877",
+    "detail": "Orange County ad_101 paid_pickup_cancellation_rate: 3 of 45 over 3 days."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative for ad_102: media/chagee/tiramisu-teas-1-1714832280077078-01.jpg; CTA 'None'."
+   }
+  ],
+  "rationale": "Fund $68 to ad_102 in Los Angeles ($5.05 per outcome, 4.17% paid pickup cancellation rate); $71 to ad_101 in Orange County ($7.07 per outcome, 6.67% paid pickup cancellation rate). ad_101 in Los Angeles ranks higher on the primary metric but misses the <= 8% limit at 10.71%. $37 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

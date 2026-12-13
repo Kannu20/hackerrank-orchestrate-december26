@@ -1,0 +1,288 @@
+{
+ "case_id": "case_513",
+ "request": {
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "question": "LA wants to fill a CHAGEE pickup slot with the inventory-approved product card. Identify the matching image, check the latest closed cancellation cohort, and say what we can actually reserve today. If the placement is blocked, tell the designer what to preserve for a later approved run. Credit each paid featured-drink order once after fulfillment.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_513"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1323",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_1324",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1323",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    "delivery_2295",
+    "delivery_2296"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1324",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    "delivery_2297"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_1323",
+     "spend": 736.08,
+     "outcomes": 138,
+     "primary": 5.33,
+     "secondary": 8.91,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_1323",
+     "spend": 736.08,
+     "outcomes": 138,
+     "primary": 5.33,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_106",
+     "scope": "scope_1324",
+     "spend": 874.14,
+     "outcomes": 174,
+     "primary": 5.02,
+     "secondary": 5.47,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_102",
+     "scope": "scope_1323",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1551,
+    "output_tokens": 244,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_102",
+      "element": "media_path",
+      "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+      "proposed_change": "Preserve the inventory-approved product card matching media/chagee/tiramisu-teas-1-1714832280077078-01.jpg for the CHAGEE pickup slot.",
+      "reason": "ad_102 meets the secondary limit with a 5.88% paid pickup cancellation rate.",
+      "source_id": "ad_102"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $135 to ad_102 in Los Angeles for $5.33 per outcome with a 5.88% paid pickup cancellation rate, which meets the <= 8% limit. ad_101 was rejected because its paid pickup cancellation rate of 8.91% misses the limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_513",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 8.91,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_1323"
+    },
+    "spend_usd": 736.08,
+    "qualifying_outcomes": 138,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "element": "media_path",
+    "reference": "media/chagee/tiramisu-teas-1-1714832280077078-01.jpg",
+    "proposed_change": "Preserve the inventory-approved product card matching media/chagee/tiramisu-teas-1-1714832280077078-01.jpg for the CHAGEE pickup slot.",
+    "reason": "ad_102 meets the secondary limit with a 5.88% paid pickup cancellation rate.",
+    "source_id": "ad_102"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_513",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_1323",
+    "detail": "Eligible Los Angeles facebook_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "ad-limit_658",
+    "detail": "ad_102 limit $135 effective 2026-07-20: The earlier pickup brief requested a single Da Hong Pao cup."
+   },
+   {
+    "source_id": "ad-limit_659",
+    "detail": "ad_102 limit $135 effective 2026-07-23: Cross-check this unit against the same placement sign-off. The current pickup card must sh"
+   },
+   {
+    "source_id": "delivery_2295",
+    "detail": "ad_102 ran in Los Angeles on 2026-07-09: $736.08 spend, 51,846 impressions, 1290 clicks."
+   },
+   {
+    "source_id": "outcome-report_4823",
+    "detail": "Los Angeles ad_101: 138 qualifying outcomes reported 2026-07-12."
+   },
+   {
+    "source_id": "secondary-report_2499",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 31 of 348 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4821",
+    "detail": "Los Angeles ad_102: 138 qualifying outcomes reported 2026-07-12."
+   },
+   {
+    "source_id": "secondary-report_2314",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 18 of 306 over 3 days."
+   },
+   {
+    "source_id": "ad_102",
+    "detail": "Creative of ad_102"
+   }
+  ],
+  "rationale": "Fund $135 to ad_102 in Los Angeles for $5.33 per outcome with a 5.88% paid pickup cancellation rate, which meets the <= 8% limit. ad_101 was rejected because its paid pickup cancellation rate of 8.91% misses the limit."
+ }
+}

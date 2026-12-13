@@ -1,0 +1,295 @@
+{
+ "case_id": "case_157",
+ "request": {
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Does moving the first-order cue earlier reduce low-intent installs? Placement approval requires the shipped creative to use first app order browsing wording and visual. Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-16",
+  "decision_deadline": "2026-10-20",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_157"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1141",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1142",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1141",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    "delivery_2044",
+    "delivery_2045"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1142",
+    "as_of": "2026-10-16"
+   },
+   "result": [
+    "delivery_2046"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1141",
+     "spend": 513.18,
+     "outcomes": 114,
+     "primary": 4.5,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_1141",
+     "spend": 513.18,
+     "outcomes": 114,
+     "primary": 4.5,
+     "secondary": 7.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_99",
+     "scope": "scope_1142",
+     "spend": 625.02,
+     "outcomes": 150,
+     "primary": 4.17,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_1141",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1376,
+    "output_tokens": 293,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_97",
+      "element": "ad_copy",
+      "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+      "proposed_change": "Keep the first app order browsing wording visible.",
+      "reason": "Placement approval requires the shipped creative to use first app order browsing wording and visual.",
+      "source_id": "ad_97"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_97_early_cue",
+       "ad_97_standard"
+      ],
+      "varied": [
+       "position of first-order cue"
+      ],
+      "held_fixed": [
+       "media_path",
+       "cta",
+       "scope_id"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome >= 4.5 and secondary_limit seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "Fund $130 to ad_97 under scope_1141 at a cost of $4.50 per outcome and a confirmed 7.41% seven-day uninstall rate, which meets the limit. We rejected ad_98, which has a similar cost per outcome of $4.50 but a 7.02% uninstall rate, while focusing our budget entirely on the allowed $130 cap for Colorado."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_157",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_1141"
+    },
+    "spend_usd": 513.18,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "ad_copy",
+    "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+    "proposed_change": "Keep the first app order browsing wording visible.",
+    "reason": "Placement approval requires the shipped creative to use first app order browsing wording and visual.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_157",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-16."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_1141",
+    "detail": "Eligible Colorado instagram_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_2044",
+    "detail": "ad_97 ran in Colorado on 2026-10-03: $513.18 spend, 38,582 impressions, 963 clicks."
+   },
+   {
+    "source_id": "outcome-report_4295",
+    "detail": "Colorado ad_97: 114 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_2101",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 24 of 324 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4297",
+    "detail": "Colorado ad_98: 114 qualifying outcomes reported 2026-10-07."
+   },
+   {
+    "source_id": "secondary-report_2102",
+    "detail": "Colorado ad_98 seven_day_uninstall_rate: 24 of 342 over 7 days."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative of ad_97"
+   }
+  ],
+  "rationale": "Fund $130 to ad_97 under scope_1141 at a cost of $4.50 per outcome and a confirmed 7.41% seven-day uninstall rate, which meets the limit. We rejected ad_98, which has a similar cost per outcome of $4.50 but a 7.02% uninstall rate, while focusing our budget entirely on the allowed $130 cap for Colorado."
+ }
+}

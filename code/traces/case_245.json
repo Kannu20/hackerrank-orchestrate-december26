@@ -1,0 +1,246 @@
+{
+ "case_id": "case_245",
+ "request": {
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects is using its Mumbai budget to improve contribution on kept Stack Leatherette orders. Use the signed contribution for each form of the ad and the request’s offer credit. Which full placement can pay for itself and contribute more? Count eligible Stack Leatherette orders paid, fulfilled, and kept after the return window. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": "150",
+  "objective": "net_value",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.75",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_245"
+   },
+   "result": [
+    {
+     "scope_id": "scope_449",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_450",
+     "region": "Dubai",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_449",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_997",
+    "delivery_998"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_450",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_999"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_449",
+     "spend": 661.25,
+     "outcomes": 90,
+     "primary": 45.0,
+     "secondary": 7.63,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_450",
+     "spend": 661.25,
+     "outcomes": 165,
+     "primary": null,
+     "secondary": 7.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_449",
+     "spend": 661.25,
+     "outcomes": 110,
+     "primary": 9.6,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_449",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_245",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 90,
+    "primary": {
+     "name": "net_value",
+     "value": 45.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_449"
+    },
+    "spend_usd": 661.25,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_245",
+    "detail": "Budget $150, objective net_value, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_449",
+    "detail": "Eligible Mumbai facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_743",
+    "detail": "ad_33 limit $150 effective 2026-05-14: Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualif"
+   },
+   {
+    "source_id": "delivery_997",
+    "detail": "ad_33 ran in Mumbai on 2025-11-07: $661.25 spend, 92,043 impressions, 2105 clicks."
+   },
+   {
+    "source_id": "outcome-report_2052",
+    "detail": "Mumbai ad_33: 90 qualifying outcomes reported 2025-11-17."
+   },
+   {
+    "source_id": "secondary-report_1066",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 36 of 472 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2051",
+    "detail": "Mumbai ad_34: 110 qualifying outcomes reported 2025-11-14."
+   },
+   {
+    "source_id": "secondary-report_1067",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 25 of 345 over 7 days."
+   }
+  ],
+  "rationale": "Fund $150 to ad_33 in Mumbai ($45 net, 7.63% eligible case return rate)."
+ }
+}

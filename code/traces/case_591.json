@@ -1,0 +1,335 @@
+{
+ "case_id": "case_591",
+ "request": {
+  "case_id": "case_591",
+  "campaign_id": "campaign_26",
+  "question": "The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_591"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1039",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 77.0
+    },
+    {
+     "scope_id": "scope_1040",
+     "region": "Massachusetts",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1039",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    "delivery_1890",
+    "delivery_1891"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1040",
+    "as_of": "2026-06-18"
+   },
+   "result": [
+    "delivery_1892"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_1039",
+     "spend": 1281.28,
+     "outcomes": 110,
+     "primary": 3338.72,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1039",
+     "spend": 1281.28,
+     "outcomes": 176,
+     "primary": 6110.72,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1040",
+     "spend": 1361.36,
+     "outcomes": 77,
+     "primary": 1872.64,
+     "secondary": 4.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "scope": "scope_1039",
+     "usd": 77
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_1040",
+     "usd": 35
+    },
+    {
+     "unallocated": 43.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1583,
+    "output_tokens": 247,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_124",
+      "element": "primary copy",
+      "reference": "QuietComfort Headphones (2nd Gen)",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_124"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $77 to ad_124 in New York ($6,110.72 net, 5.56% coastal collection return rate) and $35 to ad_124 in Massachusetts ($1,872.64 net, 4.55% coastal collection return rate). Ad_124 is funded because it outperforms ad_123 in New York ($6,110.72 net contribution versus $3,338.72). The remaining $43.0 stays unallocated as no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_591",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1039"
+    },
+    "allocation_usd": 77
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1040"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_1039"
+    },
+    "spend_usd": 1281.28,
+    "qualifying_outcomes": 110,
+    "primary": {
+     "name": "net_value",
+     "value": 3338.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1039"
+    },
+    "spend_usd": 1281.28,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6110.72,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_1040"
+    },
+    "spend_usd": 1361.36,
+    "qualifying_outcomes": 77,
+    "primary": {
+     "name": "net_value",
+     "value": 1872.64,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "element": "primary copy",
+    "reference": "QuietComfort Headphones (2nd Gen)",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_124"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_591",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-18."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_1039",
+    "detail": "Eligible New York facebook_feed iOS placement; cap $77."
+   },
+   {
+    "source_id": "scope_1040",
+    "detail": "Eligible Massachusetts facebook_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_464",
+    "detail": "ad_124 limit $77 effective 2026-06-17: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1890",
+    "detail": "ad_124 ran in New York on 2026-06-05: $1,281.28 spend, 86,604 impressions, 1655 clicks."
+   },
+   {
+    "source_id": "delivery_1892",
+    "detail": "ad_124 ran in Massachusetts on 2026-06-05: $1,361.36 spend, 105,167 impressions, 2497 clicks."
+   },
+   {
+    "source_id": "outcome-report_3977",
+    "detail": "New York ad_123: 110 qualifying outcomes reported 2026-06-13."
+   },
+   {
+    "source_id": "secondary-report_1960",
+    "detail": "New York ad_123 coastal_collection_return_rate: 58 of 928 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3975",
+    "detail": "New York ad_124: 176 qualifying outcomes reported 2026-06-13."
+   },
+   {
+    "source_id": "secondary-report_1959",
+    "detail": "New York ad_124 coastal_collection_return_rate: 27 of 486 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3979",
+    "detail": "Massachusetts ad_124: 77 qualifying outcomes reported 2026-06-13."
+   },
+   {
+    "source_id": "secondary-report_1961",
+    "detail": "Massachusetts ad_124 coastal_collection_return_rate: 32 of 704 over 7 days."
+   },
+   {
+    "source_id": "ad_124",
+    "detail": "Creative for ad_124: media/bose/coastal-quietcomfort-headphones-4530401040552792.mp4; CTA 'Check availability'."
+   }
+  ],
+  "rationale": "Fund $77 to ad_124 in New York ($6,110.72 net, 5.56% coastal collection return rate) and $35 to ad_124 in Massachusetts ($1,872.64 net, 4.55% coastal collection return rate). Ad_124 is funded because it outperforms ad_123 in New York ($6,110.72 net contribution versus $3,338.72). The remaining $43.0 stays unallocated as no further eligible, limit-passing room exists."
+ }
+}

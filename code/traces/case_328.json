@@ -1,0 +1,387 @@
+{
+ "case_id": "case_328",
+ "request": {
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "question": "How should we split $150 across the two approved markets for retained Soundgear Clips orders? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘can the first shot show the ear fit while holding the use case fixed?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "found": true,
+    "file": "jbl"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_328"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1409",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1410",
+     "region": "Florida",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1409",
+    "as_of": "2026-07-14"
+   },
+   "result": [
+    "delivery_2413",
+    "delivery_2415"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1410",
+    "as_of": "2026-07-14"
+   },
+   "result": [
+    "delivery_2414"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1409",
+     "spend": 751.77,
+     "outcomes": 198,
+     "primary": 3.8,
+     "secondary": 6.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 90.0
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1410",
+     "spend": 751.77,
+     "outcomes": 135,
+     "primary": 5.57,
+     "secondary": 6.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 85.0
+    },
+    {
+     "ad": "ad_121",
+     "scope": "scope_1409",
+     "spend": 751.77,
+     "outcomes": 270,
+     "primary": 2.78,
+     "secondary": 14.94,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1409",
+     "usd": 90
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1410",
+     "usd": 60
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1853,
+    "output_tokens": 330,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_117",
+      "element": "primary copy",
+      "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+      "proposed_change": "Test if the first shot shows the ear fit while holding the use case fixed.",
+      "reason": "The draft creative question specifically inquires whether the first shot can show the ear fit while holding the use case fixed.",
+      "source_id": "ad_117"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_117 primary copy",
+       "ad_117 with revised first shot"
+      ],
+      "varied": [
+       "first shot"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates",
+       "use case"
+      ],
+      "decision_rule": "Switch if primary is lower and eligible_soundgear_clips_return_rate <= 10%"
+     },
+     "rationale": "We allocate the $150 budget across the two approved markets by funding $90 to ad_117 in California ($3.80 per outcome with a 6.45% return rate) and $60 to ad_118 in Florida ($5.57 per outcome with a 6.67% return rate). Pending results or unapproved tests cannot justify today's spend, and alternative ad_121 in California is rejected because it misses the secondary limit with a 14.94% return rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_328",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "allocation_usd": 90
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 198,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_121",
+    "scope": {
+     "scope_id": "scope_1409"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 14.94,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1410"
+    },
+    "spend_usd": 751.77,
+    "qualifying_outcomes": 135,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "primary copy",
+    "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+    "proposed_change": "Test if the first shot shows the ear fit while holding the use case fixed.",
+    "reason": "The draft creative question specifically inquires whether the first shot can show the ear fit while holding the use case fixed.",
+    "source_id": "ad_117"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_117 primary copy",
+     "ad_117 with revised first shot"
+    ],
+    "varied": [
+     "first shot"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates",
+     "use case"
+    ],
+    "decision_rule": "Switch if primary is lower and eligible_soundgear_clips_return_rate <= 10%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_328",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-14."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief jbl.md"
+   },
+   {
+    "source_id": "scope_1409",
+    "detail": "Eligible California instagram_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_1410",
+    "detail": "Eligible Florida instagram_feed Android placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_541",
+    "detail": "ad_117 limit $70 effective 2026-07-07: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_542",
+    "detail": "ad_117 limit $90 effective 2026-07-13: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_544",
+    "detail": "ad_117 limit $150 effective 2026-07-18: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2413",
+    "detail": "ad_117 ran in California on 2026-07-03: $751.77 spend, 57,157 impressions, 1630 clicks."
+   },
+   {
+    "source_id": "ad-limit_543",
+    "detail": "ad_118 limit $85 effective 2026-07-13: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2414",
+    "detail": "ad_118 ran in Florida on 2026-07-03: $751.77 spend, 44,472 impressions, 2154 clicks."
+   },
+   {
+    "source_id": "outcome-report_5062",
+    "detail": "California ad_117: 198 qualifying outcomes reported 2026-07-10."
+   },
+   {
+    "source_id": "secondary-report_2424",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 18 of 279 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5066",
+    "detail": "California ad_121: 270 qualifying outcomes reported 2026-07-10."
+   },
+   {
+    "source_id": "secondary-report_2426",
+    "detail": "California ad_121 eligible_soundgear_clips_return_rate: 91 of 609 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5064",
+    "detail": "Florida ad_118: 135 qualifying outcomes reported 2026-07-10."
+   },
+   {
+    "source_id": "secondary-report_2425",
+    "detail": "Florida ad_118 eligible_soundgear_clips_return_rate: 27 of 405 over 7 days."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Creative for ad_117: media/jbl/soundgear-sisters-getaway-1148597707925628.mp4; CTA 'Shop now'."
+   }
+  ],
+  "rationale": "We allocate the $150 budget across the two approved markets by funding $90 to ad_117 in California ($3.80 per outcome with a 6.45% return rate) and $60 to ad_118 in Florida ($5.57 per outcome with a 6.67% return rate). Pending results or unapproved tests cannot justify today's spend, and alternative ad_121 in California is rejected because it misses the secondary limit with a 14.94% return rate."
+ }
+}

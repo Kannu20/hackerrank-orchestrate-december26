@@ -1,0 +1,335 @@
+{
+ "case_id": "case_584",
+ "request": {
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "question": "The latest performance deck credits one creative for retained Fold8 switcher orders. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one paid and fulfilled Fold8 switcher order per eligible household if the order is kept through the return window.",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "found": true,
+    "file": "samsung"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_584"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1033",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 80.0
+    },
+    {
+     "scope_id": "scope_1034",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1033",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    "delivery_1882",
+    "delivery_1883"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1034",
+    "as_of": "2026-03-25"
+   },
+   "result": [
+    "delivery_1884"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_1033",
+     "spend": 948.09,
+     "outcomes": 88,
+     "primary": 10.77,
+     "secondary": 7.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1033",
+     "spend": 948.09,
+     "outcomes": 154,
+     "primary": 6.16,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1034",
+     "spend": 1007.38,
+     "outcomes": 55,
+     "primary": 18.32,
+     "secondary": 7.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_42",
+     "scope": "scope_1033",
+     "usd": 80
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_1034",
+     "usd": 35
+    },
+    {
+     "unallocated": 45.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1562,
+    "output_tokens": 259,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_42",
+      "element": "ad_copy",
+      "reference": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+      "proposed_change": "Test an alternative copy focus highlighting group chat continuity.",
+      "reason": "ad_42 is the winning creative for retained Fold8 switcher orders, achieving a cost per outcome of $6.16 in California and $18.32 in Texas while meeting the return rate limit.",
+      "source_id": "ad_42"
+     },
+     "proposed_test": null,
+     "rationale": "We fund $80 to ad_42 in scope_1033 (California) and $35 to ad_42 in scope_1034 (Texas) because both allocations respect market caps and meet the eligible_fold8_return_rate limit of <= 10%. We reject ad_41 in scope_1033 as it had a higher cost per outcome of $10.77 compared to ad_42's $6.16. The remaining $45 is left unallocated due to lack of further eligible room."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_584",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 88,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.77,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1033"
+    },
+    "spend_usd": 948.09,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_42",
+    "scope": {
+     "scope_id": "scope_1034"
+    },
+    "spend_usd": 1007.38,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 18.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 7.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_42",
+    "element": "ad_copy",
+    "reference": "Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.",
+    "proposed_change": "Test an alternative copy focus highlighting group chat continuity.",
+    "reason": "ad_42 is the winning creative for retained Fold8 switcher orders, achieving a cost per outcome of $6.16 in California and $18.32 in Texas while meeting the return rate limit.",
+    "source_id": "ad_42"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_584",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-25."
+   },
+   {
+    "source_id": "campaign_09",
+    "detail": "Campaign brief samsung.md"
+   },
+   {
+    "source_id": "scope_1033",
+    "detail": "Eligible California instagram_feed iOS placement; cap $80."
+   },
+   {
+    "source_id": "scope_1034",
+    "detail": "Eligible Texas instagram_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_457",
+    "detail": "ad_42 limit $80 effective 2026-03-24: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1883",
+    "detail": "ad_42 ran in California on 2026-03-08: $948.09 spend, 66,311 impressions, 3091 clicks."
+   },
+   {
+    "source_id": "delivery_1884",
+    "detail": "ad_42 ran in Texas on 2026-03-08: $1,007.38 spend, 71,946 impressions, 2321 clicks."
+   },
+   {
+    "source_id": "outcome-report_3957",
+    "detail": "California ad_41: 88 qualifying outcomes reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1951",
+    "detail": "California ad_41 eligible_fold8_return_rate: 42 of 595 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3959",
+    "detail": "California ad_42: 154 qualifying outcomes reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1952",
+    "detail": "California ad_42 eligible_fold8_return_rate: 43 of 688 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3961",
+    "detail": "Texas ad_42: 55 qualifying outcomes reported 2026-03-16."
+   },
+   {
+    "source_id": "secondary-report_1953",
+    "detail": "Texas ad_42 eligible_fold8_return_rate: 35 of 483 over 7 days."
+   },
+   {
+    "source_id": "ad_42",
+    "detail": "Creative for ad_42: media/samsung/fold8-quick-share-2640137879781161.mp4; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "We fund $80 to ad_42 in scope_1033 (California) and $35 to ad_42 in scope_1034 (Texas) because both allocations respect market caps and meet the eligible_fold8_return_rate limit of <= 10%. We reject ad_41 in scope_1033 as it had a higher cost per outcome of $10.77 compared to ad_42's $6.16. The remaining $45 is left unallocated due to lack of further eligible room."
+ }
+}

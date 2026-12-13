@@ -1,0 +1,332 @@
+{
+ "case_id": "case_73",
+ "request": {
+  "case_id": "case_73",
+  "campaign_id": "campaign_29",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first submitted reviews of passing agent changes? Use delivery_1988 as the reference extract for this review. Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "found": true,
+    "file": "cursor"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_73"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1099",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1100",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_1101",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1099",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1988"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1100",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1985",
+    "delivery_1986"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1101",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1987"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_1099",
+     "spend": 352.28,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_1100",
+     "spend": 373.04,
+     "outcomes": 76,
+     "primary": 4.91,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_1100",
+     "spend": 373.04,
+     "outcomes": 60,
+     "primary": 6.22,
+     "secondary": 9.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_1101",
+     "spend": 439.32,
+     "outcomes": 116,
+     "primary": 3.79,
+     "secondary": 9.24,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_1100",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1616,
+    "output_tokens": 280,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_135",
+      "element": "ad_copy",
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+      "proposed_change": "Keep current copy emphasizing faster agent work review.",
+      "reason": "Ad 135 achieves a better primary metric than ad 136.",
+      "source_id": "ad_135"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_135",
+       "ad_136"
+      ],
+      "varied": [
+       "ad_variant_id"
+      ],
+      "held_fixed": [
+       "scope_id",
+       "budget_usd"
+      ],
+      "decision_rule": "primary <= 6.22 and first_exercise_test_failure_rate <= 12%"
+     },
+     "rationale": "Delivery 1988 is not a usable benchmark because its scope scope_1099 is not an eligible audience and reports no relevant outcomes. We allocate the full $125 budget to ad_135 in scope_1100, which achieves $4.91 per outcome with a 10.0% secondary failure rate, rejecting ad_136 at $6.22 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_73",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.91,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_1100"
+    },
+    "spend_usd": 373.04,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 9.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "ad_copy",
+    "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "proposed_change": "Keep current copy emphasizing faster agent work review.",
+    "reason": "Ad 135 achieves a better primary metric than ad 136.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_73",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief cursor.md"
+   },
+   {
+    "source_id": "scope_1100",
+    "detail": "Eligible Northeast facebook_feed web placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1985",
+    "detail": "ad_135 ran in Northeast on 2026-09-29: $373.04 spend, 36,416 impressions, 744 clicks."
+   },
+   {
+    "source_id": "outcome-report_4178",
+    "detail": "delivery_1988 outbound_click: 888 (Paid outbound clicks. Reporting window 2026-09-02 through 2026-09-08.)"
+   },
+   {
+    "source_id": "delivery_1988",
+    "detail": "Reference extract: ad_135 (Cursor, campaign) in scope_1099 on 2026-09-08, 31,320 impressions, 888 clicks, $352.28 spend."
+   },
+   {
+    "source_id": "outcome-report_4172",
+    "detail": "Northeast ad_135: 76 qualifying outcomes reported 2026-10-03."
+   },
+   {
+    "source_id": "secondary-report_2050",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 16 of 160 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4174",
+    "detail": "Northeast ad_136: 60 qualifying outcomes reported 2026-10-03."
+   },
+   {
+    "source_id": "secondary-report_2051",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 20 of 204 over 3 days."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Creative of ad_135"
+   }
+  ],
+  "rationale": "delivery_1988 is not a usable benchmark: its scope scope_1099 (Developers preparing their first tested agent change) is not an eligible audience for this request; it reports no first_submitted_review_of_passing_agent_change outcomes (only outbound_click). Delivery 1988 is not a usable benchmark because its scope scope_1099 is not an eligible audience and reports no relevant outcomes. We allocate the full $125 budget to ad_135 in scope_1100, which achieves $4.91 per outcome with a 10.0% secondary failure rate, rejecting ad_136 at $6.22 per outcome."
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "case_id": "case_419",
+ "request": {
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_419"
+   },
+   "result": [
+    {
+     "scope_id": "scope_906",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 60.0
+    },
+    {
+     "scope_id": "scope_907",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_906",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    "delivery_1702",
+    "delivery_1703"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_907",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    "delivery_1704"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_906",
+     "spend": 224.19,
+     "outcomes": 63,
+     "primary": 3.56,
+     "secondary": 9.46,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_906",
+     "spend": 224.19,
+     "outcomes": 45,
+     "primary": 4.98,
+     "secondary": 9.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_907",
+     "spend": 238.2,
+     "outcomes": 36,
+     "primary": 6.62,
+     "secondary": 9.73,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_906",
+     "usd": 60
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_907",
+     "usd": 35
+    },
+    {
+     "unallocated": 25.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1568,
+    "output_tokens": 197,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_01",
+      "element": "image",
+      "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_01"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $60 to ad_01 in New York City ($3.56 per outcome, 9.46% kit eligibility rejection rate); $35 to ad_05 in Chicago ($6.62 per outcome, 9.73% kit eligibility rejection rate). $25 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_419",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "spend_usd": 224.19,
+    "qualifying_outcomes": 63,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_906"
+    },
+    "spend_usd": 224.19,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_907"
+    },
+    "spend_usd": 238.2,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "element": "image",
+    "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_01"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_419",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_906",
+    "detail": "Eligible New York City google_display iOS placement; cap $60."
+   },
+   {
+    "source_id": "scope_907",
+    "detail": "Eligible Chicago google_display Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_332",
+    "detail": "ad_01 limit $60 effective 2026-01-27: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1702",
+    "detail": "ad_01 ran in New York City on 2025-02-18: $224.19 spend, 24,007 impressions, 972 clicks."
+   },
+   {
+    "source_id": "delivery_1704",
+    "detail": "ad_05 ran in Chicago on 2025-02-18: $238.20 spend, 22,009 impressions, 656 clicks."
+   },
+   {
+    "source_id": "outcome-report_3577",
+    "detail": "New York City ad_01: 63 qualifying outcomes reported 2025-02-21."
+   },
+   {
+    "source_id": "secondary-report_1771",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 35 of 370 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3579",
+    "detail": "New York City ad_05: 45 qualifying outcomes reported 2025-02-21."
+   },
+   {
+    "source_id": "secondary-report_1772",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 21 of 224 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3581",
+    "detail": "Chicago ad_05: 36 qualifying outcomes reported 2025-02-21."
+   },
+   {
+    "source_id": "secondary-report_1773",
+    "detail": "Chicago ad_05 kit_eligibility_rejection_rate: 22 of 226 over 3 days."
+   },
+   {
+    "source_id": "ad_01",
+    "detail": "Creative for ad_01: media/ikea/free-kit-family-context-1336231831609815.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $60 to ad_01 in New York City ($3.56 per outcome, 9.46% kit eligibility rejection rate); $35 to ad_05 in Chicago ($6.62 per outcome, 9.73% kit eligibility rejection rate). $25 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

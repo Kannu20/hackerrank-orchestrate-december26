@@ -1,0 +1,280 @@
+{
+ "case_id": "case_599",
+ "request": {
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use calendar-first text proof with no checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "found": true,
+    "file": "fanout"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_599"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1358",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_1359",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1358",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    "delivery_2342",
+    "delivery_2343"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1359",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    "delivery_2344"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1358",
+     "spend": 581.98,
+     "outcomes": 105,
+     "primary": 5.54,
+     "secondary": 9.68,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_1359",
+     "spend": 614.25,
+     "outcomes": 147,
+     "primary": 4.18,
+     "secondary": 10.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1358",
+     "spend": 581.98,
+     "outcomes": 105,
+     "primary": 5.54,
+     "secondary": 8.2,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1358",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1262,
+    "output_tokens": 192,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_58",
+      "element": "ad_copy",
+      "reference": "Schedule a test post\nOpen on the calendar",
+      "proposed_change": "Keep the calendar-first text proof visible with no checklist.",
+      "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist.",
+      "source_id": "ad_58"
+     },
+     "proposed_test": null,
+     "rationale": "We funded $135 to ad_58 in US Eastern because it achieved $5.54 per outcome with a 9.68% two-channel publication failure rate meeting the two_channel_publication_failure_rate <= 12% limit. Ad_61 was rejected as an alternative despite its matching outcome metrics because ad_58 satisfies the placement approval requirement for calendar-first text proof without a checklist."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_599",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1358"
+    },
+    "spend_usd": 581.98,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad_copy",
+    "reference": "Schedule a test post\nOpen on the calendar",
+    "proposed_change": "Keep the calendar-first text proof visible with no checklist.",
+    "reason": "Placement approval requires the shipped creative to use calendar-first text proof with no checklist.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_599",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "campaign_13",
+    "detail": "Campaign brief fanout.md"
+   },
+   {
+    "source_id": "scope_1358",
+    "detail": "Eligible US Eastern workspace_prompt macOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_2342",
+    "detail": "ad_58 ran in US Eastern on 2026-02-19: $581.98 spend, 56,301 impressions, 1486 clicks."
+   },
+   {
+    "source_id": "outcome-report_4918",
+    "detail": "US Eastern ad_58: 105 qualifying outcomes reported 2026-02-22."
+   },
+   {
+    "source_id": "secondary-report_2356",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 42 of 434 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4920",
+    "detail": "US Eastern ad_61: 105 qualifying outcomes reported 2026-02-22."
+   },
+   {
+    "source_id": "secondary-report_2357",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 35 of 427 over 3 days."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative of ad_58"
+   }
+  ],
+  "rationale": "We funded $135 to ad_58 in US Eastern because it achieved $5.54 per outcome with a 9.68% two-channel publication failure rate meeting the two_channel_publication_failure_rate <= 12% limit. Ad_61 was rejected as an alternative despite its matching outcome metrics because ad_58 satisfies the placement approval requirement for calendar-first text proof without a checklist."
+ }
+}

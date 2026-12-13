@@ -1,0 +1,381 @@
+{
+ "case_id": "case_388",
+ "request": {
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "question": "The Hyderabad account has two near-identical first-order assets. Check the actual delivered message and the current placement handoff before releasing the budget. State what the comparison supports and a useful next test inside the approved language. Credit one first app order once it is paid, delivered, and eligible for the campaign. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_388"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1273",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_1274",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1273",
+    "as_of": "2026-11-19"
+   },
+   "result": [
+    "delivery_2226",
+    "delivery_2227"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1274",
+    "as_of": "2026-11-19"
+   },
+   "result": [
+    "delivery_2228"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_216",
+     "scope": "scope_1273",
+     "spend": 509.04,
+     "outcomes": 93,
+     "primary": 5.47,
+     "secondary": 7.46,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_217",
+     "scope": "scope_1273",
+     "spend": 509.04,
+     "outcomes": 69,
+     "primary": 7.38,
+     "secondary": 7.81,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_90",
+     "scope": "scope_1274",
+     "spend": 549.57,
+     "outcomes": 154,
+     "primary": 3.57,
+     "secondary": 7.37,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_216",
+     "scope": "scope_1273",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_388"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1874,
+    "output_tokens": 287,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_216",
+      "element": "image",
+      "reference": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_216"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_216 image",
+       "ad_216 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Hyderabad audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first order delivery failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $120 to ad_216 in Hyderabad, which achieved 93 qualifying outcomes at $5.47 each and a 7.46% first order delivery failure rate. The rejected ad_217 delivered 69 outcomes at $7.38 each with a 7.81% failure rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_388",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 93,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_217",
+    "scope": {
+     "scope_id": "scope_1273"
+    },
+    "spend_usd": 509.04,
+    "qualifying_outcomes": 69,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.81,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_216",
+    "element": "image",
+    "reference": "media/flipkart/apparel-first-order-2747340085716616.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_216"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_388",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_217"
+      ],
+      "delivery_ids": [
+       "delivery_2227"
+      ],
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 69,
+      "cost_per_outcome_usd": 7.38,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.81,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_216"
+      ],
+      "delivery_ids": [
+       "delivery_2226"
+      ],
+      "spend_usd": 509.04,
+      "qualifying_outcomes": 93,
+      "cost_per_outcome_usd": 5.47,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.46,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_217) spent $509.04 for 69 qualifying outcomes ($7.38 each); first_order_delivery_failure_rate 7.81% meets the <= 10% limit. arm_02 (ad_216) spent $509.04 for 93 qualifying outcomes ($5.47 each); first_order_delivery_failure_rate 7.46% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_216 image",
+     "ad_216 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Hyderabad audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and first order delivery failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_388",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-19."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_1273",
+    "detail": "Eligible Hyderabad facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "ad-limit_911",
+    "detail": "ad_216 limit $120 effective 2026-11-16: Preliminary slot spec superseded by the signed handoff. The current Hyderabad inventory re"
+   },
+   {
+    "source_id": "ad-limit_915",
+    "detail": "ad_216 limit $120 effective 2026-11-18: Signed trafficking handoff for both trial variants in this placement. The placement partne"
+   },
+   {
+    "source_id": "delivery_2226",
+    "detail": "ad_216 ran in Hyderabad on 2026-04-02: $509.04 spend, 83,940 impressions, 1897 clicks."
+   },
+   {
+    "source_id": "outcome-report_5266",
+    "detail": "Hyderabad ad_216: 93 qualifying outcomes reported 2026-11-19."
+   },
+   {
+    "source_id": "secondary-report_2254",
+    "detail": "Hyderabad ad_216 first_order_delivery_failure_rate: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5267",
+    "detail": "Hyderabad ad_217: 69 qualifying outcomes reported 2026-11-19."
+   },
+   {
+    "source_id": "secondary-report_2255",
+    "detail": "Hyderabad ad_217 first_order_delivery_failure_rate: 35 of 448 over 3 days."
+   },
+   {
+    "source_id": "ab-test_388",
+    "detail": "Completed comparison reported 2026-11-18: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "ad_216",
+    "detail": "Creative for ad_216: media/flipkart/apparel-first-order-2747340085716616.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "Fund $120 to ad_216 in Hyderabad, which achieved 93 qualifying outcomes at $5.47 each and a 7.46% first order delivery failure rate. The rejected ad_217 delivered 69 outcomes at $7.38 each with a 7.81% failure rate."
+ }
+}

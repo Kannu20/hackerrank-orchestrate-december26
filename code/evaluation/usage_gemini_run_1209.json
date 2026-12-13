@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "calls": 325,
+ "cache_hits": 0,
+ "failed_calls": 51,
+ "input_tokens": 512577,
+ "output_tokens": 86114,
+ "fallback_cases": 0,
+ "refined_cases": 325,
+ "rejected_outputs": 0,
+ "skipped_cases": 175,
+ "price_in_per_m": 0.3,
+ "price_out_per_m": 2.5,
+ "model_versions": {
+  "gemini-3.5-flash-lite": 325
+ },
+ "error_codes": {
+  "HTTP 503": 51
+ },
+ "wall_seconds": 3120.3,
+ "requests_in_run": 500,
+ "mode": "live",
+ "_provenance": "Restored copy. The original usage.json written by the live run at 2026-12-13 06:28 UTC was accidentally overwritten by a later local deterministic check. Values were copied from the original file's contents as printed in the development session before the overwrite; calls and token totals were cross-checked against the 325 cached Gemini responses (sum of per-response token counts: 512,577 input / 86,114 output). See log.txt, entry 12:09."
+}

@@ -1,0 +1,350 @@
+{
+ "case_id": "case_552",
+ "request": {
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "question": "The latest performance deck credits one creative for eligible attributed first app opens. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count one eligible first app open following a new install attributed to the ad.",
+  "as_of": "2026-09-16",
+  "decision_deadline": "2026-09-18",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "eligible_attributed_first_app_open",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "install_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "5"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_14"
+   },
+   "result": {
+    "found": true,
+    "file": "draftkings"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_552"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1013",
+     "region": "designated area A",
+     "eligible": 1,
+     "max_spend_usd": 70.0
+    },
+    {
+     "scope_id": "scope_1014",
+     "region": "designated area B",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1013",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    "delivery_1858",
+    "delivery_1859"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1014",
+    "as_of": "2026-09-16"
+   },
+   "result": [
+    "delivery_1860"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1013",
+     "spend": 1118.74,
+     "outcomes": 210,
+     "primary": 5.33,
+     "secondary": 2.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1013",
+     "spend": 1118.74,
+     "outcomes": 126,
+     "primary": 8.88,
+     "secondary": 2.61,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 70.0
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1014",
+     "spend": 1188.6,
+     "outcomes": 84,
+     "primary": 14.15,
+     "secondary": 1.89,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_63",
+     "scope": "scope_1013",
+     "usd": 70
+    },
+    {
+     "ad": "ad_64",
+     "scope": "scope_1014",
+     "usd": 35
+    },
+    {
+     "unallocated": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1578,
+    "output_tokens": 323,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_63",
+      "element": "image",
+      "reference": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_63"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_63_arm",
+       "ad_64_arm"
+      ],
+      "varied": [
+       "ad_variant_id"
+      ],
+      "held_fixed": [
+       "audience",
+       "channel",
+       "os",
+       "secondary_limit"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome must be minimized while keeping secondary_limit install_eligibility_rejection_rate <= 5%"
+     },
+     "rationale": "Fund $70 to ad_63 in designated area A (scope_1013) at $5.33 per outcome with a 2.56% secondary rejection rate, and $35 to ad_64 in designated area B (scope_1014) at $14.15 per outcome with a 1.89% rejection rate. We rejected allocating the remaining $35 because ad_64 in scope_1013 yielded a higher cost of $8.88 per outcome and no further approved market delivery room supports it."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_552",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "allocation_usd": 70
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 210,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.33,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1013"
+    },
+    "spend_usd": 1118.74,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.88,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 2.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_64",
+    "scope": {
+     "scope_id": "scope_1014"
+    },
+    "spend_usd": 1188.6,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 14.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "install_eligibility_rejection_rate",
+     "value": 1.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 5.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_63",
+    "element": "image",
+    "reference": "media/draftkings/battle-royale-app-1697032385453118.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_63"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_552",
+    "detail": "Budget $140, objective cost_per_outcome, install_eligibility_rejection_rate <= 5%, cutoff 2026-09-16."
+   },
+   {
+    "source_id": "campaign_14",
+    "detail": "Campaign brief draftkings.md"
+   },
+   {
+    "source_id": "scope_1013",
+    "detail": "Eligible designated area A facebook_feed iOS placement; cap $70."
+   },
+   {
+    "source_id": "scope_1014",
+    "detail": "Eligible designated area B facebook_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_424",
+    "detail": "ad_63 limit $70 effective 2026-09-15: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1858",
+    "detail": "ad_63 ran in designated area A on 2026-05-27: $1,118.74 spend, 75,132 impressions, 2871 clicks."
+   },
+   {
+    "source_id": "delivery_1860",
+    "detail": "ad_64 ran in designated area B on 2026-05-27: $1,188.60 spend, 104,816 impressions, 2807 clicks."
+   },
+   {
+    "source_id": "outcome-report_3905",
+    "detail": "designated area A ad_63: 210 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_1927",
+    "detail": "designated area A ad_63 install_eligibility_rejection_rate: 14 of 546 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3907",
+    "detail": "designated area A ad_64: 126 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_1928",
+    "detail": "designated area A ad_64 install_eligibility_rejection_rate: 30 of 1150 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3909",
+    "detail": "designated area B ad_64: 84 qualifying outcomes reported 2026-05-30."
+   },
+   {
+    "source_id": "secondary-report_1929",
+    "detail": "designated area B ad_64 install_eligibility_rejection_rate: 14 of 742 over 3 days."
+   },
+   {
+    "source_id": "ad_63",
+    "detail": "Creative for ad_63: media/draftkings/battle-royale-app-1697032385453118.jpg; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Fund $70 to ad_63 in designated area A (scope_1013) at $5.33 per outcome with a 2.56% secondary rejection rate, and $35 to ad_64 in designated area B (scope_1014) at $14.15 per outcome with a 1.89% rejection rate. We rejected allocating the remaining $35 because ad_64 in scope_1013 yielded a higher cost of $8.88 per outcome and no further approved market delivery room supports it."
+ }
+}

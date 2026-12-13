@@ -1,0 +1,216 @@
+{
+ "case_id": "case_498",
+ "request": {
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "question": "Can we commit the last $145 today? The client needs fulfilled featured multipack orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "found": true,
+    "file": "red-bull"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_498"
+   },
+   "result": [
+    {
+     "scope_id": "scope_583",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_583",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    "delivery_1201",
+    "delivery_1202"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_583",
+     "spend": 111.76,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_583",
+     "spend": 111.76,
+     "outcomes": 13,
+     "primary": 8.6,
+     "secondary": 5.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 72.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_68",
+     "scope": "scope_583",
+     "usd": 72
+    },
+    {
+     "unallocated": 73.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_498",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "allocation_usd": 72
+   }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_583"
+    },
+    "spend_usd": 111.76,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_498",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief red-bull.md"
+   },
+   {
+    "source_id": "scope_583",
+    "detail": "Eligible Greater London facebook_stories iOS placement; cap $145."
+   },
+   {
+    "source_id": "ad-limit_115",
+    "detail": "ad_68 limit $72 effective 2026-12-15: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1202",
+    "detail": "ad_68 ran in Greater London on 2026-12-05: $111.76 spend, 9,518 impressions, 259 clicks."
+   },
+   {
+    "source_id": "outcome-report_2514",
+    "detail": "Greater London ad_67 qualifying outcomes pending; settles 2026-12-20."
+   },
+   {
+    "source_id": "secondary-report_1270",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 5 of 80 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2513",
+    "detail": "Greater London ad_68: 13 qualifying outcomes reported 2026-12-10."
+   },
+   {
+    "source_id": "secondary-report_1271",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 4 of 74 over 3 days."
+   }
+  ],
+  "rationale": "Fund $72 to ad_68 in Greater London ($8.60 per outcome, 5.41% stock related cancellation rate). $73 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

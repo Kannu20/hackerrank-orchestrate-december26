@@ -1,0 +1,216 @@
+{
+ "case_id": "case_522",
+ "request": {
+  "case_id": "case_522",
+  "campaign_id": "campaign_20",
+  "question": "Can we commit the last $125 today? The client needs retained eligible Air Monarch IV orders and wants a plan before the booking deadline. Require at least 8 confirmed outcomes before funding an unproven option. An Air Monarch IV order counts once it is paid for, fulfilled, and kept through the return window.",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_air_monarch_iv_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_air_monarch_iv_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_20"
+   },
+   "result": {
+    "found": true,
+    "file": "nike"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_522"
+   },
+   "result": [
+    {
+     "scope_id": "scope_600",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_600",
+    "as_of": "2026-09-23"
+   },
+   "result": [
+    "delivery_1227",
+    "delivery_1228"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_92",
+     "scope": "scope_600",
+     "spend": 81.98,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 7.89,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_93",
+     "scope": "scope_600",
+     "spend": 81.98,
+     "outcomes": 10,
+     "primary": 8.2,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_93",
+     "scope": "scope_600",
+     "usd": 62
+    },
+    {
+     "unallocated": 63.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_522",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "allocation_usd": 62
+   }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_92",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.89,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_93",
+    "scope": {
+     "scope_id": "scope_600"
+    },
+    "spend_usd": 81.98,
+    "qualifying_outcomes": 10,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_air_monarch_iv_return_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_522",
+    "detail": "Budget $125, objective cost_per_outcome, eligible_air_monarch_iv_return_rate <= 10%, cutoff 2026-09-23."
+   },
+   {
+    "source_id": "campaign_20",
+    "detail": "Campaign brief nike.md"
+   },
+   {
+    "source_id": "scope_600",
+    "detail": "Eligible California facebook_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_116",
+    "detail": "ad_93 limit $62 effective 2026-09-22: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1228",
+    "detail": "ad_93 ran in California on 2026-09-12: $81.98 spend, 7,121 impressions, 189 clicks."
+   },
+   {
+    "source_id": "outcome-report_2570",
+    "detail": "California ad_92 qualifying outcomes pending; settles 2026-09-27."
+   },
+   {
+    "source_id": "secondary-report_1296",
+    "detail": "California ad_92 eligible_air_monarch_iv_return_rate: 6 of 76 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2569",
+    "detail": "California ad_93: 10 qualifying outcomes reported 2026-09-20."
+   },
+   {
+    "source_id": "secondary-report_1297",
+    "detail": "California ad_93 eligible_air_monarch_iv_return_rate: 4 of 52 over 7 days."
+   }
+  ],
+  "rationale": "Fund $62 to ad_93 in California ($8.20 per outcome, 7.69% eligible air monarch iv return rate). $63 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

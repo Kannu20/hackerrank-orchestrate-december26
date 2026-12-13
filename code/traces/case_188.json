@@ -1,0 +1,302 @@
+{
+ "case_id": "case_188",
+ "request": {
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "question": "The Mumbai DailyObjects team needs a recommendation for the mobile placement before trafficking. The product and caption are shared. Check the signed render and say what should stay if design creates a new still. Count only eligible Stack Leatherette orders paid, fulfilled, and kept after returns close.",
+  "as_of": "2026-05-15",
+  "decision_deadline": "2026-05-17",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_188"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1156",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1157",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1156",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_2065",
+    "delivery_2066"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1157",
+    "as_of": "2026-05-15"
+   },
+   "result": [
+    "delivery_2067"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_153",
+     "scope": "scope_1157",
+     "spend": 657.2,
+     "outcomes": 176,
+     "primary": 3.73,
+     "secondary": 7.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1156",
+     "spend": 539.52,
+     "outcomes": 128,
+     "primary": 4.21,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1156",
+     "spend": 539.52,
+     "outcomes": 128,
+     "primary": 4.21,
+     "secondary": 7.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 118.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1156",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 2312,
+    "output_tokens": 328,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_33",
+      "element": "image",
+      "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+      "proposed_change": "Keep media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg as the primary still when designing a new still.",
+      "reason": "ad_34 uses media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg from the multi-image sequence of ad_33.",
+      "source_id": "ad_33"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_33",
+       "ad_34"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "caption",
+       "scope"
+      ],
+      "decision_rule": "Choose ad_33 if primary <= 4.21 and eligible_case_return_rate <= 10%"
+     },
+     "rationale": "We funded $150 to ad_33 in Mumbai for a cost per outcome of 4.21 and an eligible case return rate of 8.0%. We rejected ad_34 despite its similar 4.21 cost per outcome because ad_33 is fully specified for this placement."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_188",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1156"
+    },
+    "spend_usd": 539.52,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "image",
+    "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+    "proposed_change": "Keep media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg as the primary still when designing a new still.",
+    "reason": "ad_34 uses media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg from the multi-image sequence of ad_33.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_188",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-15."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_1156",
+    "detail": "Eligible Mumbai instagram_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_664",
+    "detail": "ad_33 limit $150 effective 2026-05-11: The mock-up initially used a swipe gallery followed by an in-hand photo."
+   },
+   {
+    "source_id": "ad-limit_665",
+    "detail": "ad_33 limit $150 effective 2026-05-14: Cross-check this unit against the same placement sign-off. The paid unit accepts exactly o"
+   },
+   {
+    "source_id": "delivery_2065",
+    "detail": "ad_33 ran in Mumbai on 2025-12-30: $539.52 spend, 86,058 impressions, 2416 clicks."
+   },
+   {
+    "source_id": "outcome-report_4340",
+    "detail": "Mumbai ad_33: 128 qualifying outcomes reported 2026-01-06."
+   },
+   {
+    "source_id": "secondary-report_2119",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 32 of 400 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4342",
+    "detail": "Mumbai ad_34: 128 qualifying outcomes reported 2026-01-06."
+   },
+   {
+    "source_id": "secondary-report_2120",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 32 of 424 over 7 days."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Creative for ad_33: media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-02.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-04.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-05.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-06.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-07.jpg\nmedia/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-08.jpg; CTA 'None'."
+   }
+  ],
+  "rationale": "We funded $150 to ad_33 in Mumbai for a cost per outcome of 4.21 and an eligible case return rate of 8.0%. We rejected ad_34 despite its similar 4.21 cost per outcome because ad_33 is fully specified for this placement."
+ }
+}

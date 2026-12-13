@@ -1,0 +1,322 @@
+{
+ "case_id": "case_517",
+ "request": {
+  "case_id": "case_517",
+  "campaign_id": "campaign_07",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for retained eligible case orders? Use delivery_2304 as the reference extract for this review. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-17",
+  "decision_deadline": "2026-05-19",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_517"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1327",
+     "region": "Mumbai",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1328",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1329",
+     "region": "Delhi NCR",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1327",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    "delivery_2304"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1328",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    "delivery_2301",
+    "delivery_2302"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1329",
+    "as_of": "2026-05-17"
+   },
+   "result": [
+    "delivery_2303"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1327",
+     "spend": 622.08,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_33",
+     "scope": "scope_1328",
+     "spend": 658.62,
+     "outcomes": 180,
+     "primary": 3.66,
+     "secondary": 6.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1328",
+     "spend": 658.62,
+     "outcomes": 144,
+     "primary": 4.57,
+     "secondary": 6.82,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_1329",
+     "spend": 775.71,
+     "outcomes": 270,
+     "primary": 2.87,
+     "secondary": 7.48,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_1328",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 2171,
+    "output_tokens": 241,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_33",
+      "element": "ad_copy",
+      "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+      "proposed_change": "Maintain the current copy while focusing spend on ad_33.",
+      "reason": "ad_33 achieves a lower cost per outcome of $3.66 compared to ad_34 at $4.57.",
+      "source_id": "ad_33"
+     },
+     "proposed_test": null,
+     "rationale": "delivery_2304 is not a usable benchmark because its scope is not an eligible audience, it reports no retained eligible Stack case order outcomes, and its export covers a partial window. We allocate the $150.00 budget to ad_33 in Mumbai, which achieved a cost per outcome of $3.66 and a 6.06% eligible case return rate, outperforming ad_34 which had a cost of $4.57."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_517",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_1328"
+    },
+    "spend_usd": 658.62,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "element": "ad_copy",
+    "reference": "Find the Stack Leatherette case for your phone model and pick the colour that suits you.",
+    "proposed_change": "Maintain the current copy while focusing spend on ad_33.",
+    "reason": "ad_33 achieves a lower cost per outcome of $3.66 compared to ad_34 at $4.57.",
+    "source_id": "ad_33"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_517",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-17."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_1328",
+    "detail": "Eligible Mumbai facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "delivery_2301",
+    "detail": "ad_33 ran in Mumbai on 2026-05-06: $658.62 spend, 137,574 impressions, 2088 clicks."
+   },
+   {
+    "source_id": "outcome-report_4839",
+    "detail": "delivery_2304 landing_engaged_session: 324 (Engaged sessions. The final day is a partial export. Reporting window 2026-04-09 through 2026-04-15.)"
+   },
+   {
+    "source_id": "outcome-report_4840",
+    "detail": "delivery_2304 landing_page_session: 12258 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2304",
+    "detail": "Reference extract: ad_33 (DailyObjects, campaign) in scope_1327 on 2026-04-15, 150,822 impressions, 2,781 clicks, $622.08 spend."
+   },
+   {
+    "source_id": "outcome-report_4833",
+    "detail": "Mumbai ad_33: 180 qualifying outcomes reported 2026-05-13."
+   },
+   {
+    "source_id": "secondary-report_2320",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 18 of 297 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4835",
+    "detail": "Mumbai ad_34: 144 qualifying outcomes reported 2026-05-13."
+   },
+   {
+    "source_id": "secondary-report_2321",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 27 of 396 over 7 days."
+   },
+   {
+    "source_id": "ad_33",
+    "detail": "Creative of ad_33"
+   }
+  ],
+  "rationale": "delivery_2304 is not a usable benchmark: its scope scope_1327 (Compatible iPhone owners checking delivery by PIN code) is not an eligible audience for this request; it reports no retained_eligible_stack_case_order outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. delivery_2304 is not a usable benchmark because its scope is not an eligible audience, it reports no retained eligible Stack case order outcomes, and its export covers a partial window. We allocate the $150.00 budget to ad_33 in Mumbai, which achieved a cost per outcome of $3.66 and a 6.06% eligible case return rate, outperforming ad_34 which had a cost of $4.57."
+ }
+}

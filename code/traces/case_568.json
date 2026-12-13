@@ -1,0 +1,212 @@
+{
+ "case_id": "case_568",
+ "request": {
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "question": "Can we commit the last $125 today? The client needs net fulfilled featured Apple units and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_568"
+   },
+   "result": [
+    {
+     "scope_id": "scope_627",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_627",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    "delivery_1270",
+    "delivery_1271"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_627",
+     "spend": 95.06,
+     "outcomes": 21,
+     "primary": 21,
+     "secondary": 2.96,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_627",
+     "spend": 95.06,
+     "outcomes": 12,
+     "primary": 12,
+     "secondary": 3.54,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_627",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_568",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_627"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_627"
+    },
+    "spend_usd": 95.06,
+    "qualifying_outcomes": 21,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 21,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 2.96,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_627"
+    },
+    "spend_usd": 95.06,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 12,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_568",
+    "detail": "Budget $125, objective max_confirmed_outcomes, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_627",
+    "detail": "Eligible Twin Cities instagram_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1270",
+    "detail": "ad_09 ran in Twin Cities on 2026-12-05: $95.06 spend, 8,789 impressions, 344 clicks."
+   },
+   {
+    "source_id": "outcome-report_2669",
+    "detail": "Twin Cities ad_09: 21 qualifying outcomes reported 2026-12-15."
+   },
+   {
+    "source_id": "secondary-report_1339",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 4 of 135 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2667",
+    "detail": "Twin Cities ad_11: 12 qualifying outcomes reported 2026-12-10."
+   },
+   {
+    "source_id": "secondary-report_1340",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 4 of 113 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_09 in Twin Cities (21 outcomes, 2.96% late gift fulfillment rate)."
+ }
+}

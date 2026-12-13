@@ -1,0 +1,2 @@
+# No third-party packages: the agent and evaluator use only the Python 3.9+ standard library
+# (csv, json, sqlite3, urllib). LLM calls use plain HTTPS via urllib.

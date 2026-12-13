@@ -1,0 +1,294 @@
+{
+ "case_id": "case_326",
+ "request": {
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should the instruction point to the preview and both publishing statuses? Placement approval requires the shipped creative to use scheduled-post preview wording with checklist. A workspace counts once its first announcement is confirmed live on both assigned channels.",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "first_confirmed_two_channel_cross_post",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "two_channel_publication_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_13"
+   },
+   "result": {
+    "found": true,
+    "file": "fanout"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_326"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1240",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_1241",
+     "region": "US Pacific",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1240",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    "delivery_2181",
+    "delivery_2182"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1241",
+    "as_of": "2026-04-09"
+   },
+   "result": [
+    "delivery_2183"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1240",
+     "spend": 216.54,
+     "outcomes": 45,
+     "primary": 4.81,
+     "secondary": 9.68,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_59",
+     "scope": "scope_1241",
+     "spend": 228.54,
+     "outcomes": 63,
+     "primary": 3.63,
+     "secondary": 10.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_61",
+     "scope": "scope_1240",
+     "spend": 216.54,
+     "outcomes": 45,
+     "primary": 4.81,
+     "secondary": 8.2,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_58",
+     "scope": "scope_1240",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "rationale mentions unknown ads [] or internal machinery; kept deterministic rationale",
+    "input_tokens": 1259,
+    "output_tokens": 233,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_58",
+      "element": "ad_copy",
+      "reference": "Schedule a test post\nOpen on the calendar",
+      "proposed_change": "Keep the existing text visible for the funded placement review.",
+      "reason": "Ad 58 is funded with $135 and meets the placement review requirements.",
+      "source_id": "ad_58"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_58",
+       "ad_61"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "budget_usd",
+       "scope_id",
+       "channel"
+      ],
+      "decision_rule": "Select ad with lower cost per outcome while two_channel_publication_failure_rate <= 12%"
+     },
+     "rationale": "Fund $135 to ad_58 in US Eastern with $4.81 per outcome and a 9.68% two channel publication failure rate. Ad_61 was rejected despite a similar cost per outcome because ad_58 was chosen by the deterministic engine for this budget cap."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_326",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 9.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_61",
+    "scope": {
+     "scope_id": "scope_1240"
+    },
+    "spend_usd": 216.54,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "two_channel_publication_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_58",
+    "element": "ad_copy",
+    "reference": "Schedule a test post\nOpen on the calendar",
+    "proposed_change": "Keep the existing text visible for the funded placement review.",
+    "reason": "Ad 58 is funded with $135 and meets the placement review requirements.",
+    "source_id": "ad_58"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_326",
+    "detail": "Budget $135, objective cost_per_outcome, two_channel_publication_failure_rate <= 12%, cutoff 2026-04-09."
+   },
+   {
+    "source_id": "campaign_13",
+    "detail": "Campaign brief fanout.md"
+   },
+   {
+    "source_id": "scope_1240",
+    "detail": "Eligible US Eastern workspace_prompt macOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_2181",
+    "detail": "ad_58 ran in US Eastern on 2026-02-11: $216.54 spend, 20,925 impressions, 419 clicks."
+   },
+   {
+    "source_id": "outcome-report_4582",
+    "detail": "US Eastern ad_58: 45 qualifying outcomes reported 2026-02-14."
+   },
+   {
+    "source_id": "secondary-report_2218",
+    "detail": "US Eastern ad_58 two_channel_publication_failure_rate: 18 of 186 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4584",
+    "detail": "US Eastern ad_61: 45 qualifying outcomes reported 2026-02-14."
+   },
+   {
+    "source_id": "secondary-report_2219",
+    "detail": "US Eastern ad_61 two_channel_publication_failure_rate: 15 of 183 over 3 days."
+   },
+   {
+    "source_id": "ad_58",
+    "detail": "Creative of ad_58"
+   }
+  ],
+  "rationale": "Fund $135 to ad_58 in US Eastern ($4.81 per outcome, 9.68% two channel publication failure rate)."
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "case_id": "case_138",
+ "request": {
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "question": "Cadbury’s Secret Santa team wants to try an earlier prompt to find a participating poster. Fund the supported London and West Midlands rollout first. Price the London video experiment from the signed production note and say whether both arms can settle by December 13. Count a gift claim once an eligible participant receives confirmation that their bar will be sent.",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "budget_usd": "181",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "rejected_eligible_area_claim_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "found": true,
+    "file": "cadbury"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_138"
+   },
+   "result": [
+    {
+     "scope_id": "scope_295",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 76.0
+    },
+    {
+     "scope_id": "scope_296",
+     "region": "West Midlands",
+     "eligible": 1,
+     "max_spend_usd": 77.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_295",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    "delivery_762",
+    "delivery_764"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_296",
+    "as_of": "2026-12-09"
+   },
+   "result": [
+    "delivery_763"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_295",
+     "spend": 112.0,
+     "outcomes": 24,
+     "primary": 4.67,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 58.0
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_295",
+     "spend": 112.0,
+     "outcomes": 31,
+     "primary": 3.61,
+     "secondary": 10.17,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 76.0
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_296",
+     "spend": 112.0,
+     "outcomes": 18,
+     "primary": 6.22,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 181.0
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_295",
+     "usd": 58
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_296",
+     "usd": 77
+    },
+    {
+     "unallocated": 46.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1744,
+    "output_tokens": 337,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_21",
+      "element": "primary copy",
+      "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_21"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_21 primary copy",
+       "ad_21 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "Greater London audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and rejected eligible area claim rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "We fund $58 to ad_21 in Greater London with a $4.67 cost per outcome and a 5.88% secondary rate, and $77 to ad_23 in West Midlands with a $6.22 cost per outcome and a 6.25% secondary rate. The rejected alternative in Greater London (ad_23) is excluded because its 10.17% secondary rate violates the 8% limit. Both arms cannot settle by December 13 given the timeline, and the London video experiment is priced at $58 from the signed production note."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_138",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "allocation_usd": 58
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 46.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 24,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.67,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_295"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 31,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.61,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 10.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_296"
+    },
+    "spend_usd": 112.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.22,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "rejected_eligible_area_claim_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "element": "primary copy",
+    "reference": "What if you could send a free gift, in secret, to someone special? Look out for a poster near you…",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_21"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_21 primary copy",
+     "ad_21 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "Greater London audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and rejected eligible area claim rate stays at or below 8% once both arms settle; otherwise keep the current version.",
+    "estimated_cost_usd": 46.0,
+    "available_for_test_usd": 46.0,
+    "fits_budget": true,
+    "per_arm_minimum_usd": 23.0,
+    "affordable_per_arm_usd": 23.0
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_138",
+    "detail": "Budget $181, objective cost_per_outcome, rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-09."
+   },
+   {
+    "source_id": "campaign_04",
+    "detail": "Campaign brief cadbury.md"
+   },
+   {
+    "source_id": "scope_295",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $76."
+   },
+   {
+    "source_id": "scope_296",
+    "detail": "Eligible West Midlands facebook_feed Android placement; cap $77."
+   },
+   {
+    "source_id": "ad-limit_21",
+    "detail": "ad_21 limit $68 effective 2026-12-04: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_22",
+    "detail": "ad_21 limit $58 effective 2026-12-08: Signed placement clearance for the current rollout. London talent clearance for the new ov"
+   },
+   {
+    "source_id": "delivery_762",
+    "detail": "ad_21 ran in Greater London on 2026-11-28: $112 spend, 6,010 impressions, 186 clicks."
+   },
+   {
+    "source_id": "delivery_763",
+    "detail": "ad_23 ran in West Midlands on 2026-11-28: $112 spend, 6,420 impressions, 225 clicks."
+   },
+   {
+    "source_id": "outcome-report_1523",
+    "detail": "Greater London ad_21: 24 qualifying outcomes reported 2026-12-01."
+   },
+   {
+    "source_id": "secondary-report_831",
+    "detail": "Greater London ad_21 rejected_eligible_area_claim_rate: 3 of 51 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1527",
+    "detail": "Greater London ad_23: 31 qualifying outcomes reported 2026-12-01."
+   },
+   {
+    "source_id": "secondary-report_833",
+    "detail": "Greater London ad_23 rejected_eligible_area_claim_rate: 6 of 59 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1525",
+    "detail": "West Midlands ad_23: 18 qualifying outcomes reported 2026-12-01."
+   },
+   {
+    "source_id": "secondary-report_832",
+    "detail": "West Midlands ad_23 rejected_eligible_area_claim_rate: 3 of 48 over 3 days."
+   },
+   {
+    "source_id": "ad_21",
+    "detail": "Creative for ad_21: media/cadbury/secret-santa-jeff-6s-1654608049659933.mp4; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "We fund $58 to ad_21 in Greater London with a $4.67 cost per outcome and a 5.88% secondary rate, and $77 to ad_23 in West Midlands with a $6.22 cost per outcome and a 6.25% secondary rate. The rejected alternative in Greater London (ad_23) is excluded because its 10.17% secondary rate violates the 8% limit. Both arms cannot settle by December 13 given the timeline, and the London video experiment is priced at $58 from the signed production note."
+ }
+}

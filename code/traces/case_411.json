@@ -1,0 +1,355 @@
+{
+ "case_id": "case_411",
+ "request": {
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "question": "The account team credits a single creative edit for the improvement in first paid delivered eligible app orders. What can we claim and where could we repeat it? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_411"
+   },
+   "result": [
+    {
+     "scope_id": "scope_202",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_203",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_202",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_637",
+    "delivery_638"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_203",
+    "as_of": "2026-11-20"
+   },
+   "result": [
+    "delivery_639"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_171",
+     "scope": "scope_202",
+     "spend": 640.8,
+     "outcomes": 168,
+     "primary": 3.81,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_202",
+     "spend": 640.8,
+     "outcomes": 84,
+     "primary": 7.63,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_203",
+     "spend": 544.62,
+     "outcomes": 198,
+     "primary": 2.75,
+     "secondary": 9.28,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_171",
+     "scope": "scope_202",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_411"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1573,
+    "output_tokens": 316,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_171",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+      "proposed_change": "Repeat the opening line edit on new creative variations for future campaigns targeting new app shoppers checking PIN-code delivery.",
+      "reason": "Adding the opening line successfully doubled qualifying outcomes from 84 to 168 and lowered cost per outcome from $7.63 to $3.81 while maintaining a 9.09% delivery failure rate.",
+      "source_id": "ab-test_411"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_171",
+       "ad_86"
+      ],
+      "varied": [
+       "ad copy and media asset"
+      ],
+      "held_fixed": [
+       "scope_202 budget",
+       "channel",
+       "audience",
+       "region"
+      ],
+      "decision_rule": "Select the ad with the lower primary cost per outcome while keeping first_order_delivery_failure_rate <= 10%"
+     },
+     "rationale": "We funded $120 to ad_171 in Hyderabad because it achieved 168 qualifying outcomes at $3.81 per outcome with a 9.09% first-order delivery failure rate, meeting our <= 10% limit. We rejected ad_85, which yielded only 84 outcomes at a higher cost of $7.63 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_411",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 168,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_202"
+    },
+    "spend_usd": 640.8,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 9.09,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_171",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+    "proposed_change": "Repeat the opening line edit on new creative variations for future campaigns targeting new app shoppers checking PIN-code delivery.",
+    "reason": "Adding the opening line successfully doubled qualifying outcomes from 84 to 168 and lowered cost per outcome from $7.63 to $3.81 while maintaining a 9.09% delivery failure rate.",
+    "source_id": "ab-test_411"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_411",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_85"
+      ],
+      "delivery_ids": [
+       "delivery_637"
+      ],
+      "spend_usd": 640.8,
+      "qualifying_outcomes": 84,
+      "cost_per_outcome_usd": 7.63,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.09,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_171"
+      ],
+      "delivery_ids": [
+       "delivery_638"
+      ],
+      "spend_usd": 640.8,
+      "qualifying_outcomes": 168,
+      "cost_per_outcome_usd": 3.81,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.09,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_85) spent $640.80 for 84 qualifying outcomes ($7.63 each); first_order_delivery_failure_rate 9.09% meets the <= 10% limit. arm_02 (ad_171) spent $640.80 for 168 qualifying outcomes ($3.81 each); first_order_delivery_failure_rate 9.09% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_411",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_202",
+    "detail": "Eligible Hyderabad google_display iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_638",
+    "detail": "ad_171 ran in Hyderabad on 2026-07-17: $640.80 spend, 122,936 impressions, 3044 clicks."
+   },
+   {
+    "source_id": "outcome-report_1332",
+    "detail": "Hyderabad ad_171: 168 qualifying outcomes reported 2026-07-22."
+   },
+   {
+    "source_id": "secondary-report_732",
+    "detail": "Hyderabad ad_171 first_order_delivery_failure_rate: 66 of 726 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1330",
+    "detail": "Hyderabad ad_85: 84 qualifying outcomes reported 2026-07-22."
+   },
+   {
+    "source_id": "secondary-report_731",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 60 of 660 over 3 days."
+   },
+   {
+    "source_id": "ab-test_411",
+    "detail": "Completed comparison reported 2026-07-26: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We funded $120 to ad_171 in Hyderabad because it achieved 168 qualifying outcomes at $3.81 per outcome with a 9.09% first-order delivery failure rate, meeting our <= 10% limit. We rejected ad_85, which yielded only 84 outcomes at a higher cost of $7.63 per outcome."
+ }
+}

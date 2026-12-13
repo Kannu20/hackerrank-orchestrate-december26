@@ -1,0 +1,335 @@
+{
+ "case_id": "case_396",
+ "request": {
+  "case_id": "case_396",
+  "campaign_id": "campaign_10",
+  "question": "The latest performance deck credits one creative for unique confirmed AI factory guide downloads. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_396"
+   },
+   "result": [
+    {
+     "scope_id": "scope_898",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 60.0
+    },
+    {
+     "scope_id": "scope_899",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_898",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    "delivery_1693",
+    "delivery_1694"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_899",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    "delivery_1695"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_898",
+     "spend": 478.38,
+     "outcomes": 133,
+     "primary": 3.6,
+     "secondary": 6.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_898",
+     "spend": 478.38,
+     "outcomes": 91,
+     "primary": 5.26,
+     "secondary": 5.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_899",
+     "spend": 508.27,
+     "outcomes": 70,
+     "primary": 7.26,
+     "secondary": 4.84,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_898",
+     "usd": 60
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_899",
+     "usd": 35
+    },
+    {
+     "unallocated": 25.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1560,
+    "output_tokens": 223,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_46",
+      "element": "image",
+      "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_46"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $60 to ad_46 in Northeast ($3.60 per outcome, 6.06% failed guide delivery rate) and $35 to ad_47 in West Coast ($7.26 per outcome, 4.84% failed guide delivery rate). The remaining $25.00 stays unallocated as there is no further eligible, limit-passing room in approved markets."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_396",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 133,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_898"
+    },
+    "spend_usd": 478.38,
+    "qualifying_outcomes": 91,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_899"
+    },
+    "spend_usd": 508.27,
+    "qualifying_outcomes": 70,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.84,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "element": "image",
+    "reference": "media/nvidia/ai-factory-build-1713723466935127.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_46"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_396",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_898",
+    "detail": "Eligible Northeast linkedin_feed iOS placement; cap $60."
+   },
+   {
+    "source_id": "scope_899",
+    "detail": "Eligible West Coast linkedin_feed Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_318",
+    "detail": "ad_46 limit $60 effective 2026-08-19: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1693",
+    "detail": "ad_46 ran in Northeast on 2026-08-05: $478.38 spend, 40,428 impressions, 1139 clicks."
+   },
+   {
+    "source_id": "delivery_1695",
+    "detail": "ad_47 ran in West Coast on 2026-08-05: $508.27 spend, 30,539 impressions, 1328 clicks."
+   },
+   {
+    "source_id": "outcome-report_3558",
+    "detail": "Northeast ad_46: 133 qualifying outcomes reported 2026-08-08."
+   },
+   {
+    "source_id": "secondary-report_1762",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 28 of 462 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3560",
+    "detail": "Northeast ad_47: 91 qualifying outcomes reported 2026-08-08."
+   },
+   {
+    "source_id": "secondary-report_1763",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 48 of 822 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3562",
+    "detail": "West Coast ad_47: 70 qualifying outcomes reported 2026-08-08."
+   },
+   {
+    "source_id": "secondary-report_1764",
+    "detail": "West Coast ad_47 failed_guide_delivery_rate: 21 of 434 over 3 days."
+   },
+   {
+    "source_id": "ad_46",
+    "detail": "Creative for ad_46: media/nvidia/ai-factory-build-1713723466935127.jpg; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Fund $60 to ad_46 in Northeast ($3.60 per outcome, 6.06% failed guide delivery rate) and $35 to ad_47 in West Coast ($7.26 per outcome, 4.84% failed guide delivery rate). The remaining $25.00 stays unallocated as there is no further eligible, limit-passing room in approved markets."
+ }
+}

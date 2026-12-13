@@ -1,0 +1,246 @@
+{
+ "case_id": "case_626",
+ "request": {
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "question": "The Atlanta grocery team now needs a booking that justifies its spend after the first-order credit. Which full placement yields the highest positive contribution from qualifying baskets without breaching substitution limits? Credit the first paid and fulfilled grocery order once per eligible customer. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-03",
+  "decision_deadline": "2026-07-07",
+  "budget_usd": "160",
+  "objective": "net_value",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "1.25",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "found": true,
+    "file": "amazon"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_626"
+   },
+   "result": [
+    {
+     "scope_id": "scope_649",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_650",
+     "region": "Monterrey",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_649",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    "delivery_1304",
+    "delivery_1305"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_650",
+    "as_of": "2026-07-03"
+   },
+   "result": [
+    "delivery_1306"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_649",
+     "spend": 589.6,
+     "outcomes": 96,
+     "primary": 109.1,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_650",
+     "spend": 589.6,
+     "outcomes": 216,
+     "primary": null,
+     "secondary": 7.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_649",
+     "spend": 589.6,
+     "outcomes": 128,
+     "primary": 27.0,
+     "secondary": 7.23,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_649",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_626",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 96,
+    "primary": {
+     "name": "net_value",
+     "value": 109.1,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_649"
+    },
+    "spend_usd": 589.6,
+    "qualifying_outcomes": 128,
+    "primary": {
+     "name": "net_value",
+     "value": 27.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.23,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_626",
+    "detail": "Budget $160, objective net_value, substitution_rate <= 10%, cutoff 2026-07-03."
+   },
+   {
+    "source_id": "campaign_18",
+    "detail": "Campaign brief amazon.md"
+   },
+   {
+    "source_id": "scope_649",
+    "detail": "Eligible Atlanta facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "ad-limit_758",
+    "detail": "ad_81 limit $160 effective 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualif"
+   },
+   {
+    "source_id": "delivery_1304",
+    "detail": "ad_81 ran in Atlanta on 2025-11-21: $589.60 spend, 44,667 impressions, 1287 clicks."
+   },
+   {
+    "source_id": "outcome-report_2748",
+    "detail": "Atlanta ad_81: 96 qualifying outcomes reported 2025-12-01."
+   },
+   {
+    "source_id": "secondary-report_1373",
+    "detail": "Atlanta ad_81 substitution_rate: 64 of 800 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2747",
+    "detail": "Atlanta ad_82: 128 qualifying outcomes reported 2025-11-25."
+   },
+   {
+    "source_id": "secondary-report_1374",
+    "detail": "Atlanta ad_82 substitution_rate: 48 of 664 over 3 days."
+   }
+  ],
+  "rationale": "Fund $160 to ad_81 in Atlanta ($109.10 net, 8.0% substitution rate)."
+ }
+}

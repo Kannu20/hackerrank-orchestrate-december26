@@ -1,0 +1,280 @@
+{
+ "case_id": "case_551",
+ "request": {
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "found": true,
+    "file": "cursor"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_551"
+   },
+   "result": [
+    {
+     "scope_id": "scope_613",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_614",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_613",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1248",
+    "delivery_1249"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_614",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1250"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_613",
+     "spend": 307.74,
+     "outcomes": 66,
+     "primary": 4.66,
+     "secondary": 13.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_614",
+     "spend": 384.66,
+     "outcomes": 84,
+     "primary": 4.58,
+     "secondary": 11.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_613",
+     "spend": 307.74,
+     "outcomes": 51,
+     "primary": 6.03,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_136",
+     "scope": "scope_613",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1317,
+    "output_tokens": 220,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_136",
+      "element": "ad_copy",
+      "reference": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+      "proposed_change": "Maintain the current messaging emphasizing passing exercise tests before review submission.",
+      "reason": "Ad_136 successfully meets the first exercise test failure rate limit while ad_135 fails it.",
+      "source_id": "ad_136"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $125 to ad_136 in Northeast because it achieves a confirmed first exercise test failure rate of 10.0%, which successfully meets the secondary limit of <= 12%. The main rejected option, ad_135, was passed over because its failure rate of 13.0% exceeds the required limit despite having a lower cost per outcome of $4.66 compared to ad_136's $6.03."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_551",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 13.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_613"
+    },
+    "spend_usd": 307.74,
+    "qualifying_outcomes": 51,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.03,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_136",
+    "element": "ad_copy",
+    "reference": "Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.",
+    "proposed_change": "Maintain the current messaging emphasizing passing exercise tests before review submission.",
+    "reason": "Ad_136 successfully meets the first exercise test failure rate limit while ad_135 fails it.",
+    "source_id": "ad_136"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_551",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief cursor.md"
+   },
+   {
+    "source_id": "scope_613",
+    "detail": "Eligible Northeast linkedin_feed Linux placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1249",
+    "detail": "ad_136 ran in Northeast on 2026-09-26: $307.74 spend, 21,788 impressions, 709 clicks."
+   },
+   {
+    "source_id": "outcome-report_2618",
+    "detail": "Northeast ad_135: 66 qualifying outcomes reported 2026-09-30."
+   },
+   {
+    "source_id": "secondary-report_1317",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 26 of 200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2620",
+    "detail": "Northeast ad_136: 51 qualifying outcomes reported 2026-09-30."
+   },
+   {
+    "source_id": "secondary-report_1318",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 26 of 260 over 3 days."
+   },
+   {
+    "source_id": "ad_136",
+    "detail": "Creative of ad_136"
+   }
+  ],
+  "rationale": "Fund $125 to ad_136 in Northeast because it achieves a confirmed first exercise test failure rate of 10.0%, which successfully meets the secondary limit of <= 12%. The main rejected option, ad_135, was passed over because its failure rate of 13.0% exceeds the required limit despite having a lower cost per outcome of $4.66 compared to ad_136's $6.03."
+ }
+}

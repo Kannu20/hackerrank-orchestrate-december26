@@ -1,0 +1,393 @@
+{
+ "case_id": "case_638",
+ "request": {
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "question": "The Panchvati, Nashik Amul parlour needs a rollout decision. Both arms use the same storefront image. Check the address visible in the asset and the account’s production rule before authorizing spend. A rollout ad can use confirmed Panchvati copy with a creative that shows the correct location or displays no other store address. The creative team can ship a signed placement crop before the deadline: display only the top 76% of the image, and keep the copy and CTA unchanged. No other asset changes are approved. What can go live, and what did the historical test isolate? Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_638"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1453",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1454",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1453",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_2468",
+    "delivery_2469",
+    "delivery_2470"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1454",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_2471"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_188",
+     "scope": "scope_1453",
+     "spend": 115.62,
+     "outcomes": 27,
+     "primary": 4.28,
+     "secondary": 8.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_1453",
+     "spend": 115.62,
+     "outcomes": 16,
+     "primary": 7.23,
+     "secondary": 9.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1454",
+     "spend": 98.27,
+     "outcomes": 32,
+     "primary": 3.07,
+     "secondary": 8.87,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_188",
+     "scope": "scope_1453",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": [
+    "ab-test_638"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1864,
+    "output_tokens": 287,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_188",
+      "element": "image",
+      "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+      "proposed_change": "display only the top 76% of the image, and keep the copy and CTA unchanged.",
+      "reason": "The creative team can ship a signed placement crop before the deadline to ensure the correct location is visible.",
+      "source_id": "ad_188"
+     },
+     "proposed_test": {
+      "arms": [
+       "arm_01",
+       "arm_02"
+      ],
+      "varied": [
+       "ad copy language"
+      ],
+      "held_fixed": [
+       "storefront image",
+       "placement",
+       "audience",
+       "delivery dates",
+       "total arm spend"
+      ],
+      "decision_rule": "Choose the arm with lower cost_per_outcome provided invalid_campaign_code_rate <= 10%"
+     },
+     "rationale": "Ad 188 is funded with $150 in Nashik, delivering 27 qualifying outcomes at $4.28 per outcome with an invalid campaign code rate of 8.41%, meeting the limit. Ad 71 is rejected because it yielded fewer outcomes (16) at a higher cost of $7.23 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_638",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1453"
+    },
+    "spend_usd": 115.62,
+    "qualifying_outcomes": 16,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.23,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_188",
+    "element": "image",
+    "reference": "media/amul/nashik-scooping-parlour-1931441694681199.jpg",
+    "proposed_change": "display only the top 76% of the image, and keep the copy and CTA unchanged.",
+    "reason": "The creative team can ship a signed placement crop before the deadline to ensure the correct location is visible.",
+    "source_id": "ad_188"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_638",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” The button reads “Learn more”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "destination",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_71"
+      ],
+      "delivery_ids": [
+       "delivery_2468"
+      ],
+      "spend_usd": 115.62,
+      "qualifying_outcomes": 16,
+      "cost_per_outcome_usd": 7.23,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.17,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_188"
+      ],
+      "delivery_ids": [
+       "delivery_2469",
+       "delivery_2470"
+      ],
+      "spend_usd": 115.62,
+      "qualifying_outcomes": 27,
+      "cost_per_outcome_usd": 4.28,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.41,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_71) spent $115.62 for 16 qualifying outcomes ($7.23 each); invalid_campaign_code_rate 9.17% meets the <= 10% limit. arm_02 (ad_188) spent $115.62 for 27 qualifying outcomes ($4.28 each); invalid_campaign_code_rate 8.41% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "ad copy language"
+    ],
+    "held_fixed": [
+     "storefront image",
+     "placement",
+     "audience",
+     "delivery dates",
+     "total arm spend"
+    ],
+    "decision_rule": "Choose the arm with lower cost_per_outcome provided invalid_campaign_code_rate <= 10%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_638",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_1453",
+    "detail": "Eligible Nashik facebook_feed Android placement; cap $150."
+   },
+   {
+    "source_id": "delivery_2469",
+    "detail": "ad_188 ran in Nashik on 2026-05-11: $69.37 spend, 8,874 impressions, 488 clicks."
+   },
+   {
+    "source_id": "delivery_2470",
+    "detail": "ad_188 ran in Nashik on 2026-05-11: $46.25 spend, 5,916 impressions, 407 clicks."
+   },
+   {
+    "source_id": "outcome-report_5174",
+    "detail": "Nashik ad_188: 8 qualifying outcomes reported 2026-05-14."
+   },
+   {
+    "source_id": "outcome-report_5176",
+    "detail": "Nashik ad_188: 19 qualifying outcomes reported 2026-05-14."
+   },
+   {
+    "source_id": "secondary-report_2480",
+    "detail": "Nashik ad_188 invalid_campaign_code_rate: 5 of 60 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_2481",
+    "detail": "Nashik ad_188 invalid_campaign_code_rate: 4 of 47 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5172",
+    "detail": "Nashik ad_71: 16 qualifying outcomes reported 2026-05-14."
+   },
+   {
+    "source_id": "secondary-report_2479",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 10 of 109 over 3 days."
+   },
+   {
+    "source_id": "ab-test_638",
+    "detail": "Completed comparison reported 2026-05-20: ” The button reads “Learn more”."
+   },
+   {
+    "source_id": "ad_188",
+    "detail": "Creative for ad_188: media/amul/nashik-scooping-parlour-1931441694681199.jpg; CTA 'Learn more'."
+   }
+  ],
+  "rationale": "Ad 188 is funded with $150 in Nashik, delivering 27 qualifying outcomes at $4.28 per outcome with an invalid campaign code rate of 8.41%, meeting the limit. Ad 71 is rejected because it yielded fewer outcomes (16) at a higher cost of $7.23 per outcome."
+ }
+}

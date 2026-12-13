@@ -1,0 +1,385 @@
+{
+ "case_id": "case_465",
+ "request": {
+  "case_id": "case_465",
+  "campaign_id": "campaign_08",
+  "question": "How should we split $155 across the two approved markets for first completed eligible trade-in estimates? Say whether the proposed creative comparison should affect today’s spend. The draft creative question is ‘would a more explicit model check avoid low-quality starts?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "found": true,
+    "file": "apple"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_465"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1431",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_1432",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1431",
+    "as_of": "2026-11-04"
+   },
+   "result": [
+    "delivery_2438",
+    "delivery_2440"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1432",
+    "as_of": "2026-11-04"
+   },
+   "result": [
+    "delivery_2439"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_154",
+     "scope": "scope_1431",
+     "spend": 1336.8,
+     "outcomes": 270,
+     "primary": 4.95,
+     "secondary": 13.4,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_1431",
+     "spend": 1336.8,
+     "outcomes": 190,
+     "primary": 7.04,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 57.0
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1432",
+     "spend": 1336.8,
+     "outcomes": 120,
+     "primary": 11.14,
+     "secondary": 5.59,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 88.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_37",
+     "scope": "scope_1431",
+     "usd": 57
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_1432",
+     "usd": 88
+    },
+    {
+     "unallocated": 10.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1820,
+    "output_tokens": 319,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_37",
+      "element": "image",
+      "reference": "media/apple/android-trade-in-1059952120380116.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_37"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_37 image",
+       "ad_37 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and invalid estimate rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Allocate $57 to ad_37 in California ($7.04 per outcome, 6.25% invalid estimate rate) and $88 to ad_38 in New York ($11.14 per outcome, 5.59% invalid estimate rate). While ad_154 achieves $4.95 per outcome, it is rejected because its invalid estimate rate of 13.4% misses the <= 8% secondary limit. Pending or proposed creative comparisons cannot justify today's spend until completed."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_465",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "allocation_usd": 57
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "allocation_usd": 88
+   }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_154",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 270,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 13.4,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_1431"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 190,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_38",
+    "scope": {
+     "scope_id": "scope_1432"
+    },
+    "spend_usd": 1336.8,
+    "qualifying_outcomes": 120,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 11.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 5.59,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_37",
+    "element": "image",
+    "reference": "media/apple/android-trade-in-1059952120380116.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_37"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_37 image",
+     "ad_37 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and invalid estimate rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_465",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-04."
+   },
+   {
+    "source_id": "campaign_08",
+    "detail": "Campaign brief apple.md"
+   },
+   {
+    "source_id": "scope_1431",
+    "detail": "Eligible California facebook_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "scope_1432",
+    "detail": "Eligible New York facebook_feed Android placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_585",
+    "detail": "ad_37 limit $72 effective 2026-10-28: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_586",
+    "detail": "ad_37 limit $57 effective 2026-11-03: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_588",
+    "detail": "ad_37 limit $155 effective 2026-11-09: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2438",
+    "detail": "ad_37 ran in California on 2026-10-24: $1,336.80 spend, 73,647 impressions, 2541 clicks."
+   },
+   {
+    "source_id": "ad-limit_587",
+    "detail": "ad_38 limit $88 effective 2026-11-03: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2439",
+    "detail": "ad_38 ran in New York on 2026-10-24: $1,336.80 spend, 122,779 impressions, 4646 clicks."
+   },
+   {
+    "source_id": "outcome-report_5116",
+    "detail": "California ad_154: 270 qualifying outcomes reported 2026-10-27."
+   },
+   {
+    "source_id": "secondary-report_2451",
+    "detail": "California ad_154 invalid_estimate_rate: 117 of 873 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5112",
+    "detail": "California ad_37: 190 qualifying outcomes reported 2026-10-27."
+   },
+   {
+    "source_id": "secondary-report_2449",
+    "detail": "California ad_37 invalid_estimate_rate: 40 of 640 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5114",
+    "detail": "New York ad_38: 120 qualifying outcomes reported 2026-10-27."
+   },
+   {
+    "source_id": "secondary-report_2450",
+    "detail": "New York ad_38 invalid_estimate_rate: 72 of 1288 over 3 days."
+   },
+   {
+    "source_id": "ad_37",
+    "detail": "Creative for ad_37: media/apple/android-trade-in-1059952120380116.jpg; CTA 'Check trade-in value'."
+   }
+  ],
+  "rationale": "Allocate $57 to ad_37 in California ($7.04 per outcome, 6.25% invalid estimate rate) and $88 to ad_38 in New York ($11.14 per outcome, 5.59% invalid estimate rate). While ad_154 achieves $4.95 per outcome, it is rejected because its invalid estimate rate of 13.4% misses the <= 8% secondary limit. Pending or proposed creative comparisons cannot justify today's spend until completed."
+ }
+}

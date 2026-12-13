@@ -1,0 +1,350 @@
+{
+ "case_id": "case_457",
+ "request": {
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "question": "Use the Nashik receipt pilot to reserve the next slot. The account team wants to reuse the opening. Reconcile the assignment audit, paid receipts and rejected codes, state what can be credited to the new opening line, and give a clean comparison if needed. Count one paid receipt-verified purchase per eligible campaign code. Check the signed storefront artwork clearance for the next booking and say what must be displayed if you fund either supplied caption.",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_457"
+   },
+   "result": [
+    {
+     "scope_id": "scope_189",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_190",
+     "region": "Parbhani",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_189",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_617",
+    "delivery_618",
+    "delivery_619"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_190",
+    "as_of": "2026-05-22"
+   },
+   "result": [
+    "delivery_620"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_167",
+     "scope": "scope_189",
+     "spend": 352.23,
+     "outcomes": 81,
+     "primary": 4.35,
+     "secondary": 8.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_71",
+     "scope": "scope_189",
+     "spend": 352.23,
+     "outcomes": 48,
+     "primary": 7.34,
+     "secondary": 9.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_190",
+     "spend": 382.76,
+     "outcomes": 128,
+     "primary": 2.99,
+     "secondary": 8.87,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_167",
+     "scope": "scope_189",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": [
+    "ab-test_457"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1640,
+    "output_tokens": 220,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_167",
+      "element": "ad_copy",
+      "reference": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+      "proposed_change": "Reuse the opening line 'Visit the Panchvati parlour in Nashik for this campaign.'",
+      "reason": "The account team wants to reuse the opening line which is credited in the completed comparison.",
+      "source_id": "ab-test_457"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $150 to ad_167 in Nashik, achieving 81 outcomes at $4.35 per outcome with an 8.41% invalid campaign code rate that meets the <= 10% limit. The rejected option ad_71 produced 48 outcomes at $7.34 per outcome with a 9.17% invalid campaign code rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_457",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 81,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.35,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_189"
+    },
+    "spend_usd": 352.23,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 9.17,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_167",
+    "element": "ad_copy",
+    "reference": "Visit the Panchvati parlour in Nashik for this campaign.\nIn Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "proposed_change": "Reuse the opening line 'Visit the Panchvati parlour in Nashik for this campaign.'",
+    "reason": "The account team wants to reuse the opening line which is credited in the completed comparison.",
+    "source_id": "ab-test_457"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_457",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” before the original first sentence"
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_71"
+      ],
+      "delivery_ids": [
+       "delivery_617"
+      ],
+      "spend_usd": 352.23,
+      "qualifying_outcomes": 48,
+      "cost_per_outcome_usd": 7.34,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.17,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_167"
+      ],
+      "delivery_ids": [
+       "delivery_618",
+       "delivery_619"
+      ],
+      "spend_usd": 352.23,
+      "qualifying_outcomes": 81,
+      "cost_per_outcome_usd": 4.35,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.41,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_71) spent $352.23 for 48 qualifying outcomes ($7.34 each); invalid_campaign_code_rate 9.17% meets the <= 10% limit. arm_02 (ad_167) spent $352.23 for 81 qualifying outcomes ($4.35 each); invalid_campaign_code_rate 8.41% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_457",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-22."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_189",
+    "detail": "Eligible Nashik facebook_feed Android placement; cap $150."
+   },
+   {
+    "source_id": "ad-limit_706",
+    "detail": "ad_167 limit $150 effective 2026-05-21: For the next Nashik placement, the only cleared render of the common storefront photo is t"
+   },
+   {
+    "source_id": "delivery_618",
+    "detail": "ad_167 ran in Nashik on 2026-03-21: $211.32 spend, 36,109 impressions, 1428 clicks."
+   },
+   {
+    "source_id": "delivery_619",
+    "detail": "ad_167 ran in Nashik on 2026-03-21: $140.91 spend, 24,074 impressions, 1178 clicks."
+   },
+   {
+    "source_id": "outcome-report_1292",
+    "detail": "Nashik ad_167: 24 qualifying outcomes reported 2026-03-24."
+   },
+   {
+    "source_id": "outcome-report_1294",
+    "detail": "Nashik ad_167: 57 qualifying outcomes reported 2026-03-24."
+   },
+   {
+    "source_id": "secondary-report_711",
+    "detail": "Nashik ad_167 invalid_campaign_code_rate: 15 of 180 over 3 days."
+   },
+   {
+    "source_id": "secondary-report_712",
+    "detail": "Nashik ad_167 invalid_campaign_code_rate: 12 of 141 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1290",
+    "detail": "Nashik ad_71: 48 qualifying outcomes reported 2026-03-24."
+   },
+   {
+    "source_id": "secondary-report_710",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 30 of 327 over 3 days."
+   },
+   {
+    "source_id": "ab-test_457",
+    "detail": "Completed comparison reported 2026-05-22: ” before the original first sentence."
+   }
+  ],
+  "rationale": "Fund $150 to ad_167 in Nashik, achieving 81 outcomes at $4.35 per outcome with an 8.41% invalid campaign code rate that meets the <= 10% limit. The rejected option ad_71 produced 48 outcomes at $7.34 per outcome with a 9.17% invalid campaign code rate."
+ }
+}

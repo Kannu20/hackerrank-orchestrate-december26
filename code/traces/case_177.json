@@ -1,0 +1,212 @@
+{
+ "case_id": "case_177",
+ "request": {
+  "case_id": "case_177",
+  "campaign_id": "campaign_11",
+  "question": "Can we commit the last $125 today? The client needs net contribution from retained eligible playsets and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_177"
+   },
+   "result": [
+    {
+     "scope_id": "scope_408",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_408",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    "delivery_935",
+    "delivery_936"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_408",
+     "spend": 119.68,
+     "outcomes": 22,
+     "primary": 452.32,
+     "secondary": 6.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_408",
+     "spend": 119.68,
+     "outcomes": 13,
+     "primary": 218.32,
+     "secondary": 5.68,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_408",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_177",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "net_value",
+     "value": 452.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_408"
+    },
+    "spend_usd": 119.68,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "net_value",
+     "value": 218.32,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.68,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_177",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_408",
+    "detail": "Eligible Northeast youtube_in_feed iPadOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_935",
+    "detail": "ad_50 ran in Northeast on 2026-12-05: $119.68 spend, 7,396 impressions, 319 clicks."
+   },
+   {
+    "source_id": "outcome-report_1911",
+    "detail": "Northeast ad_50: 22 qualifying outcomes reported 2026-12-16."
+   },
+   {
+    "source_id": "secondary-report_1004",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 6 of 99 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1909",
+    "detail": "Northeast ad_51: 13 qualifying outcomes reported 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_1005",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 5 of 88 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_50 in Northeast ($452.32 net, 6.06% late gift delivery rate)."
+ }
+}

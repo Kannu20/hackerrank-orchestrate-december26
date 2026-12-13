@@ -1,0 +1,351 @@
+{
+ "case_id": "case_293",
+ "request": {
+  "case_id": "case_293",
+  "campaign_id": "campaign_03",
+  "question": "Build tomorrow’s Starbucks rollout to maximize expected first fulfilled app orders with $120 available. The signed media plan offers three fixed booking options. Seattle video: spend $60 on ad_13 in Seattle for 12 qualifying orders from 20 installs with 3 expected uninstalls. Boston text: spend $60 on ad_12 in Boston for 8 qualifying orders from 20 installs with 1 expected uninstall. Two-market bundle: spend $42 on Seattle ad_13 for 10 qualifying orders and $58 on Boston ad_12 for 7. The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs. Buy each option at most once. The bundle overlaps both standalone buys. The booking options and projected counts are fixed and cannot be prorated. Use the SQLite scope and current ad caps. Apply the 10% secondary limit to the rollout using its combined projected uninstall and install counts. The signed plan uses the account-wide 10% rate for rollout approval. State the planned counts and which option you would book. Count one first paid app order per new customer after an ad-attributed install, once a participating store fulfills it.",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "budget_usd": "120",
+  "objective": "max_confirmed_outcomes",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_293"
+   },
+   "result": [
+    {
+     "scope_id": "scope_291",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 80.0
+    },
+    {
+     "scope_id": "scope_292",
+     "region": "Boston",
+     "eligible": 1,
+     "max_spend_usd": 64.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_291",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    "delivery_756",
+    "delivery_758"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_292",
+    "as_of": "2026-06-02"
+   },
+   "result": [
+    "delivery_757"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_291",
+     "spend": 105.0,
+     "outcomes": 30,
+     "primary": 30,
+     "secondary": 12.07,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_292",
+     "spend": 105.0,
+     "outcomes": 18,
+     "primary": 18,
+     "secondary": 8.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 64.0
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_291",
+     "spend": 105.0,
+     "outcomes": 23,
+     "primary": 23,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 62.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_13",
+     "scope": "scope_291",
+     "usd": 62
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_292",
+     "usd": 58
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1809,
+    "output_tokens": 263,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_13",
+      "element": "video-segment_446",
+      "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+      "proposed_change": "Maintain the current visual hook in the 3.0 to 4.0 second segment where CTA clicks peak.",
+      "reason": "This segment drives the highest engagement and retention.",
+      "source_id": "ad_13"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_13_seattle",
+       "ad_12_boston"
+      ],
+      "varied": [
+       "spend_allocation"
+      ],
+      "held_fixed": [
+       "total_budget_120"
+      ],
+      "decision_rule": "Maximize outcomes while keeping seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "Fund $62 to ad_13 in Seattle (23 outcomes, 8.0% seven day uninstall rate); $58 to ad_12 in Boston (18 outcomes, 8.33% seven day uninstall rate). ad_12 in Seattle ranks higher on the primary metric but misses the <= 10% limit at 12.07%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_293",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "allocation_usd": 62
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "allocation_usd": 58
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 30,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 12.07,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_13",
+    "scope": {
+     "scope_id": "scope_291"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 23,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 23,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_12",
+    "scope": {
+     "scope_id": "scope_292"
+    },
+    "spend_usd": 105.0,
+    "qualifying_outcomes": 18,
+    "primary": {
+     "name": "max_confirmed_outcomes",
+     "value": 18,
+     "unit": "count",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_13",
+    "element": "video-segment_446",
+    "reference": "On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.",
+    "proposed_change": "Maintain the current visual hook in the 3.0 to 4.0 second segment where CTA clicks peak.",
+    "reason": "This segment drives the highest engagement and retention.",
+    "source_id": "ad_13"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_293",
+    "detail": "Budget $120, objective max_confirmed_outcomes, seven_day_uninstall_rate <= 10%, cutoff 2026-06-02."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_291",
+    "detail": "Eligible Seattle facebook_feed iOS placement; cap $80."
+   },
+   {
+    "source_id": "scope_292",
+    "detail": "Eligible Boston facebook_feed iOS placement; cap $64."
+   },
+   {
+    "source_id": "ad-limit_15",
+    "detail": "ad_13 limit $72 effective 2026-05-28: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_16",
+    "detail": "ad_13 limit $62 effective 2026-06-01: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_756",
+    "detail": "ad_13 ran in Seattle on 2026-05-22: $105 spend, 5,795 impressions, 182 clicks."
+   },
+   {
+    "source_id": "delivery_757",
+    "detail": "ad_12 ran in Boston on 2026-05-22: $105 spend, 6,205 impressions, 221 clicks."
+   },
+   {
+    "source_id": "outcome-report_1515",
+    "detail": "Seattle ad_12: 30 qualifying outcomes reported 2026-05-26."
+   },
+   {
+    "source_id": "secondary-report_827",
+    "detail": "Seattle ad_12 seven_day_uninstall_rate: 7 of 58 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1511",
+    "detail": "Seattle ad_13: 23 qualifying outcomes reported 2026-05-26."
+   },
+   {
+    "source_id": "secondary-report_825",
+    "detail": "Seattle ad_13 seven_day_uninstall_rate: 4 of 50 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1513",
+    "detail": "Boston ad_12: 18 qualifying outcomes reported 2026-05-26."
+   },
+   {
+    "source_id": "secondary-report_826",
+    "detail": "Boston ad_12 seven_day_uninstall_rate: 4 of 48 over 7 days."
+   },
+   {
+    "source_id": "ad_13",
+    "detail": "Creative of ad_13"
+   }
+  ],
+  "rationale": "Fund $62 to ad_13 in Seattle (23 outcomes, 8.0% seven day uninstall rate); $58 to ad_12 in Boston (18 outcomes, 8.33% seven day uninstall rate). ad_12 in Seattle ranks higher on the primary metric but misses the <= 10% limit at 12.07%."
+ }
+}

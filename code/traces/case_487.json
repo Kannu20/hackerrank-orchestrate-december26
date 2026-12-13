@@ -1,0 +1,216 @@
+{
+ "case_id": "case_487",
+ "request": {
+  "case_id": "case_487",
+  "campaign_id": "campaign_01",
+  "question": "Can we commit the last $120 today? The client needs verified eligible kit requests and wants a plan before the booking deadline. Require at least 9 confirmed outcomes before funding an unproven option. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-27",
+  "decision_deadline": "2026-01-30",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_487"
+   },
+   "result": [
+    {
+     "scope_id": "scope_576",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_576",
+    "as_of": "2026-01-27"
+   },
+   "result": [
+    "delivery_1190",
+    "delivery_1191"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_576",
+     "spend": 89.35,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 9.52,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_576",
+     "spend": 89.35,
+     "outcomes": 11,
+     "primary": 8.12,
+     "secondary": 9.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "scope": "scope_576",
+     "usd": 60
+    },
+    {
+     "unallocated": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_487",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "allocation_usd": 60
+   }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.52,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_576"
+    },
+    "spend_usd": 89.35,
+    "qualifying_outcomes": 11,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.12,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_487",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-27."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_576",
+    "detail": "Eligible New York City facebook_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_114",
+    "detail": "ad_05 limit $60 effective 2026-01-26: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_1191",
+    "detail": "ad_05 ran in New York City on 2026-01-16: $89.35 spend, 9,420 impressions, 303 clicks."
+   },
+   {
+    "source_id": "outcome-report_2491",
+    "detail": "New York City ad_01 qualifying outcomes pending; settles 2026-01-31."
+   },
+   {
+    "source_id": "secondary-report_1259",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 10 of 105 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2490",
+    "detail": "New York City ad_05: 11 qualifying outcomes reported 2026-01-19."
+   },
+   {
+    "source_id": "secondary-report_1260",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 8 of 81 over 3 days."
+   }
+  ],
+  "rationale": "Fund $60 to ad_05 in New York City ($8.12 per outcome, 9.88% kit eligibility rejection rate). $60 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

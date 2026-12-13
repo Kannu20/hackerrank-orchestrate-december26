@@ -1,0 +1,280 @@
+{
+ "case_id": "case_408",
+ "request": {
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "question": "Which creative earns the next $145 when the client is optimizing for verified first published working projects and caps the post-publish verification failure rate at 10%? Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_408"
+   },
+   "result": [
+    {
+     "scope_id": "scope_536",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_537",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_536",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_1130",
+    "delivery_1131"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_537",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_1132"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_536",
+     "spend": 518.4,
+     "outcomes": 114,
+     "primary": 4.55,
+     "secondary": 11.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_537",
+     "spend": 648.0,
+     "outcomes": 150,
+     "primary": 4.32,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_536",
+     "spend": 518.4,
+     "outcomes": 84,
+     "primary": 6.17,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_114",
+     "scope": "scope_536",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1307,
+    "output_tokens": 207,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_114",
+      "element": "ad_copy",
+      "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+      "proposed_change": "Keep the winning copy emphasizing the example brief and starter workflow check.",
+      "reason": "Ad_114 successfully meets the post-publish verification failure rate limit of 8.0% while securing verified first published working projects.",
+      "source_id": "ad_114"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $145 to ad_114 in Northeast because it achieves $6.17 per outcome and satisfies the secondary limit with an 8.0% post-publish verification failure rate. Ad_113 is rejected despite its lower cost per outcome of $4.55 because its 11.0% failure rate exceeds the 10% cap."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_408",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 114,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_536"
+    },
+    "spend_usd": 518.4,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_114",
+    "element": "ad_copy",
+    "reference": "Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.",
+    "proposed_change": "Keep the winning copy emphasizing the example brief and starter workflow check.",
+    "reason": "Ad_114 successfully meets the post-publish verification failure rate limit of 8.0% while securing verified first published working projects.",
+    "source_id": "ad_114"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_408",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_536",
+    "detail": "Eligible Northeast linkedin_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "delivery_1131",
+    "detail": "ad_114 ran in Northeast on 2025-09-22: $518.40 spend, 39,911 impressions, 815 clicks."
+   },
+   {
+    "source_id": "outcome-report_2356",
+    "detail": "Northeast ad_113: 114 qualifying outcomes reported 2025-09-26."
+   },
+   {
+    "source_id": "secondary-report_1199",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 66 of 600 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2358",
+    "detail": "Northeast ad_114: 84 qualifying outcomes reported 2025-09-26."
+   },
+   {
+    "source_id": "secondary-report_1200",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 40 of 500 over 3 days."
+   },
+   {
+    "source_id": "ad_114",
+    "detail": "Creative of ad_114"
+   }
+  ],
+  "rationale": "Fund $145 to ad_114 in Northeast because it achieves $6.17 per outcome and satisfies the secondary limit with an 8.0% post-publish verification failure rate. Ad_113 is rejected despite its lower cost per outcome of $4.55 because its 11.0% failure rate exceeds the 10% cap."
+ }
+}

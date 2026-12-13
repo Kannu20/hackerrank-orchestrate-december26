@@ -1,0 +1,284 @@
+{
+ "case_id": "case_518",
+ "request": {
+  "case_id": "case_518",
+  "campaign_id": "campaign_27",
+  "question": "Which Northeast Creme Bar placement offers the larger positive contribution on retained baskets? Finance signed the economics for both options. Use the published offer credit and media cost, and apply the substitution ceiling before ranking. Count one paid and fulfilled order when it still contains an eligible featured Creme Bar after returns and substitutions. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-05-07",
+  "decision_deadline": "2026-05-11",
+  "budget_usd": "160",
+  "objective": "net_value",
+  "success_event": "retained_order_with_featured_creme_bar",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.70",
+  "secondary_metric": "featured_bar_substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_27"
+   },
+   "result": {
+    "found": true,
+    "file": "hersheys"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_518"
+   },
+   "result": [
+    {
+     "scope_id": "scope_594",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_595",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_594",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_1218",
+    "delivery_1219"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_595",
+    "as_of": "2026-05-07"
+   },
+   "result": [
+    "delivery_1220"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_594",
+     "spend": 630.14,
+     "outcomes": 126,
+     "primary": 70.95,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_127",
+     "scope": "scope_595",
+     "spend": 630.14,
+     "outcomes": 231,
+     "primary": null,
+     "secondary": 7.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_128",
+     "scope": "scope_594",
+     "spend": 630.14,
+     "outcomes": 154,
+     "primary": 50.6,
+     "secondary": 7.46,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_127",
+     "scope": "scope_594",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1400,
+    "output_tokens": 220,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_127",
+      "element": "ad_copy",
+      "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+      "proposed_change": "Refine the single-flavor focus to highlight Affogato availability directly in the primary text.",
+      "reason": "Ad_127 delivers a positive net value of $70.95 with a 7.69% substitution rate, outperforming ad_128.",
+      "source_id": "ad_127"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $160 to ad_127 in Northeast because it yields $70.95 net value while maintaining a 7.69% substitution rate below the 10% limit. Ad_128 was rejected because it offers a lower net contribution of $50.60 despite its 7.46% substitution rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_518",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 126,
+    "primary": {
+     "name": "net_value",
+     "value": 70.95,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_128",
+    "scope": {
+     "scope_id": "scope_594"
+    },
+    "spend_usd": 630.14,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "net_value",
+     "value": 50.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "featured_bar_substitution_rate",
+     "value": 7.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_127",
+    "element": "ad_copy",
+    "reference": "Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.",
+    "proposed_change": "Refine the single-flavor focus to highlight Affogato availability directly in the primary text.",
+    "reason": "Ad_127 delivers a positive net value of $70.95 with a 7.69% substitution rate, outperforming ad_128.",
+    "source_id": "ad_127"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_518",
+    "detail": "Budget $160, objective net_value, featured_bar_substitution_rate <= 10%, cutoff 2026-05-07."
+   },
+   {
+    "source_id": "campaign_27",
+    "detail": "Campaign brief hersheys.md"
+   },
+   {
+    "source_id": "scope_594",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "ad-limit_764",
+    "detail": "ad_127 limit $160 effective 2026-05-06: Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualify"
+   },
+   {
+    "source_id": "delivery_1218",
+    "detail": "ad_127 ran in Northeast on 2026-04-26: $630.14 spend, 46,549 impressions, 1641 clicks."
+   },
+   {
+    "source_id": "outcome-report_2551",
+    "detail": "Northeast ad_127: 126 qualifying outcomes reported 2026-05-06."
+   },
+   {
+    "source_id": "secondary-report_1287",
+    "detail": "Northeast ad_127 featured_bar_substitution_rate: 44 of 572 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2550",
+    "detail": "Northeast ad_128: 154 qualifying outcomes reported 2026-05-01."
+   },
+   {
+    "source_id": "secondary-report_1288",
+    "detail": "Northeast ad_128 featured_bar_substitution_rate: 35 of 469 over 3 days."
+   },
+   {
+    "source_id": "ad_127",
+    "detail": "Creative of ad_127"
+   }
+  ],
+  "rationale": "Fund $160 to ad_127 in Northeast because it yields $70.95 net value while maintaining a 7.69% substitution rate below the 10% limit. Ad_128 was rejected because it offers a lower net contribution of $50.60 despite its 7.46% substitution rate."
+ }
+}

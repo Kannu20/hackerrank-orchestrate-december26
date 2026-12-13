@@ -1,0 +1,322 @@
+{
+ "case_id": "case_314",
+ "request": {
+  "case_id": "case_314",
+  "campaign_id": "campaign_30",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for first verified assigned workflows after install? Use delivery_2176 as the reference extract for this review. Count the first assigned workflow after an attributed new install if its output matches the expected result.",
+  "as_of": "2026-11-15",
+  "decision_deadline": "2026-11-18",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "found": true,
+    "file": "github"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_314"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1234",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1235",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1236",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1234",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    "delivery_2176"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1235",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    "delivery_2173",
+    "delivery_2174"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1236",
+    "as_of": "2026-11-15"
+   },
+   "result": [
+    "delivery_2175"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_1234",
+     "spend": 273.92,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_139",
+     "scope": "scope_1235",
+     "spend": 290.04,
+     "outcomes": 64,
+     "primary": 4.53,
+     "secondary": 10.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1235",
+     "spend": 290.04,
+     "outcomes": 48,
+     "primary": 6.04,
+     "secondary": 9.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_140",
+     "scope": "scope_1236",
+     "spend": 341.64,
+     "outcomes": 104,
+     "primary": 3.28,
+     "secondary": 9.17,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_139",
+     "scope": "scope_1235",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1645,
+    "output_tokens": 271,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_139",
+      "element": "ad_copy",
+      "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+      "proposed_change": "Maintain the current release-notes workflow copy which has proven effective for confirmed outcomes.",
+      "reason": "ad_139 achieved a superior cost per outcome of $4.53 compared to ad_140 at $6.04 while meeting the secondary limit.",
+      "source_id": "ad_139"
+     },
+     "proposed_test": null,
+     "rationale": "Delivery_2176 is not a usable benchmark because its scope is not an eligible audience for this request, reports no valid outcomes, and covers a partial window. We fund $130.00 to ad_139 in scope_1235, which achieved $4.53 per outcome with a 10.53% workflow verification failure rate. This outperforms ad_140, which was rejected due to its higher cost of $6.04 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_314",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "spend_usd": 290.04,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.53,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 10.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_140",
+    "scope": {
+     "scope_id": "scope_1235"
+    },
+    "spend_usd": 290.04,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.04,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_139",
+    "element": "ad_copy",
+    "reference": "Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.",
+    "proposed_change": "Maintain the current release-notes workflow copy which has proven effective for confirmed outcomes.",
+    "reason": "ad_139 achieved a superior cost per outcome of $4.53 compared to ad_140 at $6.04 while meeting the secondary limit.",
+    "source_id": "ad_139"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_314",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-15."
+   },
+   {
+    "source_id": "campaign_30",
+    "detail": "Campaign brief github.md"
+   },
+   {
+    "source_id": "scope_1235",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_2173",
+    "detail": "ad_139 ran in Northeast on 2026-11-04: $290.04 spend, 19,036 impressions, 536 clicks."
+   },
+   {
+    "source_id": "outcome-report_4570",
+    "detail": "delivery_2176 landing_engaged_session: 124 (Engaged sessions. The final day is a partial export. Reporting window 2026-10-08 through 2026-10-14.)"
+   },
+   {
+    "source_id": "outcome-report_4571",
+    "detail": "delivery_2176 landing_page_session: 2912 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2176",
+    "detail": "Reference extract: ad_139 (GitHub, campaign) in scope_1234 on 2026-10-14, 22,828 impressions, 752 clicks, $273.92 spend."
+   },
+   {
+    "source_id": "outcome-report_4564",
+    "detail": "Northeast ad_139: 64 qualifying outcomes reported 2026-11-08."
+   },
+   {
+    "source_id": "secondary-report_2212",
+    "detail": "Northeast ad_139 workflow_verification_failure_rate: 16 of 152 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4566",
+    "detail": "Northeast ad_140: 48 qualifying outcomes reported 2026-11-08."
+   },
+   {
+    "source_id": "secondary-report_2213",
+    "detail": "Northeast ad_140 workflow_verification_failure_rate: 21 of 224 over 3 days."
+   },
+   {
+    "source_id": "ad_139",
+    "detail": "Creative of ad_139"
+   }
+  ],
+  "rationale": "delivery_2176 is not a usable benchmark: its scope scope_1234 (Maintainers trying the assigned workflow in a practice organization) is not an eligible audience for this request; it reports no first_verified_assigned_workflow_after_install outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. Delivery_2176 is not a usable benchmark because its scope is not an eligible audience for this request, reports no valid outcomes, and covers a partial window. We fund $130.00 to ad_139 in scope_1235, which achieved $4.53 per outcome with a 10.53% workflow verification failure rate. This outperforms ad_140, which was rejected due to its higher cost of $6.04 per outcome."
+ }
+}

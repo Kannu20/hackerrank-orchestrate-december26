@@ -1,0 +1,242 @@
+{
+ "case_id": "case_380",
+ "request": {
+  "case_id": "case_380",
+  "campaign_id": "campaign_04",
+  "question": "One London Secret Santa cut brings in more confirmed gifts, but the retailer contract protects traffic from approved posters. Use the current source audit and pick the lowest-cost eligible cut, or leave the budget open if neither qualifies. Count an eligible gift claim once it is confirmed for dispatch. The audited rate must be at least 85%. Divide audited QR sessions initiated at signed Greater London campaign posters by all audited QR sessions attributed to the ad, including sessions that never submitted a claim.",
+  "as_of": "2026-12-11",
+  "decision_deadline": "2026-12-13",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_gift_claim",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "approved_poster_share_of_qr_entries",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": "85"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_04"
+   },
+   "result": {
+    "found": true,
+    "file": "cadbury"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_380"
+   },
+   "result": [
+    {
+     "scope_id": "scope_521",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_522",
+     "region": "Dublin",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_521",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    "delivery_1107",
+    "delivery_1108"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_522",
+    "as_of": "2026-12-11"
+   },
+   "result": [
+    "delivery_1109"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_521",
+     "spend": 538.79,
+     "outcomes": 56,
+     "primary": 9.62,
+     "secondary": 88.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_21",
+     "scope": "scope_522",
+     "spend": 538.79,
+     "outcomes": 161,
+     "primary": 3.35,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_23",
+     "scope": "scope_521",
+     "spend": 538.79,
+     "outcomes": 84,
+     "primary": 6.41,
+     "secondary": 81.67,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_21",
+     "scope": "scope_521",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_380",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_21",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 88.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_23",
+    "scope": {
+     "scope_id": "scope_521"
+    },
+    "spend_usd": 538.79,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.41,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "approved_poster_share_of_qr_entries",
+     "value": 81.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 85.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_380",
+    "detail": "Budget $135, objective cost_per_outcome, approved_poster_share_of_qr_entries >= 85%, cutoff 2026-12-11."
+   },
+   {
+    "source_id": "campaign_04",
+    "detail": "Campaign brief cadbury.md"
+   },
+   {
+    "source_id": "scope_521",
+    "detail": "Eligible Greater London youtube_in_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_1107",
+    "detail": "ad_21 ran in Greater London on 2026-11-25: $538.79 spend, 52,718 impressions, 1710 clicks."
+   },
+   {
+    "source_id": "outcome-report_2306",
+    "detail": "Greater London ad_21: 56 qualifying outcomes reported 2026-12-05."
+   },
+   {
+    "source_id": "secondary-report_2513",
+    "detail": "Greater London ad_21 approved_poster_share_of_qr_entries: 106 of 120 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2305",
+    "detail": "Greater London ad_23: 84 qualifying outcomes reported 2026-11-28."
+   },
+   {
+    "source_id": "secondary-report_2514",
+    "detail": "Greater London ad_23 approved_poster_share_of_qr_entries: 98 of 120 over 7 days."
+   }
+  ],
+  "rationale": "Fund $135 to ad_21 in Greater London ($9.62 per outcome, 88.33% approved poster share of qr entries). ad_23 in Greater London ranks higher on the primary metric but misses the >= 85% limit at 81.67%."
+ }
+}

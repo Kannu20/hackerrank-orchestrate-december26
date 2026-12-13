@@ -1,0 +1,295 @@
+{
+ "case_id": "case_299",
+ "request": {
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "question": "Which creative earns the next $125 when the client is optimizing for first submitted reviews of passing agent changes and caps the first exercise test failure rate at 12%? Credit one review per eligible developer once the assigned change passes the tests and they submit the review.",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "budget_usd": "125",
+  "objective": "cost_per_outcome",
+  "success_event": "first_submitted_review_of_passing_agent_change",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_exercise_test_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_29"
+   },
+   "result": {
+    "found": true,
+    "file": "cursor"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_299"
+   },
+   "result": [
+    {
+     "scope_id": "scope_478",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_479",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_478",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1042",
+    "delivery_1043"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_479",
+    "as_of": "2026-10-10"
+   },
+   "result": [
+    "delivery_1044"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_478",
+     "spend": 688.24,
+     "outcomes": 154,
+     "primary": 4.47,
+     "secondary": 12.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_135",
+     "scope": "scope_479",
+     "spend": 860.3,
+     "outcomes": 196,
+     "primary": 4.39,
+     "secondary": 11.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_136",
+     "scope": "scope_478",
+     "spend": 688.24,
+     "outcomes": 119,
+     "primary": 5.78,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_135",
+     "scope": "scope_478",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1290,
+    "output_tokens": 295,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_135",
+      "element": "ad_copy",
+      "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+      "proposed_change": "Maintain the current copy focused on reviewing demos over diffs.",
+      "reason": "ad_135 achieves a lower cost per outcome of $4.47 compared to ad_136 at $5.78, while meeting the secondary failure rate limit.",
+      "source_id": "ad_135"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_135",
+       "ad_136"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_id",
+       "channel",
+       "audience",
+       "budget"
+      ],
+      "decision_rule": "Select the ad with primary <= 5.78 and secondary <= 12.0"
+     },
+     "rationale": "Fund $125 to ad_135 in the Northeast scope because it delivers a lower cost per outcome at $4.47 with a 12.0% first exercise test failure rate. The main alternative, ad_136, was rejected due to a higher cost per outcome of $5.78 despite meeting the 12% secondary failure rate limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_299",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 154,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.47,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 12.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_136",
+    "scope": {
+     "scope_id": "scope_478"
+    },
+    "spend_usd": 688.24,
+    "qualifying_outcomes": 119,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_exercise_test_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_135",
+    "element": "ad_copy",
+    "reference": "Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.",
+    "proposed_change": "Maintain the current copy focused on reviewing demos over diffs.",
+    "reason": "ad_135 achieves a lower cost per outcome of $4.47 compared to ad_136 at $5.78, while meeting the secondary failure rate limit.",
+    "source_id": "ad_135"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_299",
+    "detail": "Budget $125, objective cost_per_outcome, first_exercise_test_failure_rate <= 12%, cutoff 2026-10-10."
+   },
+   {
+    "source_id": "campaign_29",
+    "detail": "Campaign brief cursor.md"
+   },
+   {
+    "source_id": "scope_478",
+    "detail": "Eligible Northeast linkedin_feed Linux placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1042",
+    "detail": "ad_135 ran in Northeast on 2026-09-23: $688.24 spend, 37,817 impressions, 1036 clicks."
+   },
+   {
+    "source_id": "outcome-report_2155",
+    "detail": "Northeast ad_135: 154 qualifying outcomes reported 2026-09-27."
+   },
+   {
+    "source_id": "secondary-report_1111",
+    "detail": "Northeast ad_135 first_exercise_test_failure_rate: 54 of 450 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2157",
+    "detail": "Northeast ad_136: 119 qualifying outcomes reported 2026-09-27."
+   },
+   {
+    "source_id": "secondary-report_1112",
+    "detail": "Northeast ad_136 first_exercise_test_failure_rate: 49 of 490 over 3 days."
+   },
+   {
+    "source_id": "ad_135",
+    "detail": "Creative of ad_135"
+   }
+  ],
+  "rationale": "Fund $125 to ad_135 in the Northeast scope because it delivers a lower cost per outcome at $4.47 with a 12.0% first exercise test failure rate. The main alternative, ad_136, was rejected due to a higher cost per outcome of $5.78 despite meeting the 12% secondary failure rate limit."
+ }
+}

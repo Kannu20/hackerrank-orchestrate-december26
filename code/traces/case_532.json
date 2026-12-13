@@ -1,0 +1,212 @@
+{
+ "case_id": "case_532",
+ "request": {
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "question": "We can run one more $125 block for Target. This request is to maximize the contribution from retained eligible units while preserving our service limit. Which product should lead? Calculate value using the signed contribution per qualifying unit for each product. The signed contribution terms published and effective on 2026-12-15 are $18 per qualifying unit for ad_09 and $25 for ad_11. These amounts already reflect returns and offer credits. Count individual featured Apple units that were paid for and fulfilled, with canceled or returned units deducted.",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "net_fulfilled_featured_apple_unit",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_fulfillment_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "6"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_02"
+   },
+   "result": {
+    "found": true,
+    "file": "target"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_532"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1441",
+     "region": "Twin Cities",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1441",
+    "as_of": "2026-12-16"
+   },
+   "result": [
+    "delivery_2449",
+    "delivery_2450"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_09",
+     "scope": "scope_1441",
+     "spend": 1261.56,
+     "outcomes": 240,
+     "primary": 3058.44,
+     "secondary": 3.61,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_11",
+     "scope": "scope_1441",
+     "spend": 1261.56,
+     "outcomes": 192,
+     "primary": 3538.44,
+     "secondary": 3.85,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_11",
+     "scope": "scope_1441",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_532",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_09",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 240,
+    "primary": {
+     "name": "net_value",
+     "value": 3058.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_11",
+    "scope": {
+     "scope_id": "scope_1441"
+    },
+    "spend_usd": 1261.56,
+    "qualifying_outcomes": 192,
+    "primary": {
+     "name": "net_value",
+     "value": 3538.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_fulfillment_rate",
+     "value": 3.85,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 6.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_532",
+    "detail": "Budget $125, objective net_value, late_gift_fulfillment_rate <= 6%, cutoff 2026-12-16."
+   },
+   {
+    "source_id": "campaign_02",
+    "detail": "Campaign brief target.md"
+   },
+   {
+    "source_id": "scope_1441",
+    "detail": "Eligible Twin Cities instagram_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_2450",
+    "detail": "ad_11 ran in Twin Cities on 2026-12-01: $1,261.56 spend, 65,364 impressions, 1934 clicks."
+   },
+   {
+    "source_id": "outcome-report_5134",
+    "detail": "Twin Cities ad_09: 240 qualifying outcomes reported 2026-12-06."
+   },
+   {
+    "source_id": "secondary-report_2460",
+    "detail": "Twin Cities ad_09 late_gift_fulfillment_rate: 33 of 913 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5136",
+    "detail": "Twin Cities ad_11: 192 qualifying outcomes reported 2026-12-06."
+   },
+   {
+    "source_id": "secondary-report_2461",
+    "detail": "Twin Cities ad_11 late_gift_fulfillment_rate: 24 of 624 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_11 in Twin Cities ($3,538.44 net, 3.85% late gift fulfillment rate)."
+ }
+}

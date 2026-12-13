@@ -1,0 +1,242 @@
+{
+ "case_id": "case_199",
+ "request": {
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "question": "The client asks why playset carts and orders placed and the final result disagree. Where should the next $125 go? Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_199"
+   },
+   "result": [
+    {
+     "scope_id": "scope_419",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_420",
+     "region": "Toronto",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_419",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_952",
+    "delivery_953"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_420",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_954"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_419",
+     "spend": 909.5,
+     "outcomes": 160,
+     "primary": 3250.5,
+     "secondary": 5.34,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_420",
+     "spend": 909.5,
+     "outcomes": 310,
+     "primary": 7150.5,
+     "secondary": 5.49,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_419",
+     "spend": 909.5,
+     "outcomes": 200,
+     "primary": 4290.5,
+     "secondary": 5.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "scope": "scope_419",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_199",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 160,
+    "primary": {
+     "name": "net_value",
+     "value": 3250.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.34,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_419"
+    },
+    "spend_usd": 909.5,
+    "qualifying_outcomes": 200,
+    "primary": {
+     "name": "net_value",
+     "value": 4290.5,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_199",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_419",
+    "detail": "Eligible Northeast instagram_feed iOS placement; cap $125."
+   },
+   {
+    "source_id": "delivery_953",
+    "detail": "ad_51 ran in Northeast on 2026-12-05: $909.50 spend, 75,221 impressions, 2032 clicks."
+   },
+   {
+    "source_id": "outcome-report_1948",
+    "detail": "Northeast ad_50: 160 qualifying outcomes reported 2026-12-15."
+   },
+   {
+    "source_id": "secondary-report_1021",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 42 of 786 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1947",
+    "detail": "Northeast ad_51: 200 qualifying outcomes reported 2026-12-12."
+   },
+   {
+    "source_id": "secondary-report_1022",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 36 of 675 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_51 in Northeast ($4,290.50 net, 5.33% late gift delivery rate)."
+ }
+}

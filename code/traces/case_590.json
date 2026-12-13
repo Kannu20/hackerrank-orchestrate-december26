@@ -1,0 +1,280 @@
+{
+ "case_id": "case_590",
+ "request": {
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "question": "Which creative earns the next $120 when the client is optimizing for verified first sandbox campaigns published and caps the first sandbox publish failure rate at 10%? Count each eligible organization once when its first campaign is verified as published in the sandbox.",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_sandbox_campaign_published",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_sandbox_publish_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_28"
+   },
+   "result": {
+    "found": true,
+    "file": "linkedin"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_590"
+   },
+   "result": [
+    {
+     "scope_id": "scope_640",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_641",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_640",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    "delivery_1290",
+    "delivery_1291"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_641",
+    "as_of": "2026-08-29"
+   },
+   "result": [
+    "delivery_1292"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_640",
+     "spend": 397.12,
+     "outcomes": 80,
+     "primary": 4.96,
+     "secondary": 10.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_131",
+     "scope": "scope_641",
+     "spend": 496.4,
+     "outcomes": 104,
+     "primary": 4.77,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_132",
+     "scope": "scope_640",
+     "spend": 397.12,
+     "outcomes": 60,
+     "primary": 6.62,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_131",
+     "scope": "scope_640",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1258,
+    "output_tokens": 212,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_131",
+      "element": "ad_copy",
+      "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+      "proposed_change": "Keep current copy emphasizing the sandbox exercise for first campaign publication.",
+      "reason": "ad_131 achieves a lower cost per verified first sandbox campaign published ($4.96) compared to ad_132 ($6.62) while satisfying the failure rate limit.",
+      "source_id": "ad_131"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $120 to ad_131 in Texas because it secures outcomes at $4.96 per verified first sandbox campaign published with a 10.0% failure rate, which meets the secondary limit of <= 10%. The main rejected option, ad_132, has a higher cost of $6.62 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_590",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.96,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 10.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_132",
+    "scope": {
+     "scope_id": "scope_640"
+    },
+    "spend_usd": 397.12,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_sandbox_publish_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_131",
+    "element": "ad_copy",
+    "reference": "New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.",
+    "proposed_change": "Keep current copy emphasizing the sandbox exercise for first campaign publication.",
+    "reason": "ad_131 achieves a lower cost per verified first sandbox campaign published ($4.96) compared to ad_132 ($6.62) while satisfying the failure rate limit.",
+    "source_id": "ad_131"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_590",
+    "detail": "Budget $120, objective cost_per_outcome, first_sandbox_publish_failure_rate <= 10%, cutoff 2026-08-29."
+   },
+   {
+    "source_id": "campaign_28",
+    "detail": "Campaign brief linkedin.md"
+   },
+   {
+    "source_id": "scope_640",
+    "detail": "Eligible Texas linkedin_feed Windows placement; cap $120."
+   },
+   {
+    "source_id": "delivery_1290",
+    "detail": "ad_131 ran in Texas on 2026-08-16: $397.12 spend, 22,575 impressions, 457 clicks."
+   },
+   {
+    "source_id": "outcome-report_2712",
+    "detail": "Texas ad_131: 80 qualifying outcomes reported 2026-08-20."
+   },
+   {
+    "source_id": "secondary-report_1359",
+    "detail": "Texas ad_131 first_sandbox_publish_failure_rate: 21 of 210 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2714",
+    "detail": "Texas ad_132: 60 qualifying outcomes reported 2026-08-20."
+   },
+   {
+    "source_id": "secondary-report_1360",
+    "detail": "Texas ad_132 first_sandbox_publish_failure_rate: 32 of 400 over 3 days."
+   },
+   {
+    "source_id": "ad_131",
+    "detail": "Creative of ad_131"
+   }
+  ],
+  "rationale": "Fund $120 to ad_131 in Texas because it secures outcomes at $4.96 per verified first sandbox campaign published with a 10.0% failure rate, which meets the secondary limit of <= 10%. The main rejected option, ad_132, has a higher cost of $6.62 per outcome."
+ }
+}

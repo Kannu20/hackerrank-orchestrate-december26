@@ -1,0 +1,243 @@
+{
+ "case_id": "case_400",
+ "request": {
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "question": "Which additional spend can we actually use for unique confirmed AI factory guide downloads before the next operating cutoff? Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_400"
+   },
+   "result": [
+    {
+     "scope_id": "scope_902",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_903",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 95.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_902",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    "delivery_1698"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_903",
+    "as_of": "2026-08-20"
+   },
+   "result": [
+    "delivery_1699"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_902",
+     "spend": 631.86,
+     "outcomes": 108,
+     "primary": 5.85,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_903",
+     "spend": 631.86,
+     "outcomes": 72,
+     "primary": 8.78,
+     "secondary": 5.73,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_902",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_400",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_902"
+    },
+    "spend_usd": 631.86,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.85,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_903"
+    },
+    "spend_usd": 631.86,
+    "qualifying_outcomes": 72,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.78,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_400",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-20."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_902",
+    "detail": "Eligible Northeast linkedin_feed iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_903",
+    "detail": "Eligible West Coast linkedin_feed Android placement; cap $95."
+   },
+   {
+    "source_id": "ad-limit_324",
+    "detail": "ad_46 limit $120 effective 2026-08-14: Provisional allocation before review of verified response capacity for the assigned guide."
+   },
+   {
+    "source_id": "ad-limit_325",
+    "detail": "ad_46 limit $120 effective 2026-08-19: Updated operations approval for verified response capacity for the assigned guide. Availab"
+   },
+   {
+    "source_id": "ad-limit_326",
+    "detail": "ad_46 limit $120 effective 2026-08-24: Next release for verified response capacity for the assigned guide."
+   },
+   {
+    "source_id": "delivery_1698",
+    "detail": "ad_46 ran in Northeast on 2025-12-06: $631.86 spend, 44,384 impressions, 1184 clicks."
+   },
+   {
+    "source_id": "outcome-report_3569",
+    "detail": "Northeast ad_46: 108 qualifying outcomes reported 2025-12-09."
+   },
+   {
+    "source_id": "secondary-report_1767",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 24 of 432 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3571",
+    "detail": "West Coast ad_47: 72 qualifying outcomes reported 2025-12-09."
+   },
+   {
+    "source_id": "secondary-report_1768",
+    "detail": "West Coast ad_47 failed_guide_delivery_rate: 33 of 576 over 3 days."
+   }
+  ],
+  "rationale": "Fund $120 to ad_46 in Northeast ($5.85 per outcome, 5.56% failed guide delivery rate)."
+ }
+}

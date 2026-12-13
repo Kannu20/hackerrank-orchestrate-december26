@@ -1,0 +1,339 @@
+{
+ "case_id": "case_416",
+ "request": {
+  "case_id": "case_416",
+  "campaign_id": "campaign_23",
+  "question": "The client has $140 left. How many dollars can go into next week’s budget to support first completed assigned test-mode checkouts, and how would you test the second variant later? The shared cap covers ad_107 and ad_108 together. The shared cap published and effective on 2026-10-14 was $148. The shared cap published and effective on 2026-10-20 is $125. The draft creative question is ‘should test mode be shown before the first payment interaction?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Credit the merchant’s first completed checkout on the assigned Payment Link in test mode.",
+  "as_of": "2026-10-21",
+  "decision_deadline": "2026-10-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_assigned_test_mode_checkout",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "live_mode_misrouting_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "2"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_23"
+   },
+   "result": {
+    "found": true,
+    "file": "stripe"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_416"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1429",
+     "region": "US Eastern",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1430",
+     "region": "US Pacific",
+     "eligible": 1,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1429",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    "delivery_2436"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1430",
+    "as_of": "2026-10-21"
+   },
+   "result": [
+    "delivery_2437"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_1429",
+     "spend": 361.72,
+     "outcomes": 100,
+     "primary": 3.62,
+     "secondary": 0.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 80.0
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_1430",
+     "spend": 361.72,
+     "outcomes": 76,
+     "primary": 4.76,
+     "secondary": 0.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_107",
+     "scope": "scope_1429",
+     "usd": 80
+    },
+    {
+     "ad": "ad_108",
+     "scope": "scope_1430",
+     "usd": 45
+    },
+    {
+     "unallocated": 15.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1684,
+    "output_tokens": 305,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_107",
+      "element": "primary copy",
+      "reference": "Try the Payment Link workflow in test mode",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_107"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_107 primary copy",
+       "ad_107 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "US Eastern audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if cost per outcome is lower and live_mode_misrouting_rate <= 2%"
+     },
+     "rationale": "Out of your $140 total budget, $80 is allocated to ad_107 in US Eastern delivering a cost of $3.62 per outcome with a 0.0% live mode misrouting rate, and $45 goes to ad_108 in US Pacific at $4.76 per outcome with a 0.0% live mode misrouting rate. The remaining $15 stays unallocated since no further eligible, limit-passing room exists. The proposed test isolates primary copy for ad_107 while holding the audience and delivery parameters fixed."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_416",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1429"
+    },
+    "allocation_usd": 80
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1430"
+    },
+    "allocation_usd": 45
+   }
+  ],
+  "unallocated_budget_usd": 15.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "scope": {
+     "scope_id": "scope_1429"
+    },
+    "spend_usd": 361.72,
+    "qualifying_outcomes": 100,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_108",
+    "scope": {
+     "scope_id": "scope_1430"
+    },
+    "spend_usd": 361.72,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.76,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "live_mode_misrouting_rate",
+     "value": 0.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 2.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_107",
+    "element": "primary copy",
+    "reference": "Try the Payment Link workflow in test mode",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_107"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_107 primary copy",
+     "ad_107 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "US Eastern audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if cost per outcome is lower and live_mode_misrouting_rate <= 2%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_416",
+    "detail": "Budget $140, objective cost_per_outcome, live_mode_misrouting_rate <= 2%, cutoff 2026-10-21."
+   },
+   {
+    "source_id": "campaign_23",
+    "detail": "Campaign brief stripe.md"
+   },
+   {
+    "source_id": "scope_1429",
+    "detail": "Eligible US Eastern facebook_feed Windows placement; cap none."
+   },
+   {
+    "source_id": "scope_1430",
+    "detail": "Eligible US Pacific facebook_feed Windows placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_581",
+    "detail": "ad_107 limit $92 effective 2026-10-14: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_582",
+    "detail": "ad_107 limit $80 effective 2026-10-20: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_584",
+    "detail": "ad_107 limit $140 effective 2026-10-25: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2436",
+    "detail": "ad_107 ran in US Eastern on 2026-07-10: $361.72 spend, 38,445 impressions, 1192 clicks."
+   },
+   {
+    "source_id": "ad-limit_583",
+    "detail": "ad_108 limit $60 effective 2026-10-20: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2437",
+    "detail": "ad_108 ran in US Pacific on 2026-07-10: $361.72 spend, 29,577 impressions, 1208 clicks."
+   },
+   {
+    "source_id": "outcome-report_5108",
+    "detail": "US Eastern ad_107: 100 qualifying outcomes reported 2026-07-13."
+   },
+   {
+    "source_id": "secondary-report_2447",
+    "detail": "US Eastern ad_107 live_mode_misrouting_rate: 0 of 497 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5110",
+    "detail": "US Pacific ad_108: 76 qualifying outcomes reported 2026-07-13."
+   },
+   {
+    "source_id": "secondary-report_2448",
+    "detail": "US Pacific ad_108 live_mode_misrouting_rate: 0 of 416 over 3 days."
+   },
+   {
+    "source_id": "ad_107",
+    "detail": "Creative for ad_107: media/stripe/share-a-payment-link-1683921193299585.mp4; CTA 'Sign Up'."
+   }
+  ],
+  "rationale": "Out of your $140 total budget, $80 is allocated to ad_107 in US Eastern delivering a cost of $3.62 per outcome with a 0.0% live mode misrouting rate, and $45 goes to ad_108 in US Pacific at $4.76 per outcome with a 0.0% live mode misrouting rate. The remaining $15 stays unallocated since no further eligible, limit-passing room exists. The proposed test isolates primary copy for ad_107 while holding the audience and delivery parameters fixed."
+ }
+}

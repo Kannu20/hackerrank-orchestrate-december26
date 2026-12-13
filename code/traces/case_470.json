@@ -1,0 +1,225 @@
+{
+ "case_id": "case_470",
+ "request": {
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "question": "The Los Angeles CHAGEE pickup campaign has been asked to pay back its own media cost. Compare the signed whole-order contribution for each approved booking and say whether either is worth reserving. Credit one paid and fulfilled featured tiramisu drink order per order ID. The reservations are full-budget alternatives. Use at most one and leave the budget unallocated if neither offers positive net value. For each, project whole qualifying outcomes by multiplying its reservation price by historical outcomes per historical ad dollar and rounding down. Use the signed contribution per qualifying order before incentives, subtract the per-order incentive in this request, then subtract the reservation price from total contribution. Use the settled historical secondary rate to check eligibility.",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "budget_usd": "135",
+  "objective": "net_value",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "0.60",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_470"
+   },
+   "result": [
+    {
+     "scope_id": "scope_564",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_565",
+     "region": "Ho Chi Minh City",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_564",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    "delivery_1172",
+    "delivery_1173"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_565",
+    "as_of": "2026-07-24"
+   },
+   "result": [
+    "delivery_1174"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_564",
+     "spend": 988.47,
+     "outcomes": 144,
+     "primary": -35.25,
+     "secondary": 6.19,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_564",
+     "spend": 988.47,
+     "outcomes": 108,
+     "primary": -44.0,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_565",
+     "spend": 988.47,
+     "outcomes": 243,
+     "primary": null,
+     "secondary": 5.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "unallocated": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_470",
+  "allocations_json": [],
+  "unallocated_budget_usd": 135.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_101",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 144,
+    "primary": {
+     "name": "net_value",
+     "value": -35.25,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.19,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_564"
+    },
+    "spend_usd": 988.47,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "net_value",
+     "value": -44.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_470",
+    "detail": "Budget $135, objective net_value, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_564",
+    "detail": "Eligible Los Angeles instagram_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "outcome-report_2451",
+    "detail": "Los Angeles ad_101: 144 qualifying outcomes reported 2026-07-11."
+   },
+   {
+    "source_id": "secondary-report_1242",
+    "detail": "Los Angeles ad_101 paid_pickup_cancellation_rate: 54 of 873 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2452",
+    "detail": "Los Angeles ad_102: 108 qualifying outcomes reported 2026-07-18."
+   },
+   {
+    "source_id": "secondary-report_1241",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 35 of 595 over 3 days."
+   }
+  ],
+  "rationale": "No eligible ad has settled results that clear the secondary limit, so nothing is booked. ad_101 in Los Angeles ranks higher on the primary metric but is not fundable. $135 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

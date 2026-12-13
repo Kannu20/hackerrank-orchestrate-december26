@@ -1,0 +1,382 @@
+{
+ "case_id": "case_85",
+ "request": {
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "question": "Review the A/B report for fulfilled first app orders. Can the team apply the proposed creative edit in Colorado before the next flight? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_85"
+   },
+   "result": [
+    {
+     "scope_id": "scope_213",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_214",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_213",
+    "as_of": "2026-10-17"
+   },
+   "result": [
+    "delivery_654",
+    "delivery_655"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_214",
+    "as_of": "2026-10-17"
+   },
+   "result": [
+    "delivery_656"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_174",
+     "scope": "scope_213",
+     "spend": 476.84,
+     "outcomes": 147,
+     "primary": 3.24,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "pending"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_97",
+     "scope": "scope_213",
+     "spend": 476.84,
+     "outcomes": 84,
+     "primary": 5.68,
+     "secondary": 9.47,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_214",
+     "spend": 405.37,
+     "outcomes": 182,
+     "primary": 2.23,
+     "secondary": 8.85,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_213",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_85"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1736,
+    "output_tokens": 265,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_97",
+      "element": "image",
+      "reference": "media/puma/app-early-access-1829335934289583.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_97"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_97 image",
+       "ad_97 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Colorado audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if cost_per_outcome decreases and seven_day_uninstall_rate <= 10%"
+     },
+     "rationale": "Fund $130 to ad_97 in Colorado because it achieved $5.68 per outcome with a confirmed 9.47% seven-day uninstall rate. The team cannot apply the proposed creative edit yet because ad_174's secondary metric is still pending, so pending results cannot justify today's spend."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_85",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_174",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 147,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.24,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": null,
+     "unit": "percent",
+     "status": "pending",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": null
+    }
+   },
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_213"
+    },
+    "spend_usd": 476.84,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 9.47,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "element": "image",
+    "reference": "media/puma/app-early-access-1829335934289583.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_97"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_85",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_97"
+      ],
+      "delivery_ids": [
+       "delivery_654"
+      ],
+      "spend_usd": 476.84,
+      "qualifying_outcomes": 84,
+      "cost_per_outcome_usd": 5.68,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.47,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_174"
+      ],
+      "delivery_ids": [
+       "delivery_655"
+      ],
+      "spend_usd": 476.84,
+      "qualifying_outcomes": 147,
+      "cost_per_outcome_usd": 3.24,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": null,
+      "secondary_status": "pending",
+      "meets_limit": null
+     }
+    ],
+    "finding": "arm_01 (ad_97) spent $476.84 for 84 qualifying outcomes ($5.68 each); seven_day_uninstall_rate 9.47% meets the <= 10% limit. arm_02 (ad_174) spent $476.84 for 147 qualifying outcomes ($3.24 each); seven_day_uninstall_rate is pending. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_97 image",
+     "ad_97 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Colorado audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if cost_per_outcome decreases and seven_day_uninstall_rate <= 10%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_85",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-17."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_213",
+    "detail": "Eligible Colorado instagram_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "delivery_654",
+    "detail": "ad_97 ran in Colorado on 2026-10-02: $476.84 spend, 36,804 impressions, 2520 clicks."
+   },
+   {
+    "source_id": "outcome-report_1366",
+    "detail": "Colorado ad_174: 147 qualifying outcomes reported 2026-10-10."
+   },
+   {
+    "source_id": "secondary-report_749",
+    "detail": "Colorado ad_174 seven_day_uninstall_rate pending; expected 2026-10-22."
+   },
+   {
+    "source_id": "outcome-report_1364",
+    "detail": "Colorado ad_97: 84 qualifying outcomes reported 2026-10-10."
+   },
+   {
+    "source_id": "secondary-report_748",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 63 of 665 over 7 days."
+   },
+   {
+    "source_id": "ab-test_85",
+    "detail": "Completed comparison reported 2026-10-15: Added an opening line to the existing ad copy."
+   },
+   {
+    "source_id": "ad_97",
+    "detail": "Creative for ad_97: media/puma/app-early-access-1829335934289583.jpg; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Fund $130 to ad_97 in Colorado because it achieved $5.68 per outcome with a confirmed 9.47% seven-day uninstall rate. The team cannot apply the proposed creative edit yet because ad_174's secondary metric is still pending, so pending results cannot justify today's spend."
+ }
+}

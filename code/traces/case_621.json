@@ -1,0 +1,212 @@
+{
+ "case_id": "case_621",
+ "request": {
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "question": "Can we commit the last $120 today? The client needs first paid delivered eligible app orders and wants a plan before the booking deadline. Require at least 11 confirmed outcomes before funding an unproven option. A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_621"
+   },
+   "result": [
+    {
+     "scope_id": "scope_648",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_648",
+    "as_of": "2026-11-17"
+   },
+   "result": [
+    "delivery_1302",
+    "delivery_1303"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_648",
+     "spend": 98.05,
+     "outcomes": 22,
+     "primary": 4.46,
+     "secondary": 7.08,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_648",
+     "spend": 98.05,
+     "outcomes": 13,
+     "primary": 7.54,
+     "secondary": 8.22,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_648",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_621",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 22,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.46,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 7.08,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_648"
+    },
+    "spend_usd": 98.05,
+    "qualifying_outcomes": 13,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.54,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.22,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_621",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-17."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_648",
+    "detail": "Eligible Hyderabad facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_1302",
+    "detail": "ad_85 ran in Hyderabad on 2026-11-06: $98.05 spend, 22,198 impressions, 685 clicks."
+   },
+   {
+    "source_id": "outcome-report_2743",
+    "detail": "Hyderabad ad_85: 22 qualifying outcomes reported 2026-11-16."
+   },
+   {
+    "source_id": "secondary-report_1371",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 8 of 113 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2741",
+    "detail": "Hyderabad ad_86: 13 qualifying outcomes reported 2026-11-11."
+   },
+   {
+    "source_id": "secondary-report_1372",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 6 of 73 over 3 days."
+   }
+  ],
+  "rationale": "Fund $120 to ad_85 in Hyderabad ($4.46 per outcome, 7.08% first order delivery failure rate)."
+ }
+}

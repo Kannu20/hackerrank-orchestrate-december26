@@ -1,0 +1,381 @@
+{
+ "case_id": "case_474",
+ "request": {
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "question": "Review the A/B report for net contribution from retained Coastal Collection orders. Can the team apply the proposed creative edit in New York before the next flight? Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_474"
+   },
+   "result": [
+    {
+     "scope_id": "scope_231",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_232",
+     "region": "Massachusetts",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_231",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    "delivery_681",
+    "delivery_682"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_232",
+    "as_of": "2026-06-20"
+   },
+   "result": [
+    "delivery_683"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_231",
+     "spend": 642.32,
+     "outcomes": 104,
+     "primary": 3725.68,
+     "secondary": 6.61,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_232",
+     "spend": 546.0,
+     "outcomes": 216,
+     "primary": 8526.0,
+     "secondary": 7.23,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_182",
+     "scope": "scope_231",
+     "spend": 642.32,
+     "outcomes": 176,
+     "primary": 6749.68,
+     "secondary": 7.53,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_182",
+     "scope": "scope_231",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_474"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1757,
+    "output_tokens": 303,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_182",
+      "element": "image",
+      "reference": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_182"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_182 image",
+       "ad_182 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "New York audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version raises net contribution per dollar and coastal collection return rate stays at or below 8% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $155 to ad_182 in New York, which generated $6,749.68 in net contribution with a 7.53% coastal collection return rate. The alternative ad_123 generated $3,725.68 in net contribution with a 6.61% return rate, making ad_182 the superior choice for net value."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_474",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 104,
+    "primary": {
+     "name": "net_value",
+     "value": 3725.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 6.61,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_182",
+    "scope": {
+     "scope_id": "scope_231"
+    },
+    "spend_usd": 642.32,
+    "qualifying_outcomes": 176,
+    "primary": {
+     "name": "net_value",
+     "value": 6749.68,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 7.53,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_182",
+    "element": "image",
+    "reference": "media/bose/coastal-sport-open-earbuds-2400310990780695.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_182"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_474",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” The button reads “Shop Now”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_123"
+      ],
+      "delivery_ids": [
+       "delivery_681"
+      ],
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 104,
+      "cost_per_outcome_usd": 6.18,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.61,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_182"
+      ],
+      "delivery_ids": [
+       "delivery_682"
+      ],
+      "spend_usd": 642.32,
+      "qualifying_outcomes": 176,
+      "cost_per_outcome_usd": 3.65,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.53,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_123) spent $642.32 for 104 qualifying outcomes ($6.18 each); coastal_collection_return_rate 6.61% meets the <= 8% limit. arm_02 (ad_182) spent $642.32 for 176 qualifying outcomes ($3.65 each); coastal_collection_return_rate 7.53% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_182 image",
+     "ad_182 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "New York audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version raises net contribution per dollar and coastal collection return rate stays at or below 8% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_474",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-20."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_231",
+    "detail": "Eligible New York instagram_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_682",
+    "detail": "ad_182 ran in New York on 2026-06-03: $642.32 spend, 42,176 impressions, 2035 clicks."
+   },
+   {
+    "source_id": "outcome-report_1418",
+    "detail": "New York ad_123: 104 qualifying outcomes reported 2026-06-11."
+   },
+   {
+    "source_id": "secondary-report_777",
+    "detail": "New York ad_123 coastal_collection_return_rate: 40 of 605 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1420",
+    "detail": "New York ad_182: 176 qualifying outcomes reported 2026-06-11."
+   },
+   {
+    "source_id": "secondary-report_778",
+    "detail": "New York ad_182 coastal_collection_return_rate: 56 of 744 over 7 days."
+   },
+   {
+    "source_id": "ab-test_474",
+    "detail": "Completed comparison reported 2026-06-13: ” The button reads “Shop Now”."
+   },
+   {
+    "source_id": "ad_182",
+    "detail": "Creative for ad_182: media/bose/coastal-sport-open-earbuds-2400310990780695.jpg; CTA 'Shop Now'."
+   }
+  ],
+  "rationale": "Fund $155 to ad_182 in New York, which generated $6,749.68 in net contribution with a 7.53% coastal collection return rate. The alternative ad_123 generated $3,725.68 in net contribution with a 6.61% return rate, making ad_182 the superior choice for net value."
+ }
+}

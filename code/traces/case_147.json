@@ -1,0 +1,281 @@
+{
+ "case_id": "case_147",
+ "request": {
+  "case_id": "case_147",
+  "campaign_id": "campaign_12",
+  "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_147"
+   },
+   "result": [
+    {
+     "scope_id": "scope_391",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_392",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_391",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_909",
+    "delivery_910"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_392",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_911"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_391",
+     "spend": 307.44,
+     "outcomes": 76,
+     "primary": 4.05,
+     "secondary": 21.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_392",
+     "spend": 384.28,
+     "outcomes": 100,
+     "primary": 3.84,
+     "secondary": 19.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_391",
+     "spend": 307.44,
+     "outcomes": 56,
+     "primary": 5.49,
+     "secondary": 18.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "scope": "scope_391",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1285,
+    "output_tokens": 182,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_55",
+      "element": "ad_copy",
+      "reference": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+      "proposed_change": "Maintain the current copy which successfully meets the secondary limit.",
+      "reason": "Ad 55 complies with the qualified demo no-show rate limit.",
+      "source_id": "ad_55"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $130 to ad_55 in Northeast because it achieves an outcome cost of $5.49 and satisfies the qualified demo no-show rate limit at 18.0%. Ad_54 in Northeast is rejected because its 21.0% no-show rate misses the <= 20% limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_147",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.05,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 21.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_391"
+    },
+    "spend_usd": 307.44,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.49,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "element": "ad_copy",
+    "reference": "Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.",
+    "proposed_change": "Maintain the current copy which successfully meets the secondary limit.",
+    "reason": "Ad 55 complies with the qualified demo no-show rate limit.",
+    "source_id": "ad_55"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_147",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_391",
+    "detail": "Eligible Northeast linkedin_feed web placement; cap $130."
+   },
+   {
+    "source_id": "delivery_910",
+    "detail": "ad_55 ran in Northeast on 2025-12-28: $307.44 spend, 16,396 impressions, 476 clicks."
+   },
+   {
+    "source_id": "outcome-report_1848",
+    "detail": "Northeast ad_54: 76 qualifying outcomes reported 2026-01-02."
+   },
+   {
+    "source_id": "secondary-report_978",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 42 of 200 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1850",
+    "detail": "Northeast ad_55: 56 qualifying outcomes reported 2026-01-02."
+   },
+   {
+    "source_id": "secondary-report_979",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 18 of 100 over 3 days."
+   },
+   {
+    "source_id": "ad_55",
+    "detail": "Creative of ad_55"
+   }
+  ],
+  "rationale": "Fund $130 to ad_55 in Northeast because it achieves an outcome cost of $5.49 and satisfies the qualified demo no-show rate limit at 18.0%. Ad_54 in Northeast is rejected because its 21.0% no-show rate misses the <= 20% limit."
+ }
+}

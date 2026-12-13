@@ -1,0 +1,362 @@
+{
+ "case_id": "case_347",
+ "request": {
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "question": "The account team credits a single creative edit for the improvement in first completed eligible trade-in estimates. What can we claim and where could we repeat it? Count the first completed trade-in estimate for a supported device and condition.",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "budget_usd": "155",
+  "objective": "cost_per_outcome",
+  "success_event": "first_completed_eligible_trade_in_estimate",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_estimate_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_08"
+   },
+   "result": {
+    "found": true,
+    "file": "apple"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_347"
+   },
+   "result": [
+    {
+     "scope_id": "scope_158",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    },
+    {
+     "scope_id": "scope_159",
+     "region": "New York",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_158",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    "delivery_570",
+    "delivery_571"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_159",
+    "as_of": "2026-11-07"
+   },
+   "result": [
+    "delivery_572"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_155",
+     "scope": "scope_158",
+     "spend": 475.92,
+     "outcomes": 150,
+     "primary": 3.17,
+     "secondary": 6.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_37",
+     "scope": "scope_158",
+     "spend": 475.92,
+     "outcomes": 66,
+     "primary": 7.21,
+     "secondary": 7.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_38",
+     "scope": "scope_159",
+     "spend": 404.52,
+     "outcomes": 180,
+     "primary": 2.25,
+     "secondary": 6.9,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_155",
+     "scope": "scope_158",
+     "usd": 155
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_347"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1523,
+    "output_tokens": 338,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_155",
+      "element": "ad copy prefix",
+      "reference": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+      "proposed_change": "Add the qualification check line to ad_37 to replicate the performance improvement.",
+      "reason": "Ad_155 achieved 150 outcomes at $3.17 each compared to 66 outcomes at $7.21 for ad_37.",
+      "source_id": "ad_155"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_155",
+       "ad_37"
+      ],
+      "varied": [
+       "The CTA changed from “Check trade-in value” to “Learn More”"
+      ],
+      "held_fixed": [
+       "audience eligibility",
+       "platform",
+       "placement",
+       "delivery dates",
+       "media asset",
+       "offer",
+       "original body copy",
+       "total arm spend"
+      ],
+      "decision_rule": "Select the variant with the lowest cost per outcome while keeping invalid_estimate_rate <= 8%"
+     },
+     "rationale": "We fund $155 to ad_155 because it delivered first completed eligible trade-in estimates at $3.17 each with an invalid estimate rate of 6.8%. The main rejected option, ad_37, produced outcomes at a higher cost of $7.21 each and an invalid estimate rate of 7.02%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_347",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "allocation_usd": 155
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 150,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 6.8,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_37",
+    "scope": {
+     "scope_id": "scope_158"
+    },
+    "spend_usd": 475.92,
+    "qualifying_outcomes": 66,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.21,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_estimate_rate",
+     "value": 7.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_155",
+    "element": "ad copy prefix",
+    "reference": "Check whether your Android model qualifies before starting an estimate.\nSave on a new iPhone 18 Pro by trading in your Android phone.",
+    "proposed_change": "Add the qualification check line to ad_37 to replicate the performance improvement.",
+    "reason": "Ad_155 achieved 150 outcomes at $3.17 each compared to 66 outcomes at $7.21 for ad_37.",
+    "source_id": "ad_155"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_347",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "The CTA changed from “Check trade-in value” to “Learn More”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_37"
+      ],
+      "delivery_ids": [
+       "delivery_570"
+      ],
+      "spend_usd": 475.92,
+      "qualifying_outcomes": 66,
+      "cost_per_outcome_usd": 7.21,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.02,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_155"
+      ],
+      "delivery_ids": [
+       "delivery_571"
+      ],
+      "spend_usd": 475.92,
+      "qualifying_outcomes": 150,
+      "cost_per_outcome_usd": 3.17,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.8,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_37) spent $475.92 for 66 qualifying outcomes ($7.21 each); invalid_estimate_rate 7.02% meets the <= 8% limit. arm_02 (ad_155) spent $475.92 for 150 qualifying outcomes ($3.17 each); invalid_estimate_rate 6.8% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_347",
+    "detail": "Budget $155, objective cost_per_outcome, invalid_estimate_rate <= 8%, cutoff 2026-11-07."
+   },
+   {
+    "source_id": "campaign_08",
+    "detail": "Campaign brief apple.md"
+   },
+   {
+    "source_id": "scope_158",
+    "detail": "Eligible California google_display iOS placement; cap $155."
+   },
+   {
+    "source_id": "delivery_571",
+    "detail": "ad_155 ran in California on 2026-10-20: $475.92 spend, 39,889 impressions, 1506 clicks."
+   },
+   {
+    "source_id": "outcome-report_1198",
+    "detail": "California ad_155: 150 qualifying outcomes reported 2026-10-23."
+   },
+   {
+    "source_id": "secondary-report_662",
+    "detail": "California ad_155 invalid_estimate_rate: 35 of 515 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1196",
+    "detail": "California ad_37: 66 qualifying outcomes reported 2026-10-23."
+   },
+   {
+    "source_id": "secondary-report_661",
+    "detail": "California ad_37 invalid_estimate_rate: 28 of 399 over 3 days."
+   },
+   {
+    "source_id": "ab-test_347",
+    "detail": "Completed comparison reported 2026-10-29: The CTA changed from “Check trade-in value” to “Learn More”."
+   },
+   {
+    "source_id": "ad_155",
+    "detail": "Creative of ad_155"
+   }
+  ],
+  "rationale": "We fund $155 to ad_155 because it delivered first completed eligible trade-in estimates at $3.17 each with an invalid estimate rate of 6.8%. The main rejected option, ad_37, produced outcomes at a higher cost of $7.21 each and an invalid estimate rate of 7.02%."
+ }
+}

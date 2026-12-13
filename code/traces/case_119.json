@@ -1,0 +1,323 @@
+{
+ "case_id": "case_119",
+ "request": {
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "question": "The client asks whether to revise the next creative after a disappointing launch for attended qualified demos. What can we commit now, and what should happen to the test? Account note: Recommend a follow-up creative test for ad_54 only if the current cohort has a settled count of zero. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_119"
+   },
+   "result": [
+    {
+     "scope_id": "scope_377",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_378",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_377",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    "delivery_887",
+    "delivery_888"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_378",
+    "as_of": "2026-01-13"
+   },
+   "result": [
+    "delivery_889"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_377",
+     "spend": 268.44,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 17.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_378",
+     "spend": 134.22,
+     "outcomes": 6,
+     "primary": 22.37,
+     "secondary": 16.98,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_377",
+     "spend": 318.78,
+     "outcomes": 30,
+     "primary": 10.63,
+     "secondary": 18.06,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_55",
+     "scope": "scope_377",
+     "usd": 65
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "conditional test rule present: kept deterministic rationale",
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1513,
+    "output_tokens": 287,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_54",
+      "element": "image",
+      "reference": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_54"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_54 image",
+       "ad_54 with revised image"
+      ],
+      "varied": [
+       "image"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and qualified demo no show rate stays at or below 20% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $65 to ad_55 in Northeast ($10.63 per outcome, 18.06% qualified demo no show rate). ad_54's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $65 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_119",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 268.44,
+    "qualifying_outcomes": 0,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": null,
+     "unit": "USD",
+     "status": "unavailable"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 17.65,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_377"
+    },
+    "spend_usd": 318.78,
+    "qualifying_outcomes": 30,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.63,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.06,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "image",
+    "reference": "media/ramp/ai-cost-ownership-2699190287187759.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_54 image",
+     "ad_54 with revised image"
+    ],
+    "varied": [
+     "image"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and qualified demo no show rate stays at or below 20% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_119",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-13."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_377",
+    "detail": "Eligible Northeast facebook_feed web placement; cap none."
+   },
+   {
+    "source_id": "ad-limit_82",
+    "detail": "ad_55 limit $65 effective 2026-01-12: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_888",
+    "detail": "ad_55 ran in Northeast on 2025-12-29: $318.78 spend, 23,631 impressions, 812 clicks."
+   },
+   {
+    "source_id": "outcome-report_1799",
+    "detail": "Northeast ad_54: 0 qualifying outcomes reported 2026-01-12."
+   },
+   {
+    "source_id": "secondary-report_956",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 27 of 153 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1797",
+    "detail": "Northeast ad_55: 30 qualifying outcomes reported 2026-01-07."
+   },
+   {
+    "source_id": "secondary-report_957",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 39 of 216 over 3 days."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative for ad_54: media/ramp/ai-cost-ownership-2699190287187759.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $65 to ad_55 in Northeast ($10.63 per outcome, 18.06% qualified demo no show rate). ad_54's current cohort has a settled count of zero, so a follow-up creative test is proposed for it. $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

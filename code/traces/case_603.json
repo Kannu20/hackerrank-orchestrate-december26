@@ -1,0 +1,302 @@
+{
+ "case_id": "case_603",
+ "request": {
+  "case_id": "case_603",
+  "campaign_id": "campaign_15",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled featured multipack orders? Explain which breakdown matters. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "found": true,
+    "file": "red-bull"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_603"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1050",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_1051",
+     "region": "Greater London",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1052",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1050",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1911",
+    "delivery_1912"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1051",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1913",
+    "delivery_1914"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1052",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1915",
+    "delivery_1916"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1050",
+     "spend": 430.25,
+     "outcomes": 85,
+     "primary": 5.06,
+     "secondary": 5.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_1051",
+     "spend": 430.25,
+     "outcomes": 40,
+     "primary": 10.76,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_67",
+     "scope": "scope_1052",
+     "spend": 1147.35,
+     "outcomes": 100,
+     "primary": 11.47,
+     "secondary": 5.49,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1050",
+     "spend": 430.25,
+     "outcomes": 45,
+     "primary": 9.56,
+     "secondary": 5.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1051",
+     "spend": 430.25,
+     "outcomes": 105,
+     "primary": 4.1,
+     "secondary": 5.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1052",
+     "spend": 812.7,
+     "outcomes": 145,
+     "primary": 5.6,
+     "secondary": 5.8,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1050",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_603",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.06,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1050"
+    },
+    "spend_usd": 430.25,
+    "qualifying_outcomes": 45,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.56,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_603",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief red-bull.md"
+   },
+   {
+    "source_id": "scope_1050",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "delivery_1911",
+    "detail": "ad_67 ran in Greater London on 2026-12-06: $430.25 spend, 40,813 impressions, 2722 clicks."
+   },
+   {
+    "source_id": "outcome-report_4018",
+    "detail": "Greater London ad_67: 85 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1980",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 50 of 935 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4020",
+    "detail": "Greater London ad_68: 45 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1981",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 20 of 375 over 3 days."
+   }
+  ],
+  "rationale": "Fund $145 to ad_67 in Greater London ($5.06 per outcome, 5.35% stock related cancellation rate)."
+ }
+}

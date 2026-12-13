@@ -1,0 +1,340 @@
+{
+ "case_id": "case_378",
+ "request": {
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "question": "The account team credits a single creative edit for the improvement in fulfilled paid featured-drink orders. What can we claim and where could we repeat it? Count a paid order for a featured tiramisu drink once it is fulfilled and count each order ID once.",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "budget_usd": "135",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_paid_featured_tiramisu_drink_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "paid_pickup_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_22"
+   },
+   "result": {
+    "found": true,
+    "file": "chagee"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_378"
+   },
+   "result": [
+    {
+     "scope_id": "scope_215",
+     "region": "Los Angeles",
+     "eligible": 1,
+     "max_spend_usd": 135.0
+    },
+    {
+     "scope_id": "scope_216",
+     "region": "Orange County",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_215",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    "delivery_657",
+    "delivery_658"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_216",
+    "as_of": "2026-07-25"
+   },
+   "result": [
+    "delivery_659"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_101",
+     "scope": "scope_216",
+     "spend": 541.56,
+     "outcomes": 192,
+     "primary": 2.82,
+     "secondary": 6.93,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_102",
+     "scope": "scope_215",
+     "spend": 637.14,
+     "outcomes": 78,
+     "primary": 8.17,
+     "secondary": 6.6,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    },
+    {
+     "ad": "ad_175",
+     "scope": "scope_215",
+     "spend": 637.14,
+     "outcomes": 162,
+     "primary": 3.93,
+     "secondary": 7.41,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 135.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 135.0
+   },
+   "result": [
+    {
+     "ad": "ad_175",
+     "scope": "scope_215",
+     "usd": 135
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_378"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1604,
+    "output_tokens": 239,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_175",
+      "element": "Added an opening line to the existing ad copy",
+      "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+      "proposed_change": "Repeat the added opening line on similar creative assets in eligible placements.",
+      "reason": "Adding an opening line improved fulfilled paid featured-drink orders to $3.93 per outcome while keeping the cancellation rate at 7.41%.",
+      "source_id": "ab-test_378"
+     },
+     "proposed_test": null,
+     "rationale": "We funded $135 to ad_175 in Los Angeles because it achieved a better cost per outcome of $3.93 with a 7.41% paid pickup cancellation rate compared to ad_102 at $8.17 per outcome and a 6.6% cancellation rate. Both options met the secondary limit of <= 8%."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_378",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "allocation_usd": 135
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_102",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 78,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 6.6,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_175",
+    "scope": {
+     "scope_id": "scope_215"
+    },
+    "spend_usd": 637.14,
+    "qualifying_outcomes": 162,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "paid_pickup_cancellation_rate",
+     "value": 7.41,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_175",
+    "element": "Added an opening line to the existing ad copy",
+    "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.\nWhich tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.",
+    "proposed_change": "Repeat the added opening line on similar creative assets in eligible placements.",
+    "reason": "Adding an opening line improved fulfilled paid featured-drink orders to $3.93 per outcome while keeping the cancellation rate at 7.41%.",
+    "source_id": "ab-test_378"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_378",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "Added an opening line to the existing ad copy"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_102"
+      ],
+      "delivery_ids": [
+       "delivery_657"
+      ],
+      "spend_usd": 637.14,
+      "qualifying_outcomes": 78,
+      "cost_per_outcome_usd": 8.17,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.6,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_175"
+      ],
+      "delivery_ids": [
+       "delivery_658"
+      ],
+      "spend_usd": 637.14,
+      "qualifying_outcomes": 162,
+      "cost_per_outcome_usd": 3.93,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 7.41,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_102) spent $637.14 for 78 qualifying outcomes ($8.17 each); paid_pickup_cancellation_rate 6.6% meets the <= 8% limit. arm_02 (ad_175) spent $637.14 for 162 qualifying outcomes ($3.93 each); paid_pickup_cancellation_rate 7.41% meets the <= 8% limit. Among arms that clear the limit, arm_02 is the better result."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_378",
+    "detail": "Budget $135, objective cost_per_outcome, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+   },
+   {
+    "source_id": "campaign_22",
+    "detail": "Campaign brief chagee.md"
+   },
+   {
+    "source_id": "scope_215",
+    "detail": "Eligible Los Angeles instagram_feed iOS placement; cap $135."
+   },
+   {
+    "source_id": "delivery_658",
+    "detail": "ad_175 ran in Los Angeles on 2026-07-12: $637.14 spend, 32,753 impressions, 1654 clicks."
+   },
+   {
+    "source_id": "outcome-report_1370",
+    "detail": "Los Angeles ad_102: 78 qualifying outcomes reported 2026-07-15."
+   },
+   {
+    "source_id": "secondary-report_752",
+    "detail": "Los Angeles ad_102 paid_pickup_cancellation_rate: 35 of 530 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_1372",
+    "detail": "Los Angeles ad_175: 162 qualifying outcomes reported 2026-07-15."
+   },
+   {
+    "source_id": "secondary-report_753",
+    "detail": "Los Angeles ad_175 paid_pickup_cancellation_rate: 40 of 540 over 3 days."
+   },
+   {
+    "source_id": "ab-test_378",
+    "detail": "Completed comparison reported 2026-07-21: Added an opening line to the existing ad copy."
+   }
+  ],
+  "rationale": "We funded $135 to ad_175 in Los Angeles because it achieved a better cost per outcome of $3.93 with a 7.41% paid pickup cancellation rate compared to ad_102 at $8.17 per outcome and a 6.6% cancellation rate. Both options met the secondary limit of <= 8%."
+ }
+}

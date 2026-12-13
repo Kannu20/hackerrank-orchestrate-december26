@@ -1,0 +1,368 @@
+{
+ "case_id": "case_211",
+ "request": {
+  "case_id": "case_211",
+  "campaign_id": "campaign_11",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for net contribution from retained eligible playsets? Explain which breakdown matters. Count paid, fulfilled orders for eligible playsets that customers keep through the return window.",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "budget_usd": "125",
+  "objective": "net_value",
+  "success_event": "retained_eligible_playset_order",
+  "outcome_value_usd": "26.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "late_gift_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_11"
+   },
+   "result": {
+    "found": true,
+    "file": "barnes-and-noble"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_211"
+   },
+   "result": [
+    {
+     "scope_id": "scope_769",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0
+    },
+    {
+     "scope_id": "scope_770",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 125.0
+    },
+    {
+     "scope_id": "scope_771",
+     "region": "Midwest",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_769",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1490",
+    "delivery_1491"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_770",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1492",
+    "delivery_1493"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_771",
+    "as_of": "2026-12-19"
+   },
+   "result": [
+    "delivery_1494",
+    "delivery_1495"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_50",
+     "scope": "scope_769",
+     "spend": 1570.38,
+     "outcomes": 308,
+     "primary": 6437.62,
+     "secondary": 3.57,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_770",
+     "spend": 1570.38,
+     "outcomes": 182,
+     "primary": 3161.62,
+     "secondary": 6.02,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_50",
+     "scope": "scope_771",
+     "spend": 4187.54,
+     "outcomes": 350,
+     "primary": 4912.46,
+     "secondary": 4.62,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_769",
+     "spend": 1570.38,
+     "outcomes": 196,
+     "primary": 3525.62,
+     "secondary": 5.88,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_770",
+     "spend": 1570.38,
+     "outcomes": 364,
+     "primary": 7893.62,
+     "secondary": 4.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 125.0
+    },
+    {
+     "ad": "ad_51",
+     "scope": "scope_771",
+     "spend": 2966.18,
+     "outcomes": 476,
+     "primary": 9409.82,
+     "secondary": 4.65,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 125.0
+   },
+   "result": [
+    {
+     "ad": "ad_51",
+     "scope": "scope_770",
+     "usd": 125
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_211",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "allocation_usd": 125
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_769"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 308,
+    "primary": {
+     "name": "net_value",
+     "value": 6437.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 3.57,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_769"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 196,
+    "primary": {
+     "name": "net_value",
+     "value": 3525.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 5.88,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_50",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 182,
+    "primary": {
+     "name": "net_value",
+     "value": 3161.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 6.02,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_51",
+    "scope": {
+     "scope_id": "scope_770"
+    },
+    "spend_usd": 1570.38,
+    "qualifying_outcomes": 364,
+    "primary": {
+     "name": "net_value",
+     "value": 7893.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "late_gift_delivery_rate",
+     "value": 4.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_211",
+    "detail": "Budget $125, objective net_value, late_gift_delivery_rate <= 8%, cutoff 2026-12-19."
+   },
+   {
+    "source_id": "campaign_11",
+    "detail": "Campaign brief barnes-and-noble.md"
+   },
+   {
+    "source_id": "scope_769",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $0."
+   },
+   {
+    "source_id": "scope_770",
+    "detail": "Eligible Northeast facebook_feed web placement; cap $125."
+   },
+   {
+    "source_id": "delivery_1493",
+    "detail": "ad_51 ran in Northeast on 2026-12-04: $1,570.38 spend, 104,378 impressions, 4021 clicks."
+   },
+   {
+    "source_id": "outcome-report_3135",
+    "detail": "Northeast ad_50: 308 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1559",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 26 of 728 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3137",
+    "detail": "Northeast ad_51: 196 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1560",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 42 of 714 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3139",
+    "detail": "Northeast ad_50: 182 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1561",
+    "detail": "Northeast ad_50 late_gift_delivery_rate: 120 of 1992 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3141",
+    "detail": "Northeast ad_51: 364 qualifying outcomes reported 2026-12-11."
+   },
+   {
+    "source_id": "secondary-report_1562",
+    "detail": "Northeast ad_51 late_gift_delivery_rate: 42 of 924 over 3 days."
+   }
+  ],
+  "rationale": "Fund $125 to ad_51 in Northeast ($7,893.62 net, 4.55% late gift delivery rate). ad_50 in Northeast ranks higher on the primary metric but has no spend room."
+ }
+}

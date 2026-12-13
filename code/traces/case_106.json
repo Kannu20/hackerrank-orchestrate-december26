@@ -1,0 +1,306 @@
+{
+ "case_id": "case_106",
+ "request": {
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "question": "Can we use Anker soundcore to set an engagement target for the next creative test? Which client spend still makes sense for retained Soundgear Clips orders? Use delivery_2014 as the reference extract for this review. Suggest one idea from the peer creative and cite the detail that inspired it. Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-18",
+  "decision_deadline": "2026-07-21",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "found": true,
+    "file": "jbl"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_106"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1118",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1119",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1118",
+    "as_of": "2026-07-18"
+   },
+   "result": [
+    "delivery_2011",
+    "delivery_2012"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1119",
+    "as_of": "2026-07-18"
+   },
+   "result": [
+    "delivery_2013"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1118",
+     "spend": 1003.99,
+     "outcomes": 195,
+     "primary": 5.15,
+     "secondary": 8.33,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1118",
+     "spend": 1003.99,
+     "outcomes": 143,
+     "primary": 7.02,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_1119",
+     "spend": 1182.48,
+     "outcomes": 325,
+     "primary": 3.64,
+     "secondary": 7.61,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_1118",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1799,
+    "output_tokens": 338,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_117",
+      "element": "ad copy",
+      "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+      "proposed_change": "Incorporate the phrasing 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.' from delivery_2014.",
+      "reason": "We can adapt the peer creative concept from delivery_2014 to highlight reviewer testing.",
+      "source_id": "delivery_2014"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_117_copy",
+       "ad_118_copy"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_id",
+       "budget_usd"
+      ],
+      "decision_rule": "Select the variant with the lowest cost per retained_eligible_soundgear_clips_order provided eligible_soundgear_clips_return_rate <= 10%"
+     },
+     "rationale": "delivery_2014 is not a usable benchmark: it is a peer (Anker soundcore) delivery, not this client's; it reports no retained_eligible_soundgear_clips_order outcomes (only outbound_click, retained_aeroclip_order). Fund $150 to ad_117 in California ($5.15 per outcome, 8.33% eligible soundgear clips return rate). The rejected alternative ad_118 had a higher primary cost of $7.02 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_106",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 195,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.15,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.33,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_118",
+    "scope": {
+     "scope_id": "scope_1118"
+    },
+    "spend_usd": 1003.99,
+    "qualifying_outcomes": 143,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.02,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 7.14,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "element": "ad copy",
+    "reference": "Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+    "proposed_change": "Incorporate the phrasing 'The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested.' from delivery_2014.",
+    "reason": "We can adapt the peer creative concept from delivery_2014 to highlight reviewer testing.",
+    "source_id": "delivery_2014"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_106",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-18."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief jbl.md"
+   },
+   {
+    "source_id": "scope_1118",
+    "detail": "Eligible California facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "delivery_2011",
+    "detail": "ad_117 ran in California on 2026-07-07: $1,003.99 spend, 82,589 impressions, 1872 clicks."
+   },
+   {
+    "source_id": "outcome-report_4231",
+    "detail": "delivery_2014 outbound_click: 1104 (Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.)"
+   },
+   {
+    "source_id": "outcome-report_4232",
+    "detail": "delivery_2014 retained_aeroclip_order: 32 (Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.)"
+   },
+   {
+    "source_id": "delivery_2014",
+    "detail": "Reference extract: ad_122 (Anker soundcore, peer) in scope_1117 on 2026-07-07, 32,484 impressions, 1,104 clicks, $338.36 spend."
+   },
+   {
+    "source_id": "outcome-report_4225",
+    "detail": "California ad_117: 195 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_2074",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 29 of 348 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_4227",
+    "detail": "California ad_118: 143 qualifying outcomes reported 2026-07-14."
+   },
+   {
+    "source_id": "secondary-report_2075",
+    "detail": "California ad_118 eligible_soundgear_clips_return_rate: 18 of 252 over 7 days."
+   },
+   {
+    "source_id": "ad_117",
+    "detail": "Creative for ad_117: media/jbl/soundgear-sisters-getaway-1148597707925628.mp4; CTA 'Shop now'."
+   }
+  ],
+  "rationale": "delivery_2014 is not a usable benchmark: it is a peer (Anker soundcore) delivery, not this client's; it reports no retained_eligible_soundgear_clips_order outcomes (only outbound_click, retained_aeroclip_order). Fund $150 to ad_117 in California ($5.15 per outcome, 8.33% eligible soundgear clips return rate). The rejected alternative ad_118 had a higher primary cost of $7.02 per outcome."
+ }
+}

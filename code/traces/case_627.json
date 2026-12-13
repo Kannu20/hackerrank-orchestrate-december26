@@ -1,0 +1,385 @@
+{
+ "case_id": "case_627",
+ "request": {
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "question": "The Northeast GitHub Copilot exercise has an available creative slot. Reconcile the served cut with the live brief, summarize the completed comparison, and propose a clean next edit that keeps the required screen. Credit the first verified assigned workflow result after installation, once per eligible developer. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_verified_assigned_workflow_after_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "workflow_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_30"
+   },
+   "result": {
+    "found": true,
+    "file": "github"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_627"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1377",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1378",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1377",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    "delivery_2369",
+    "delivery_2370"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1378",
+    "as_of": "2026-11-13"
+   },
+   "result": [
+    "delivery_2371"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_141",
+     "scope": "scope_1378",
+     "spend": 516.3,
+     "outcomes": 102,
+     "primary": 5.06,
+     "secondary": 10.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_202",
+     "scope": "scope_1377",
+     "spend": 419.46,
+     "outcomes": 47,
+     "primary": 8.92,
+     "secondary": 8.2,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_203",
+     "scope": "scope_1377",
+     "spend": 419.46,
+     "outcomes": 64,
+     "primary": 6.55,
+     "secondary": 8.16,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_203",
+     "scope": "scope_1377",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_627"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 2503,
+    "output_tokens": 355,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_203",
+      "element": "video opening",
+      "reference": "00:10.758–00:11.6",
+      "proposed_change": "Cut a version that opens with the 00:10.758–00:11.6 segment of the current video.",
+      "reason": "That segment drew 40 cta clicks out of 4630 playbacks start, the strongest later segment.",
+      "source_id": "video-segment_578"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_203 video opening",
+       "ad_203 with revised video opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome, secondary limit workflow_verification_failure_rate <= 12%"
+     },
+     "rationale": "Fund $130 to ad_203 in the Northeast scope, which achieved 64 outcomes at $6.55 per outcome with an 8.16% workflow verification failure rate. The completed comparison tested ad_202 (spend $419.46 for 47 outcomes at $8.92 each, 8.2% failure rate) against ad_203 (spend $419.46 for 64 outcomes at $6.55 each, 8.16% failure rate), making ad_203 the superior completed arm."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_627",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_202",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 47,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.2,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_203",
+    "scope": {
+     "scope_id": "scope_1377"
+    },
+    "spend_usd": 419.46,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.55,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "workflow_verification_failure_rate",
+     "value": 8.16,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_203",
+    "element": "video opening",
+    "reference": "00:10.758–00:11.6",
+    "proposed_change": "Cut a version that opens with the 00:10.758–00:11.6 segment of the current video.",
+    "reason": "That segment drew 40 cta clicks out of 4630 playbacks start, the strongest later segment.",
+    "source_id": "video-segment_578"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_627",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_202"
+      ],
+      "delivery_ids": [
+       "delivery_2369"
+      ],
+      "spend_usd": 419.46,
+      "qualifying_outcomes": 47,
+      "cost_per_outcome_usd": 8.92,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.2,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_203"
+      ],
+      "delivery_ids": [
+       "delivery_2370"
+      ],
+      "spend_usd": 419.46,
+      "qualifying_outcomes": 64,
+      "cost_per_outcome_usd": 6.55,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.16,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_202) spent $419.46 for 47 qualifying outcomes ($8.92 each); workflow_verification_failure_rate 8.2% meets the <= 12% limit. arm_02 (ad_203) spent $419.46 for 64 qualifying outcomes ($6.55 each); workflow_verification_failure_rate 8.16% meets the <= 12% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_203 video opening",
+     "ad_203 with revised video opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Primary metric cost_per_outcome, secondary limit workflow_verification_failure_rate <= 12%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_627",
+    "detail": "Budget $130, objective cost_per_outcome, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13."
+   },
+   {
+    "source_id": "campaign_30",
+    "detail": "Campaign brief github.md"
+   },
+   {
+    "source_id": "scope_1377",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_835",
+    "detail": "ad_203 limit $130 effective 2026-11-10: Preliminary slot spec superseded by the signed handoff. The onboarding slot needs the actu"
+   },
+   {
+    "source_id": "ad-limit_838",
+    "detail": "ad_203 limit $130 effective 2026-11-12: Signed trafficking handoff for both trial variants in this placement. The output-verificat"
+   },
+   {
+    "source_id": "delivery_2370",
+    "detail": "ad_203 ran in Northeast on 2026-10-27: $419.46 spend, 32,470 impressions, 1002 clicks."
+   },
+   {
+    "source_id": "outcome-report_5240",
+    "detail": "Northeast ad_202: 47 qualifying outcomes reported 2026-11-13."
+   },
+   {
+    "source_id": "secondary-report_2380",
+    "detail": "Northeast ad_202 workflow_verification_failure_rate: 25 of 305 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5241",
+    "detail": "Northeast ad_203: 64 qualifying outcomes reported 2026-11-13."
+   },
+   {
+    "source_id": "secondary-report_2381",
+    "detail": "Northeast ad_203 workflow_verification_failure_rate: 24 of 294 over 3 days."
+   },
+   {
+    "source_id": "ab-test_627",
+    "detail": "Completed comparison reported 2026-11-12: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "video-segment_578",
+    "detail": "Segment 00:10.8–00:11.6 drew 40 CTA clicks from 4630 playbacks."
+   },
+   {
+    "source_id": "ad_203",
+    "detail": "Creative for ad_203: media/github/automate-release-notes-1123269653856922.mp4; CTA 'Download'."
+   }
+  ],
+  "rationale": "Fund $130 to ad_203 in the Northeast scope, which achieved 64 outcomes at $6.55 per outcome with an 8.16% workflow verification failure rate. The completed comparison tested ad_202 (spend $419.46 for 47 outcomes at $8.92 each, 8.2% failure rate) against ad_203 (spend $419.46 for 64 outcomes at $6.55 each, 8.16% failure rate), making ad_203 the superior completed arm."
+ }
+}

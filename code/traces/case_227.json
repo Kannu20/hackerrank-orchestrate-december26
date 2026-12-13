@@ -1,0 +1,216 @@
+{
+ "case_id": "case_227",
+ "request": {
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "question": "Can we commit the last $155 today? The client needs net contribution from retained Coastal Collection orders and wants a plan before the booking deadline. Require at least 10 confirmed outcomes before funding an unproven option. Use paid, fulfilled orders for a featured Coastal Collection product after accounting for returns.",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "budget_usd": "155",
+  "objective": "net_value",
+  "success_event": "retained_eligible_coastal_collection_order",
+  "outcome_value_usd": "42.0",
+  "incentive_cost_usd": "",
+  "secondary_metric": "coastal_collection_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_26"
+   },
+   "result": {
+    "found": true,
+    "file": "bose"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_227"
+   },
+   "result": [
+    {
+     "scope_id": "scope_435",
+     "region": "New York",
+     "eligible": 1,
+     "max_spend_usd": 155.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_435",
+    "as_of": "2026-06-17"
+   },
+   "result": [
+    "delivery_975",
+    "delivery_976"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_123",
+     "scope": "scope_435",
+     "spend": 94.21,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "pending",
+      "confirmed"
+     ],
+     "cap": 155.0
+    },
+    {
+     "ad": "ad_124",
+     "scope": "scope_435",
+     "spend": 94.21,
+     "outcomes": 12,
+     "primary": 409.79,
+     "secondary": 5.83,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 77.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 155.0
+   },
+   "result": [
+    {
+     "ad": "ad_124",
+     "scope": "scope_435",
+     "usd": 77
+    },
+    {
+     "unallocated": 78.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_227",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "allocation_usd": 77
+   }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_123",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": null,
+    "primary": {
+     "name": "net_value",
+     "value": null,
+     "unit": "USD",
+     "status": "pending"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_124",
+    "scope": {
+     "scope_id": "scope_435"
+    },
+    "spend_usd": 94.21,
+    "qualifying_outcomes": 12,
+    "primary": {
+     "name": "net_value",
+     "value": 409.79,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "coastal_collection_return_rate",
+     "value": 5.83,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_227",
+    "detail": "Budget $155, objective net_value, coastal_collection_return_rate <= 8%, cutoff 2026-06-17."
+   },
+   {
+    "source_id": "campaign_26",
+    "detail": "Campaign brief bose.md"
+   },
+   {
+    "source_id": "scope_435",
+    "detail": "Eligible New York instagram_feed iOS placement; cap $155."
+   },
+   {
+    "source_id": "ad-limit_92",
+    "detail": "ad_124 limit $77 effective 2026-06-16: Current approved ceiling for this delivery line."
+   },
+   {
+    "source_id": "delivery_976",
+    "detail": "ad_124 ran in New York on 2026-06-06: $94.21 spend, 7,759 impressions, 234 clicks."
+   },
+   {
+    "source_id": "outcome-report_2000",
+    "detail": "New York ad_123 qualifying outcomes pending; settles 2026-06-21."
+   },
+   {
+    "source_id": "secondary-report_1044",
+    "detail": "New York ad_123 coastal_collection_return_rate: 6 of 108 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1999",
+    "detail": "New York ad_124: 12 qualifying outcomes reported 2026-06-14."
+   },
+   {
+    "source_id": "secondary-report_1045",
+    "detail": "New York ad_124 coastal_collection_return_rate: 6 of 103 over 7 days."
+   }
+  ],
+  "rationale": "Fund $77 to ad_124 in New York ($409.79 net, 5.83% coastal collection return rate). $78 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

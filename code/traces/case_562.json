@@ -1,0 +1,293 @@
+{
+ "case_id": "case_562",
+ "request": {
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "question": "Which creative earns the next $130 when the client is optimizing for attended qualified demos and caps the qualified demo no-show rate at 20%? Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_562"
+   },
+   "result": [
+    {
+     "scope_id": "scope_623",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_624",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_623",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_1264",
+    "delivery_1265"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_624",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_1266"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_623",
+     "spend": 324.76,
+     "outcomes": 76,
+     "primary": 4.27,
+     "secondary": 20.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_624",
+     "spend": 405.96,
+     "outcomes": 100,
+     "primary": 4.06,
+     "secondary": 19.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_623",
+     "spend": 324.76,
+     "outcomes": 56,
+     "primary": 5.8,
+     "secondary": 18.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_623",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1259,
+    "output_tokens": 303,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_54",
+      "element": "ad_copy",
+      "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+      "proposed_change": "Retain the core targeting copy for the funded allocation.",
+      "reason": "Ad_54 achieved a superior cost per outcome of $4.27 compared to ad_55 at $5.80 while strictly meeting the no-show limit.",
+      "source_id": "ad_54"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_54",
+       "ad_55"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "scope_623",
+       "budget_usd_130"
+      ],
+      "decision_rule": "Primary metric cost_per_outcome <= 4.27 with secondary limit qualified_demo_no_show_rate <= 20%"
+     },
+     "rationale": "Fund $130 to ad_54 in the Northeast scope because it delivers a lower cost per outcome of $4.27 with a 20.0% no-show rate, compared to ad_55 at $5.80 per outcome and an 18.0% no-show rate. Ad_55 was rejected for its higher cost per outcome despite meeting the secondary limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_562",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "spend_usd": 324.76,
+    "qualifying_outcomes": 76,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.27,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 20.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_623"
+    },
+    "spend_usd": 324.76,
+    "qualifying_outcomes": 56,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.8,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "element": "ad_copy",
+    "reference": "Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.",
+    "proposed_change": "Retain the core targeting copy for the funded allocation.",
+    "reason": "Ad_54 achieved a superior cost per outcome of $4.27 compared to ad_55 at $5.80 while strictly meeting the no-show limit.",
+    "source_id": "ad_54"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_562",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_623",
+    "detail": "Eligible Northeast linkedin_feed web placement; cap $130."
+   },
+   {
+    "source_id": "delivery_1264",
+    "detail": "ad_54 ran in Northeast on 2025-12-16: $324.76 spend, 33,655 impressions, 1215 clicks."
+   },
+   {
+    "source_id": "outcome-report_2654",
+    "detail": "Northeast ad_54: 76 qualifying outcomes reported 2025-12-21."
+   },
+   {
+    "source_id": "secondary-report_1333",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 78 of 390 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2656",
+    "detail": "Northeast ad_55: 56 qualifying outcomes reported 2025-12-21."
+   },
+   {
+    "source_id": "secondary-report_1334",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 18 of 100 over 3 days."
+   },
+   {
+    "source_id": "ad_54",
+    "detail": "Creative of ad_54"
+   }
+  ],
+  "rationale": "Fund $130 to ad_54 in the Northeast scope because it delivers a lower cost per outcome of $4.27 with a 20.0% no-show rate, compared to ad_55 at $5.80 per outcome and an 18.0% no-show rate. Ad_55 was rejected for its higher cost per outcome despite meeting the secondary limit."
+ }
+}

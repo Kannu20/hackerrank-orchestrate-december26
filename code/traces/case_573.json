@@ -1,0 +1,318 @@
+{
+ "case_id": "case_573",
+ "request": {
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for verified first published working projects? Use delivery_2321 as the reference extract for this review. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_573"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1339",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1340",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_1341",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1339",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_2321"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1340",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_2318",
+    "delivery_2319"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1341",
+    "as_of": "2026-02-08"
+   },
+   "result": [
+    "delivery_2320"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_1339",
+     "spend": 821.28,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_113",
+     "scope": "scope_1340",
+     "spend": 869.64,
+     "outcomes": 204,
+     "primary": 4.26,
+     "secondary": 7.32,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_1340",
+     "spend": 869.64,
+     "outcomes": 156,
+     "primary": 5.57,
+     "secondary": 6.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_1341",
+     "spend": 1024.2,
+     "outcomes": 324,
+     "primary": 3.16,
+     "secondary": 7.83,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_1340",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1614,
+    "output_tokens": 202,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_113",
+      "element": "ad_copy",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Keep the tested copy highlighting the required workflow and project URL check.",
+      "reason": "Ad_113 delivered the funded outcomes efficiently.",
+      "source_id": "ad_113"
+     },
+     "proposed_test": null,
+     "rationale": "Delivery_2321 is not a usable benchmark because its scope scope_1339 is not an eligible audience and reports no verified outcomes. We fund $145 to ad_113 in scope_1340, which achieved $4.26 per outcome and a 7.32% failure rate meeting the limit, rather than ad_114 at $5.57 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_573",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 204,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.26,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1340"
+    },
+    "spend_usd": 869.64,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "ad_copy",
+    "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+    "proposed_change": "Keep the tested copy highlighting the required workflow and project URL check.",
+    "reason": "Ad_113 delivered the funded outcomes efficiently.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_573",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-08."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_1340",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "delivery_2318",
+    "detail": "ad_113 ran in Northeast on 2026-01-28: $869.64 spend, 88,584 impressions, 1752 clicks."
+   },
+   {
+    "source_id": "outcome-report_4875",
+    "detail": "delivery_2321 outbound_click: 2112 (Paid outbound clicks. Reporting window 2026-01-01 through 2026-01-07.)"
+   },
+   {
+    "source_id": "delivery_2321",
+    "detail": "Reference extract: ad_113 (Lovable, campaign) in scope_1339 on 2026-01-07, 76,632 impressions, 2,112 clicks, $821.28 spend."
+   },
+   {
+    "source_id": "outcome-report_4869",
+    "detail": "Northeast ad_113: 204 qualifying outcomes reported 2026-02-01."
+   },
+   {
+    "source_id": "secondary-report_2335",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 36 of 492 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4871",
+    "detail": "Northeast ad_114: 156 qualifying outcomes reported 2026-02-01."
+   },
+   {
+    "source_id": "secondary-report_2336",
+    "detail": "Northeast ad_114 post_publish_verification_failure_rate: 36 of 564 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Creative of ad_113"
+   }
+  ],
+  "rationale": "delivery_2321 is not a usable benchmark: its scope scope_1339 (First-time builders getting a project ready to publish) is not an eligible audience for this request; it reports no verified_first_published_working_project outcomes (only outbound_click). Delivery_2321 is not a usable benchmark because its scope scope_1339 is not an eligible audience and reports no verified outcomes. We fund $145 to ad_113 in scope_1340, which achieved $4.26 per outcome and a 7.32% failure rate meeting the limit, rather than ad_114 at $5.57 per outcome."
+ }
+}

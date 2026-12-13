@@ -1,0 +1,340 @@
+{
+ "case_id": "case_143",
+ "request": {
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "question": "The client has $145 left. How many dollars can go into next week’s budget to support verified first published working projects, and how would you test the second variant later? The shared cap covers ad_113 and ad_114 together. The shared cap published and effective on 2026-01-28 was $153. The shared cap published and effective on 2026-02-03 is $145. The draft creative question is ‘when should the workflow check appear in the ad?’ The test is awaiting approval. Give the current rollout allocation and recommend a comparison if it addresses the question. Count one first published project per builder after its URL and prescribed workflow are verified.",
+  "as_of": "2026-02-04",
+  "decision_deadline": "2026-02-07",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_first_published_working_project",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "post_publish_verification_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_24"
+   },
+   "result": {
+    "found": true,
+    "file": "lovable"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_143"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1385",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 110.0
+    },
+    {
+     "scope_id": "scope_1386",
+     "region": "West Coast",
+     "eligible": 1,
+     "max_spend_usd": 90.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1385",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    "delivery_2381"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1386",
+    "as_of": "2026-02-04"
+   },
+   "result": [
+    "delivery_2382"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_1385",
+     "spend": 516.95,
+     "outcomes": 85,
+     "primary": 6.08,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 82.0
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_1386",
+     "spend": 516.95,
+     "outcomes": 55,
+     "primary": 9.4,
+     "secondary": 7.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 63.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_113",
+     "scope": "scope_1385",
+     "usd": 82
+    },
+    {
+     "ad": "ad_114",
+     "scope": "scope_1386",
+     "usd": 63
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "cached": true,
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 1700,
+    "output_tokens": 328,
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_113",
+      "element": "primary copy",
+      "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_113"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_113 primary copy",
+       "ad_113 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "Northeast audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and post publish verification failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Out of the $145 shared cap budget, $82 goes to ad_113 in the Northeast with a cost per outcome of $6.08 and a secondary failure rate of 7.69%, while $63 goes to ad_114 in the West Coast with a cost per outcome of $9.40 and a secondary failure rate of 7.45%. This funded choice prioritizes the more efficient ad_113 over the rejected ad_114 option while respecting the $145 cap."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_143",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "allocation_usd": 82
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "allocation_usd": 63
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "scope": {
+     "scope_id": "scope_1385"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.08,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_114",
+    "scope": {
+     "scope_id": "scope_1386"
+    },
+    "spend_usd": 516.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "post_publish_verification_failure_rate",
+     "value": 7.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_113",
+    "element": "primary copy",
+    "reference": "Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_113"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_113 primary copy",
+     "ad_113 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "Northeast audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and post publish verification failure rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_143",
+    "detail": "Budget $145, objective cost_per_outcome, post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04."
+   },
+   {
+    "source_id": "campaign_24",
+    "detail": "Campaign brief lovable.md"
+   },
+   {
+    "source_id": "scope_1385",
+    "detail": "Eligible Northeast youtube_in_feed iOS placement; cap $110."
+   },
+   {
+    "source_id": "scope_1386",
+    "detail": "Eligible West Coast youtube_in_feed Android placement; cap $90."
+   },
+   {
+    "source_id": "ad-limit_497",
+    "detail": "ad_113 limit $94 effective 2026-01-28: Earlier provisional allocation limit."
+   },
+   {
+    "source_id": "ad-limit_498",
+    "detail": "ad_113 limit $82 effective 2026-02-03: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "ad-limit_500",
+    "detail": "ad_113 limit $145 effective 2026-02-08: Next allocation window after the current booking closes."
+   },
+   {
+    "source_id": "delivery_2381",
+    "detail": "ad_113 ran in Northeast on 2025-09-28: $516.95 spend, 43,970 impressions, 990 clicks."
+   },
+   {
+    "source_id": "ad-limit_499",
+    "detail": "ad_114 limit $63 effective 2026-02-03: Current signed spend clearance for this placement."
+   },
+   {
+    "source_id": "delivery_2382",
+    "detail": "ad_114 ran in West Coast on 2025-09-28: $516.95 spend, 45,110 impressions, 1996 clicks."
+   },
+   {
+    "source_id": "outcome-report_4998",
+    "detail": "Northeast ad_113: 85 qualifying outcomes reported 2025-10-02."
+   },
+   {
+    "source_id": "secondary-report_2392",
+    "detail": "Northeast ad_113 post_publish_verification_failure_rate: 34 of 442 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_5000",
+    "detail": "West Coast ad_114: 55 qualifying outcomes reported 2025-10-02."
+   },
+   {
+    "source_id": "secondary-report_2393",
+    "detail": "West Coast ad_114 post_publish_verification_failure_rate: 35 of 470 over 3 days."
+   },
+   {
+    "source_id": "ad_113",
+    "detail": "Creative for ad_113: media/lovable/tools-that-fit-15s-2671352843267916.mp4; CTA 'None'."
+   }
+  ],
+  "rationale": "Out of the $145 shared cap budget, $82 goes to ad_113 in the Northeast with a cost per outcome of $6.08 and a secondary failure rate of 7.69%, while $63 goes to ad_114 in the West Coast with a cost per outcome of $9.40 and a secondary failure rate of 7.45%. This funded choice prioritizes the more efficient ad_113 over the rejected ad_114 option while respecting the $145 cap."
+ }
+}

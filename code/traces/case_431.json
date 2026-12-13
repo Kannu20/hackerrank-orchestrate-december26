@@ -1,0 +1,242 @@
+{
+ "case_id": "case_431",
+ "request": {
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "question": "Which Postman guide ad can we reserve against the signed US audience audit today? Rank ads that pass the floor by cost per confirmed intended-guide download. The general and finance guides each count only when the advertised PDF is delivered once to an eligible person. The audited rate must be at least 84%. Divide audited successful PDF deliveries to people whose role fits the advertised guide by all audited successful PDF deliveries. The audit combines role verification with the guide’s audience list. It excludes failed deliveries from the denominator.",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "intended_audience_share_of_delivered_guides",
+  "secondary_operator": ">=",
+  "secondary_limit_pct": "84"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_431"
+   },
+   "result": [
+    {
+     "scope_id": "scope_550",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_551",
+     "region": "Berlin",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_550",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    "delivery_1151",
+    "delivery_1152"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_551",
+    "as_of": "2026-02-20"
+   },
+   "result": [
+    "delivery_1153"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_550",
+     "spend": 518.95,
+     "outcomes": 55,
+     "primary": 9.44,
+     "secondary": 85.71,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_551",
+     "spend": 518.95,
+     "outcomes": 130,
+     "primary": 3.99,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "confirmed",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_550",
+     "spend": 518.95,
+     "outcomes": 75,
+     "primary": 6.92,
+     "secondary": 78.69,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_550",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_431",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 55,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.44,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 85.71,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_550"
+    },
+    "spend_usd": 518.95,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.92,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "intended_audience_share_of_delivered_guides",
+     "value": 78.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": ">=",
+     "limit": 84.0,
+     "meets_limit": false
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_431",
+    "detail": "Budget $140, objective cost_per_outcome, intended_audience_share_of_delivered_guides >= 84%, cutoff 2026-02-20."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_550",
+    "detail": "Eligible United States linkedin_feed iOS placement; cap $140."
+   },
+   {
+    "source_id": "delivery_1151",
+    "detail": "ad_24 ran in United States on 2026-01-08: $518.95 spend, 33,863 impressions, 1661 clicks."
+   },
+   {
+    "source_id": "outcome-report_2405",
+    "detail": "United States ad_24: 55 qualifying outcomes reported 2026-01-18."
+   },
+   {
+    "source_id": "secondary-report_2503",
+    "detail": "United States ad_24 intended_audience_share_of_delivered_guides: 108 of 126 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_2404",
+    "detail": "United States ad_25: 75 qualifying outcomes reported 2026-01-11."
+   },
+   {
+    "source_id": "secondary-report_2504",
+    "detail": "United States ad_25 intended_audience_share_of_delivered_guides: 96 of 122 over 7 days."
+   }
+  ],
+  "rationale": "Fund $140 to ad_24 in United States ($9.44 per outcome, 85.71% intended audience share of delivered guides). ad_25 in United States ranks higher on the primary metric but misses the >= 84% limit at 78.69%."
+ }
+}

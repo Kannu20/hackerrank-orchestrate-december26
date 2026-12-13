@@ -1,0 +1,235 @@
+{
+ "case_id": "case_385",
+ "request": {
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "question": "Which additional spend can we actually use for fulfilled first app orders before the next operating cutoff? Use the first paid app order after an ad-attributed new install, once the order is fulfilled.",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_first_app_order_from_new_install",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_21"
+   },
+   "result": {
+    "found": true,
+    "file": "puma"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_385"
+   },
+   "result": [
+    {
+     "scope_id": "scope_890",
+     "region": "Colorado",
+     "eligible": 1,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_891",
+     "region": "Texas",
+     "eligible": 1,
+     "max_spend_usd": 115.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_890",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    "delivery_1679"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_891",
+    "as_of": "2026-10-15"
+   },
+   "result": [
+    "delivery_1680"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 2
+   },
+   "result": [
+    {
+     "ad": "ad_97",
+     "scope": "scope_890",
+     "spend": 1435.56,
+     "outcomes": 252,
+     "primary": 5.7,
+     "secondary": 6.12,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_98",
+     "scope": "scope_891",
+     "spend": 1435.56,
+     "outcomes": 180,
+     "primary": 7.98,
+     "secondary": 6.45,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_98",
+     "scope": "scope_891",
+     "usd": 65
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 2
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_385",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "allocation_usd": 65
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_97",
+    "scope": {
+     "scope_id": "scope_890"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 252,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.12,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_98",
+    "scope": {
+     "scope_id": "scope_891"
+    },
+    "spend_usd": 1435.56,
+    "qualifying_outcomes": 180,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.98,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.45,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_385",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15."
+   },
+   {
+    "source_id": "campaign_21",
+    "detail": "Campaign brief puma.md"
+   },
+   {
+    "source_id": "scope_890",
+    "detail": "Eligible Colorado google_display iOS placement; cap none."
+   },
+   {
+    "source_id": "scope_891",
+    "detail": "Eligible Texas google_display Android placement; cap $115."
+   },
+   {
+    "source_id": "ad-limit_317",
+    "detail": "ad_98 limit $65 effective 2026-10-14: Approved local backup capacity."
+   },
+   {
+    "source_id": "delivery_1680",
+    "detail": "ad_98 ran in Texas on 2026-07-22: $1,435.56 spend, 124,828 impressions, 3119 clicks."
+   },
+   {
+    "source_id": "outcome-report_3530",
+    "detail": "Colorado ad_97: 252 qualifying outcomes reported 2026-07-26."
+   },
+   {
+    "source_id": "secondary-report_1748",
+    "detail": "Colorado ad_97 seven_day_uninstall_rate: 36 of 588 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_3532",
+    "detail": "Texas ad_98: 180 qualifying outcomes reported 2026-07-26."
+   },
+   {
+    "source_id": "secondary-report_1749",
+    "detail": "Texas ad_98 seven_day_uninstall_rate: 48 of 744 over 7 days."
+   }
+  ],
+  "rationale": "Fund $65 to ad_98 in Texas ($7.98 per outcome, 6.45% seven day uninstall rate). ad_97 in Colorado ranks higher on the primary metric but has no spend room. $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

@@ -1,0 +1,16 @@
+log.txt
+output.csv
+code.zip
+chat_transcript.zip
+agent-trace/
+agent-trace.zip
+submission-stage/
+code/.llm_cache/
+code/evaluation/usage.json
+.env
+__pycache__/
+sample_run.csv
+sample_traces/
+sample_eval.md
+_to_delete/
+backups/

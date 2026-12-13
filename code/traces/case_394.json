@@ -1,0 +1,445 @@
+{
+ "case_id": "case_394",
+ "request": {
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "question": "Seattle is reopening its pickup placement. Which of the delivered Starbucks cuts should run next, and what did the comparison actually establish? Check what played in the placement and the current creative handoff. Credit one first paid app order after an attributed new install, once a participating store fulfills it. Decide what can go live today and cite the specific timestamp, image detail, or line of copy. Report both completed arms and what actually changed. Propose one follow-up A/B test on the rollout-ready creative. Keep the currently approved cue, audience, placement, offer, destination, and CTA fixed wherever they are not the single proposed change.",
+  "as_of": "2026-06-05",
+  "decision_deadline": "2026-06-07",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "first_fulfilled_attributed_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "seven_day_uninstall_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_03"
+   },
+   "result": {
+    "found": true,
+    "file": "starbucks"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_394"
+   },
+   "result": [
+    {
+     "scope_id": "scope_895",
+     "region": "Seattle",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_896",
+     "region": "Seattle",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_897",
+     "region": "Boston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_895",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    "delivery_1687",
+    "delivery_1688"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_896",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    "delivery_1689",
+    "delivery_1690"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_897",
+    "as_of": "2026-06-05"
+   },
+   "result": [
+    "delivery_1691",
+    "delivery_1692"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_12",
+     "scope": "scope_895",
+     "spend": 312.12,
+     "outcomes": 44,
+     "primary": 7.09,
+     "secondary": 6.54,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_12",
+     "scope": "scope_897",
+     "spend": 589.56,
+     "outcomes": 124,
+     "primary": 4.75,
+     "secondary": 6.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_895",
+     "spend": 312.12,
+     "outcomes": 76,
+     "primary": 4.11,
+     "secondary": 5.13,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_13",
+     "scope": "scope_897",
+     "spend": 832.32,
+     "outcomes": 88,
+     "primary": 9.46,
+     "secondary": 7.37,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_192",
+     "scope": "scope_896",
+     "spend": 593.44,
+     "outcomes": 28,
+     "primary": 21.19,
+     "secondary": 5.13,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_193",
+     "scope": "scope_896",
+     "spend": 593.44,
+     "outcomes": 38,
+     "primary": 15.62,
+     "secondary": 6.54,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_193",
+     "scope": "scope_896",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": [
+    "ab-test_394"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 2581,
+    "output_tokens": 351,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_193",
+      "element": "video opening",
+      "reference": "00:07.1–00:10.0",
+      "proposed_change": "Cut a version that opens with the 00:07.1–00:10.0 segment of the current video.",
+      "reason": "That segment drew 62 CTA clicks per 6513 playbacks (1.0 per 100), the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+      "source_id": "video-segment_515"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_193 video opening",
+       "ad_193 with revised video opening"
+      ],
+      "varied": [
+       "video opening"
+      ],
+      "held_fixed": [
+       "Seattle audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and seven_day_uninstall_rate <= 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Seattle pickup placement runs ad_193 with $130 allocated, delivering a cost per outcome of $15.62 and a seven-day uninstall rate of 6.54%. The completed comparison tested ad_193 against ad_192 (which cost $21.19 per outcome with a 5.13% uninstall rate), establishing ad_193 as the superior option under the limit."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_394",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_192",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 28,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 21.19,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 5.13,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_193",
+    "scope": {
+     "scope_id": "scope_896"
+    },
+    "spend_usd": 593.44,
+    "qualifying_outcomes": 38,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 15.62,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "seven_day_uninstall_rate",
+     "value": 6.54,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_193",
+    "element": "video opening",
+    "reference": "00:07.1–00:10.0",
+    "proposed_change": "Cut a version that opens with the 00:07.1–00:10.0 segment of the current video.",
+    "reason": "That segment drew 62 CTA clicks per 6513 playbacks (1.0 per 100), the strongest later segment; fund the edit only if qualifying outcomes confirm it.",
+    "source_id": "video-segment_515"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_394",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "planned comparison changed the presentation"
+    ],
+    "held_fixed": [
+     "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_193"
+      ],
+      "delivery_ids": [
+       "delivery_1690"
+      ],
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 38,
+      "cost_per_outcome_usd": 15.62,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 6.54,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_192"
+      ],
+      "delivery_ids": [
+       "delivery_1689"
+      ],
+      "spend_usd": 593.44,
+      "qualifying_outcomes": 28,
+      "cost_per_outcome_usd": 21.19,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 5.13,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_193) spent $593.44 for 38 qualifying outcomes ($15.62 each); seven_day_uninstall_rate 6.54% meets the <= 10% limit. arm_02 (ad_192) spent $593.44 for 28 qualifying outcomes ($21.19 each); seven_day_uninstall_rate 5.13% meets the <= 10% limit. Among arms that clear the limit, arm_01 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_193 video opening",
+     "ad_193 with revised video opening"
+    ],
+    "varied": [
+     "video opening"
+    ],
+    "held_fixed": [
+     "Seattle audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and seven_day_uninstall_rate <= 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_394",
+    "detail": "Budget $130, objective cost_per_outcome, seven_day_uninstall_rate <= 10%, cutoff 2026-06-05."
+   },
+   {
+    "source_id": "campaign_03",
+    "detail": "Campaign brief starbucks.md"
+   },
+   {
+    "source_id": "scope_896",
+    "detail": "Eligible Seattle instagram_feed iOS placement; cap $130."
+   },
+   {
+    "source_id": "ad-limit_775",
+    "detail": "ad_193 limit $130 effective 2026-06-02: Preliminary slot spec superseded by the signed handoff. The publisher has sold a maximum 4"
+   },
+   {
+    "source_id": "ad-limit_778",
+    "detail": "ad_193 limit $130 effective 2026-06-04: Signed trafficking handoff for both trial variants in this placement. Publisher clearance "
+   },
+   {
+    "source_id": "delivery_1690",
+    "detail": "ad_193 ran in Seattle on 2026-05-18: $593.44 spend, 45,672 impressions, 1561 clicks."
+   },
+   {
+    "source_id": "outcome-report_5220",
+    "detail": "Seattle ad_192: 28 qualifying outcomes reported 2026-06-05."
+   },
+   {
+    "source_id": "secondary-report_1758",
+    "detail": "Seattle ad_192 seven_day_uninstall_rate: 16 of 312 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_5221",
+    "detail": "Seattle ad_193: 38 qualifying outcomes reported 2026-06-05."
+   },
+   {
+    "source_id": "secondary-report_1759",
+    "detail": "Seattle ad_193 seven_day_uninstall_rate: 35 of 535 over 7 days."
+   },
+   {
+    "source_id": "ab-test_394",
+    "detail": "Completed comparison reported 2026-06-04: planned comparison changed the presentation."
+   },
+   {
+    "source_id": "video-segment_515",
+    "detail": "Segment 00:07.1–00:10.0 drew 62 CTA clicks from 6513 playbacks."
+   },
+   {
+    "source_id": "ad_193",
+    "detail": "Creative for ad_193: media/starbucks/scheduled-pickup-1094349916323568.mp4; CTA 'Install Now'."
+   }
+  ],
+  "rationale": "Seattle pickup placement runs ad_193 with $130 allocated, delivering a cost per outcome of $15.62 and a seven-day uninstall rate of 6.54%. The completed comparison tested ad_193 against ad_192 (which cost $21.19 per outcome with a 5.13% uninstall rate), establishing ad_193 as the superior option under the limit."
+ }
+}

@@ -1,0 +1,313 @@
+{
+ "case_id": "case_595",
+ "request": {
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Would showing the correct parlour name first reduce location errors? Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative. Count one eligible paid parlour purchase per campaign code, verified by the store receipt.",
+  "as_of": "2026-05-21",
+  "decision_deadline": "2026-05-23",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "verified_eligible_in_store_purchase",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "invalid_campaign_code_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_16"
+   },
+   "result": {
+    "found": true,
+    "file": "amul"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_595"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1355",
+     "region": "Nashik",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1356",
+     "region": "Parbhani",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_1357",
+     "region": "Nashik",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1355",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    "delivery_2339"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1356",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    "delivery_2340"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1357",
+    "as_of": "2026-05-21"
+   },
+   "result": [
+    "delivery_2341"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1355",
+     "spend": 249.36,
+     "outcomes": 48,
+     "primary": 5.2,
+     "secondary": 7.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_72",
+     "scope": "scope_1356",
+     "spend": 249.36,
+     "outcomes": 48,
+     "primary": 5.2,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_73",
+     "scope": "scope_1357",
+     "spend": 288.9,
+     "outcomes": 66,
+     "primary": 4.38,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_71",
+     "scope": "scope_1355",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1444,
+    "output_tokens": 268,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_71",
+      "element": "ad_copy",
+      "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+      "proposed_change": "Keep the Panchvati, Nashik parlour wording and storefront creative visible.",
+      "reason": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+      "source_id": "ad_71"
+     },
+     "proposed_test": {
+      "arms": [
+       "ad_71",
+       "ad_72"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "channel",
+       "os",
+       "budget"
+      ],
+      "decision_rule": "cost_per_outcome <= 5.20 and invalid_campaign_code_rate <= 10%"
+     },
+     "rationale": "We funded $150 to ad_71 in Nashik, achieving a confirmed cost per outcome of $5.20 and an invalid campaign code rate of 7.69%. The main rejected option, ad_72 in Parbhani, was not funded despite an identical cost per outcome of $5.20 because ad_71 satisfies the specific Nashik parlour placement review requirements."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_595",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "scope": {
+     "scope_id": "scope_1355"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 7.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_72",
+    "scope": {
+     "scope_id": "scope_1356"
+    },
+    "spend_usd": 249.36,
+    "qualifying_outcomes": 48,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.2,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "invalid_campaign_code_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_71",
+    "element": "ad_copy",
+    "reference": "In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.",
+    "proposed_change": "Keep the Panchvati, Nashik parlour wording and storefront creative visible.",
+    "reason": "Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording and storefront creative.",
+    "source_id": "ad_71"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_595",
+    "detail": "Budget $150, objective cost_per_outcome, invalid_campaign_code_rate <= 10%, cutoff 2026-05-21."
+   },
+   {
+    "source_id": "campaign_16",
+    "detail": "Campaign brief amul.md"
+   },
+   {
+    "source_id": "scope_1355",
+    "detail": "Eligible Nashik facebook_feed Android placement; cap $150."
+   },
+   {
+    "source_id": "scope_1356",
+    "detail": "Eligible Parbhani facebook_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "delivery_2339",
+    "detail": "ad_71 ran in Nashik on 2026-03-15: $249.36 spend, 48,086 impressions, 838 clicks."
+   },
+   {
+    "source_id": "outcome-report_4912",
+    "detail": "Nashik ad_71: 48 qualifying outcomes reported 2026-03-18."
+   },
+   {
+    "source_id": "secondary-report_2353",
+    "detail": "Nashik ad_71 invalid_campaign_code_rate: 12 of 156 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4914",
+    "detail": "Parbhani ad_72: 48 qualifying outcomes reported 2026-03-18."
+   },
+   {
+    "source_id": "secondary-report_2354",
+    "detail": "Parbhani ad_72 invalid_campaign_code_rate: 12 of 150 over 3 days."
+   },
+   {
+    "source_id": "ad_71",
+    "detail": "Creative of ad_71"
+   }
+  ],
+  "rationale": "We funded $150 to ad_71 in Nashik, achieving a confirmed cost per outcome of $5.20 and an invalid campaign code rate of 7.69%. The main rejected option, ad_72 in Parbhani, was not funded despite an identical cost per outcome of $5.20 because ad_71 satisfies the specific Nashik parlour placement review requirements."
+ }
+}

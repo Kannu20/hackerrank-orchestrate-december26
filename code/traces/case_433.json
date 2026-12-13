@@ -1,0 +1,317 @@
+{
+ "case_id": "case_433",
+ "request": {
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "question": "Postman needs its US general-guide rollout and an A/B design for a first line aimed at platform engineering leads. Keep the general PDF and current CTA. Use the signed test inventory, choose the largest feasible slot with a settled result by February 25, or explain what inventory or timing change would make a trial possible. Credit the first confirmed delivery of the advertised guide per eligible person.",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_433"
+   },
+   "result": [
+    {
+     "scope_id": "scope_253",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 110.0
+    },
+    {
+     "scope_id": "scope_254",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_255",
+     "region": "United States",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_256",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_253",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_715"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_254",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_716"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_255",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_717"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_256",
+    "as_of": "2026-02-22"
+   },
+   "result": [
+    "delivery_718"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_253",
+     "spend": 90.0,
+     "outcomes": 17,
+     "primary": 5.29,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 110.0
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_256",
+     "spend": 75.0,
+     "outcomes": 30,
+     "primary": 2.5,
+     "secondary": 3.23,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_254",
+     "spend": 90.0,
+     "outcomes": 13,
+     "primary": 6.92,
+     "secondary": 7.14,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_27",
+     "scope": "scope_255",
+     "spend": 214.0,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_253",
+     "usd": 110
+    },
+    {
+     "unallocated": 30.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "rationale mentions unknown ads [] or internal machinery; kept deterministic rationale",
+    "input_tokens": 1401,
+    "output_tokens": 277,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_24",
+      "element": "ad_copy",
+      "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+      "proposed_change": "Test a direct address for platform engineering leads as requested.",
+      "reason": "Targeting platform engineering leads with a specialized first line while preserving the general PDF and current CTA.",
+      "source_id": "ad_24"
+     },
+     "proposed_test": {
+      "arms": [
+       "Arm A: Original Copy",
+       "Arm B: Direct Address Copy"
+      ],
+      "varied": [
+       "ad_copy"
+      ],
+      "held_fixed": [
+       "media_path",
+       "cta",
+       "scope_id",
+       "budget_usd"
+      ],
+      "decision_rule": "Choose the arm with lower unique_confirmed_intended_guide_download cost per outcome provided failed_guide_delivery_rate <= 8%"
+     },
+     "rationale": "Fund $110 to ad_24 in United States at $5.29 per outcome with a 5.56% failed guide delivery rate, leaving $30 unallocated because no further eligible, limit-passing room exists. A new A/B test is designed to evaluate a first line aimed at platform engineering leads while keeping the general PDF and current CTA."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_433",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "allocation_usd": 110
+   }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_253"
+    },
+    "spend_usd": 90.0,
+    "qualifying_outcomes": 17,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.29,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "element": "ad_copy",
+    "reference": "Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.",
+    "proposed_change": "Test a direct address for platform engineering leads as requested.",
+    "reason": "Targeting platform engineering leads with a specialized first line while preserving the general PDF and current CTA.",
+    "source_id": "ad_24"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_433",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-22."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_253",
+    "detail": "Eligible United States facebook_feed web placement; cap $110."
+   },
+   {
+    "source_id": "ad-limit_697",
+    "detail": "ad_24 limit $110 effective 2026-02-19: Provisional accelerated quote: $19 and 28 available per arm. The audience roster had not b"
+   },
+   {
+    "source_id": "ad-limit_698",
+    "detail": "ad_24 limit $110 effective 2026-02-21: Both slots attach to this general PDF version and share the same US population rules. Star"
+   },
+   {
+    "source_id": "delivery_715",
+    "detail": "ad_24 ran in United States on 2026-02-16: $90 spend, 6,000 impressions, 126 clicks."
+   },
+   {
+    "source_id": "outcome-report_1486",
+    "detail": "United States ad_24: 17 qualifying outcomes reported 2026-02-18."
+   },
+   {
+    "source_id": "secondary-report_813",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 1 of 18 over 2 days."
+   },
+   {
+    "source_id": "ad_24",
+    "detail": "Creative of ad_24"
+   }
+  ],
+  "rationale": "Fund $110 to ad_24 in United States ($5.29 per outcome, 5.56% failed guide delivery rate). $30 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

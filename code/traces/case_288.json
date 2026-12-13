@@ -1,0 +1,322 @@
+{
+ "case_id": "case_288",
+ "request": {
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for households with four active lines and completed ports? Use delivery_2155 as the reference extract for this review. Credit one eligible household when four distinct lines are active and the required transfers are complete within seven days of the ad click.",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "four_distinct_lines_active_and_ports_complete",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "number_transfer_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_06"
+   },
+   "result": {
+    "found": true,
+    "file": "att"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_288"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1219",
+     "region": "Dallas–Fort Worth",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1220",
+     "region": "Dallas–Fort Worth",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_1221",
+     "region": "Houston",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1219",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    "delivery_2155"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1220",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    "delivery_2152",
+    "delivery_2153"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1221",
+    "as_of": "2026-03-15"
+   },
+   "result": [
+    "delivery_2154"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1219",
+     "spend": 535.0,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_28",
+     "scope": "scope_1220",
+     "spend": 566.5,
+     "outcomes": 105,
+     "primary": 5.4,
+     "secondary": 6.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1220",
+     "spend": 566.5,
+     "outcomes": 85,
+     "primary": 6.66,
+     "secondary": 6.67,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_29",
+     "scope": "scope_1221",
+     "spend": 667.2,
+     "outcomes": 155,
+     "primary": 4.3,
+     "secondary": 8.04,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_28",
+     "scope": "scope_1220",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1656,
+    "output_tokens": 277,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_28",
+      "element": "ad_copy",
+      "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+      "proposed_change": "Keep current copy emphasizing four eligible phones",
+      "reason": "Ad 28 achieved a better cost per outcome of $5.40 compared to ad 29's $6.66.",
+      "source_id": "ad_28"
+     },
+     "proposed_test": null,
+     "rationale": "delivery_2155 is not a usable benchmark: its scope scope_1219 (Family plan shoppers comparing four-line costs) is not an eligible audience for this request; it reports no four_distinct_lines_active_and_ports_complete outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. We allocate the full $145.00 budget to ad_28 in scope_1220, which delivers a cost per outcome of $5.40 with a 6.67% number transfer failure rate meeting the limit, while rejecting ad_29 which has a higher cost per outcome of $6.66."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_288",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.4,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_29",
+    "scope": {
+     "scope_id": "scope_1220"
+    },
+    "spend_usd": 566.5,
+    "qualifying_outcomes": 85,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.66,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "number_transfer_failure_rate",
+     "value": 6.67,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_28",
+    "element": "ad_copy",
+    "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.",
+    "proposed_change": "Keep current copy emphasizing four eligible phones",
+    "reason": "Ad 28 achieved a better cost per outcome of $5.40 compared to ad 29's $6.66.",
+    "source_id": "ad_28"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_288",
+    "detail": "Budget $145, objective cost_per_outcome, number_transfer_failure_rate <= 10%, cutoff 2026-03-15."
+   },
+   {
+    "source_id": "campaign_06",
+    "detail": "Campaign brief att.md"
+   },
+   {
+    "source_id": "scope_1220",
+    "detail": "Eligible Dallas–Fort Worth facebook_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "delivery_2152",
+    "detail": "ad_28 ran in Dallas–Fort Worth on 2026-03-04: $566.50 spend, 37,375 impressions, 850 clicks."
+   },
+   {
+    "source_id": "outcome-report_4526",
+    "detail": "delivery_2155 landing_engaged_session: 145 (Engaged sessions. The final day is a partial export. Reporting window 2026-02-05 through 2026-02-11.)"
+   },
+   {
+    "source_id": "outcome-report_4527",
+    "detail": "delivery_2155 landing_page_session: 3710 (Session denominator for this dashboard. The final day is incomplete.)"
+   },
+   {
+    "source_id": "delivery_2155",
+    "detail": "Reference extract: ad_28 (AT&T, campaign) in scope_1219 on 2026-02-11, 36,880 impressions, 880 clicks, $535 spend."
+   },
+   {
+    "source_id": "outcome-report_4520",
+    "detail": "Dallas–Fort Worth ad_28: 105 qualifying outcomes reported 2026-03-12."
+   },
+   {
+    "source_id": "secondary-report_2194",
+    "detail": "Dallas–Fort Worth ad_28 number_transfer_failure_rate: 15 of 225 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4522",
+    "detail": "Dallas–Fort Worth ad_29: 85 qualifying outcomes reported 2026-03-12."
+   },
+   {
+    "source_id": "secondary-report_2195",
+    "detail": "Dallas–Fort Worth ad_29 number_transfer_failure_rate: 20 of 300 over 3 days."
+   },
+   {
+    "source_id": "ad_28",
+    "detail": "Creative of ad_28"
+   }
+  ],
+  "rationale": "delivery_2155 is not a usable benchmark: its scope scope_1219 (Family plan shoppers comparing four-line costs) is not an eligible audience for this request; it reports no four_distinct_lines_active_and_ports_complete outcomes (only landing_engaged_session, landing_page_session); its export covers a partial window. We allocate the full $145.00 budget to ad_28 in scope_1220, which delivers a cost per outcome of $5.40 with a 6.67% number transfer failure rate meeting the limit, while rejecting ad_29 which has a higher cost per outcome of $6.66."
+ }
+}

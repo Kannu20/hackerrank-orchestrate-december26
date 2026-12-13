@@ -1,0 +1,280 @@
+{
+ "case_id": "case_581",
+ "request": {
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "question": "Which existing ad can we fund under the placement review, and what exactly should we keep visible? Should retailer availability appear before the festive montage? Placement approval requires the shipped creative to use festive get-together multipack video. Count each paid order for the featured multipack once it is fulfilled.",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "budget_usd": "145",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_featured_multipack_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "stock_related_cancellation_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_15"
+   },
+   "result": {
+    "found": true,
+    "file": "red-bull"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_581"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1344",
+     "region": "Greater London",
+     "eligible": 1,
+     "max_spend_usd": 145.0
+    },
+    {
+     "scope_id": "scope_1345",
+     "region": "West Midlands",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1344",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2325",
+    "delivery_2326"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1345",
+    "as_of": "2026-12-18"
+   },
+   "result": [
+    "delivery_2327"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1344",
+     "spend": 609.76,
+     "outcomes": 136,
+     "primary": 4.48,
+     "secondary": 5.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_68",
+     "scope": "scope_1344",
+     "spend": 609.76,
+     "outcomes": 136,
+     "primary": 4.48,
+     "secondary": 6.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 145.0
+    },
+    {
+     "ad": "ad_70",
+     "scope": "scope_1345",
+     "spend": 724.16,
+     "outcomes": 184,
+     "primary": 3.94,
+     "secondary": 5.79,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 145.0
+   },
+   "result": [
+    {
+     "ad": "ad_67",
+     "scope": "scope_1344",
+     "usd": 145
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1365,
+    "output_tokens": 184,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_67",
+      "element": "Ad copy line",
+      "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+      "proposed_change": "Keep the line visible exactly as shipped without repositioning retailer availability before the festive montage.",
+      "reason": "Placement approval requires the shipped creative to use the festive get-together multipack video and keep the specified copy visible.",
+      "source_id": "ad_67"
+     },
+     "proposed_test": null,
+     "rationale": "We fund $145 to ad_67 in Greater London because it achieves $4.48 per outcome with a 5.0% stock-related cancellation rate. The alternative ad_68 was rejected due to achieving a higher secondary rate of 6.0% while matching primary performance."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_581",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "allocation_usd": 145
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_68",
+    "scope": {
+     "scope_id": "scope_1344"
+    },
+    "spend_usd": 609.76,
+    "qualifying_outcomes": 136,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.48,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "stock_related_cancellation_rate",
+     "value": 6.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_67",
+    "element": "Ad copy line",
+    "reference": "Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.",
+    "proposed_change": "Keep the line visible exactly as shipped without repositioning retailer availability before the festive montage.",
+    "reason": "Placement approval requires the shipped creative to use the festive get-together multipack video and keep the specified copy visible.",
+    "source_id": "ad_67"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_581",
+    "detail": "Budget $145, objective cost_per_outcome, stock_related_cancellation_rate <= 8%, cutoff 2026-12-18."
+   },
+   {
+    "source_id": "campaign_15",
+    "detail": "Campaign brief red-bull.md"
+   },
+   {
+    "source_id": "scope_1344",
+    "detail": "Eligible Greater London facebook_feed iOS placement; cap $145."
+   },
+   {
+    "source_id": "delivery_2325",
+    "detail": "ad_67 ran in Greater London on 2026-12-02: $609.76 spend, 49,563 impressions, 1556 clicks."
+   },
+   {
+    "source_id": "outcome-report_4883",
+    "detail": "Greater London ad_67: 136 qualifying outcomes reported 2026-12-07."
+   },
+   {
+    "source_id": "secondary-report_2341",
+    "detail": "Greater London ad_67 stock_related_cancellation_rate: 24 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4885",
+    "detail": "Greater London ad_68: 136 qualifying outcomes reported 2026-12-07."
+   },
+   {
+    "source_id": "secondary-report_2342",
+    "detail": "Greater London ad_68 stock_related_cancellation_rate: 24 of 400 over 3 days."
+   },
+   {
+    "source_id": "ad_67",
+    "detail": "Creative of ad_67"
+   }
+  ],
+  "rationale": "We fund $145 to ad_67 in Greater London because it achieves $4.48 per outcome with a 5.0% stock-related cancellation rate. The alternative ad_68 was rejected due to achieving a higher secondary rate of 6.0% while matching primary performance."
+ }
+}

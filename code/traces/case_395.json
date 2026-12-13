@@ -1,0 +1,280 @@
+{
+ "case_id": "case_395",
+ "request": {
+  "case_id": "case_395",
+  "campaign_id": "campaign_19",
+  "question": "Which creative earns the next $120 when the client is optimizing for first paid delivered eligible app orders and caps the first-order delivery failure rate at 10%? A first app order counts after an attributed ad click if the order is paid, delivered, and eligible.",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "first_paid_delivered_eligible_app_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "first_order_delivery_failure_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_19"
+   },
+   "result": {
+    "found": true,
+    "file": "flipkart"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_395"
+   },
+   "result": [
+    {
+     "scope_id": "scope_530",
+     "region": "Hyderabad",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_531",
+     "region": "Pune",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_530",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    "delivery_1121",
+    "delivery_1122"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_531",
+    "as_of": "2026-11-21"
+   },
+   "result": [
+    "delivery_1123"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_85",
+     "scope": "scope_530",
+     "spend": 826.54,
+     "outcomes": 221,
+     "primary": 3.74,
+     "secondary": 11.0,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_85",
+     "scope": "scope_531",
+     "spend": 1033.24,
+     "outcomes": 299,
+     "primary": 3.46,
+     "secondary": 9.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_86",
+     "scope": "scope_530",
+     "spend": 826.54,
+     "outcomes": 156,
+     "primary": 5.3,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_86",
+     "scope": "scope_530",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1305,
+    "output_tokens": 214,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_86",
+      "element": "ad_copy",
+      "reference": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+      "proposed_change": "Maintain the current ad copy focusing on home items and PIN code delivery check.",
+      "reason": "ad_86 meets the delivery failure rate limit while earning the allocated outcomes.",
+      "source_id": "ad_86"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $120 to ad_86 in Hyderabad, which achieves $5.30 per outcome and a compliant 8.0% first-order delivery failure rate. ad_85 is rejected because its failure rate of 11.0% misses the required <= 10% limit despite a lower primary metric cost of $3.74."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_395",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_85",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 221,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 11.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_86",
+    "scope": {
+     "scope_id": "scope_530"
+    },
+    "spend_usd": 826.54,
+    "qualifying_outcomes": 156,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.3,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "first_order_delivery_failure_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_86",
+    "element": "ad_copy",
+    "reference": "Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.",
+    "proposed_change": "Maintain the current ad copy focusing on home items and PIN code delivery check.",
+    "reason": "ad_86 meets the delivery failure rate limit while earning the allocated outcomes.",
+    "source_id": "ad_86"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_395",
+    "detail": "Budget $120, objective cost_per_outcome, first_order_delivery_failure_rate <= 10%, cutoff 2026-11-21."
+   },
+   {
+    "source_id": "campaign_19",
+    "detail": "Campaign brief flipkart.md"
+   },
+   {
+    "source_id": "scope_530",
+    "detail": "Eligible Hyderabad facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "delivery_1122",
+    "detail": "ad_86 ran in Hyderabad on 2026-09-29: $826.54 spend, 231,499 impressions, 7386 clicks."
+   },
+   {
+    "source_id": "outcome-report_2336",
+    "detail": "Hyderabad ad_85: 221 qualifying outcomes reported 2026-10-04."
+   },
+   {
+    "source_id": "secondary-report_1190",
+    "detail": "Hyderabad ad_85 first_order_delivery_failure_rate: 143 of 1300 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_2338",
+    "detail": "Hyderabad ad_86: 156 qualifying outcomes reported 2026-10-04."
+   },
+   {
+    "source_id": "secondary-report_1191",
+    "detail": "Hyderabad ad_86 first_order_delivery_failure_rate: 104 of 1300 over 3 days."
+   },
+   {
+    "source_id": "ad_86",
+    "detail": "Creative of ad_86"
+   }
+  ],
+  "rationale": "Fund $120 to ad_86 in Hyderabad, which achieves $5.30 per outcome and a compliant 8.0% first-order delivery failure rate. ad_85 is rejected because its failure rate of 11.0% misses the required <= 10% limit despite a lower primary metric cost of $3.74."
+ }
+}

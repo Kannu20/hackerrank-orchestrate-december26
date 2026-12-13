@@ -1,0 +1,368 @@
+{
+ "case_id": "case_178",
+ "request": {
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique confirmed AI factory guide downloads? Explain which breakdown matters. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.",
+  "as_of": "2026-08-22",
+  "decision_deadline": "2026-08-25",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_ai_factory_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_10"
+   },
+   "result": {
+    "found": true,
+    "file": "nvidia"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_178"
+   },
+   "result": [
+    {
+     "scope_id": "scope_744",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 120.0
+    },
+    {
+     "scope_id": "scope_745",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 0.0
+    },
+    {
+     "scope_id": "scope_746",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_744",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    "delivery_1452",
+    "delivery_1453"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_745",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    "delivery_1454",
+    "delivery_1455"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_746",
+    "as_of": "2026-08-22"
+   },
+   "result": [
+    "delivery_1456",
+    "delivery_1457"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_744",
+     "spend": 320.44,
+     "outcomes": 68,
+     "primary": 4.71,
+     "secondary": 4.76,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_745",
+     "spend": 320.44,
+     "outcomes": 32,
+     "primary": 10.01,
+     "secondary": 5.63,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_46",
+     "scope": "scope_746",
+     "spend": 854.48,
+     "outcomes": 80,
+     "primary": 10.68,
+     "secondary": 6.98,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_744",
+     "spend": 320.44,
+     "outcomes": 36,
+     "primary": 8.9,
+     "secondary": 6.25,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 120.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_745",
+     "spend": 320.44,
+     "outcomes": 84,
+     "primary": 3.81,
+     "secondary": 6.29,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_47",
+     "scope": "scope_746",
+     "spend": 605.24,
+     "outcomes": 116,
+     "primary": 5.22,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_46",
+     "scope": "scope_744",
+     "usd": 120
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_178",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "allocation_usd": 120
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 68,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.71,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 4.76,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_744"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 36,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.9,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.25,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_46",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 32,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.01,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.63,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_47",
+    "scope": {
+     "scope_id": "scope_745"
+    },
+    "spend_usd": 320.44,
+    "qualifying_outcomes": 84,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.29,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_178",
+    "detail": "Budget $120, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-08-22."
+   },
+   {
+    "source_id": "campaign_10",
+    "detail": "Campaign brief nvidia.md"
+   },
+   {
+    "source_id": "scope_744",
+    "detail": "Eligible Northeast facebook_feed iOS placement; cap $120."
+   },
+   {
+    "source_id": "scope_745",
+    "detail": "Eligible Northeast facebook_feed web placement; cap $0."
+   },
+   {
+    "source_id": "delivery_1452",
+    "detail": "ad_46 ran in Northeast on 2026-06-26: $320.44 spend, 36,153 impressions, 909 clicks."
+   },
+   {
+    "source_id": "outcome-report_3055",
+    "detail": "Northeast ad_46: 68 qualifying outcomes reported 2026-06-29."
+   },
+   {
+    "source_id": "secondary-report_1521",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 12 of 252 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3057",
+    "detail": "Northeast ad_47: 36 qualifying outcomes reported 2026-06-29."
+   },
+   {
+    "source_id": "secondary-report_1522",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 12 of 192 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3059",
+    "detail": "Northeast ad_46: 32 qualifying outcomes reported 2026-06-29."
+   },
+   {
+    "source_id": "secondary-report_1523",
+    "detail": "Northeast ad_46 failed_guide_delivery_rate: 32 of 568 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3061",
+    "detail": "Northeast ad_47: 84 qualifying outcomes reported 2026-06-29."
+   },
+   {
+    "source_id": "secondary-report_1524",
+    "detail": "Northeast ad_47 failed_guide_delivery_rate: 27 of 429 over 3 days."
+   }
+  ],
+  "rationale": "Fund $120 to ad_46 in Northeast ($4.71 per outcome, 4.76% failed guide delivery rate). ad_47 in Northeast ranks higher on the primary metric but has no spend room."
+ }
+}

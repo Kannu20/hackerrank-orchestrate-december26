@@ -1,0 +1,298 @@
+{
+ "case_id": "case_354",
+ "request": {
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "question": "A past campaign report looks stronger. Does it give us a usable benchmark for this client, and where should we spend for attended qualified demos? Use delivery_2199 as the reference extract for this review. Count one attended Token Spend Management demo per qualifying company.",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "budget_usd": "130",
+  "objective": "cost_per_outcome",
+  "success_event": "attended_qualified_token_spend_demo",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "qualified_demo_no_show_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "20"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_12"
+   },
+   "result": {
+    "found": true,
+    "file": "ramp"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_354"
+   },
+   "result": [
+    {
+     "scope_id": "scope_1251",
+     "region": "Northeast",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_1252",
+     "region": "Northeast",
+     "eligible": 1,
+     "max_spend_usd": 130.0
+    },
+    {
+     "scope_id": "scope_1253",
+     "region": "West Coast",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1251",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_2199"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1252",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_2196",
+    "delivery_2197"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_1253",
+    "as_of": "2026-01-17"
+   },
+   "result": [
+    "delivery_2198"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_1251",
+     "spend": 372.48,
+     "outcomes": 0,
+     "primary": null,
+     "secondary": null,
+     "meets": null,
+     "status": [
+      "unavailable",
+      "unavailable"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_54",
+     "scope": "scope_1252",
+     "spend": 394.4,
+     "outcomes": 80,
+     "primary": 4.93,
+     "secondary": 18.42,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1252",
+     "spend": 394.4,
+     "outcomes": 64,
+     "primary": 6.16,
+     "secondary": 15.69,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 130.0
+    },
+    {
+     "ad": "ad_55",
+     "scope": "scope_1253",
+     "spend": 464.52,
+     "outcomes": 120,
+     "primary": 3.87,
+     "secondary": 17.89,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 130.0
+   },
+   "result": [
+    {
+     "ad": "ad_54",
+     "scope": "scope_1252",
+     "usd": 130
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1581,
+    "output_tokens": 109,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": null,
+     "proposed_test": null,
+     "rationale": "delivery_2199 is not a usable benchmark because its scope is not an eligible audience and it reports no attended qualified demos. We fund $130 to ad_54 in the Northeast scope, which achieved a cost of $4.93 per outcome and a qualified demo no-show rate of 18.42%. The rejected alternative ad_55 had a higher cost of $6.16 per outcome."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_354",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "allocation_usd": 130
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_54",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.93,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 18.42,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_55",
+    "scope": {
+     "scope_id": "scope_1252"
+    },
+    "spend_usd": 394.4,
+    "qualifying_outcomes": 64,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 6.16,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "qualified_demo_no_show_rate",
+     "value": 15.69,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 20.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_354",
+    "detail": "Budget $130, objective cost_per_outcome, qualified_demo_no_show_rate <= 20%, cutoff 2026-01-17."
+   },
+   {
+    "source_id": "campaign_12",
+    "detail": "Campaign brief ramp.md"
+   },
+   {
+    "source_id": "scope_1252",
+    "detail": "Eligible Northeast facebook_feed web placement; cap $130."
+   },
+   {
+    "source_id": "delivery_2196",
+    "detail": "ad_54 ran in Northeast on 2026-01-06: $394.40 spend, 24,364 impressions, 328 clicks."
+   },
+   {
+    "source_id": "outcome-report_4620",
+    "detail": "delivery_2199 outbound_click: 536 (Paid outbound clicks. Reporting window 2025-12-10 through 2025-12-16.)"
+   },
+   {
+    "source_id": "delivery_2199",
+    "detail": "Reference extract: ad_54 (Ramp, campaign) in scope_1251 on 2025-12-16, 24,828 impressions, 536 clicks, $372.48 spend."
+   },
+   {
+    "source_id": "outcome-report_4614",
+    "detail": "Northeast ad_54: 80 qualifying outcomes reported 2026-01-11."
+   },
+   {
+    "source_id": "secondary-report_2230",
+    "detail": "Northeast ad_54 qualified_demo_no_show_rate: 28 of 152 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_4616",
+    "detail": "Northeast ad_55: 64 qualifying outcomes reported 2026-01-11."
+   },
+   {
+    "source_id": "secondary-report_2231",
+    "detail": "Northeast ad_55 qualified_demo_no_show_rate: 32 of 204 over 3 days."
+   }
+  ],
+  "rationale": "delivery_2199 is not a usable benchmark: its scope scope_1251 (Operations teams reviewing bills from supported AI providers) is not an eligible audience for this request; it reports no attended_qualified_token_spend_demo outcomes (only outbound_click). delivery_2199 is not a usable benchmark because its scope is not an eligible audience and it reports no attended qualified demos. We fund $130 to ad_54 in the Northeast scope, which achieved a cost of $4.93 per outcome and a qualified demo no-show rate of 18.42%. The rejected alternative ad_55 had a higher cost of $6.16 per outcome."
+ }
+}

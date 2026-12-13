@@ -1,0 +1,301 @@
+{
+ "case_id": "case_598",
+ "request": {
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "question": "DailyObjects wants buyers to check their phone model before picking a colour. What A/B test would show whether leading with compatibility helps? Use the mature evidence to fund the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps. Assess a separate test slot in Mumbai using the balance after those rollout allocations. A useful comparison requires at least $20 of media per arm plus a one-time $16 setup fee. Specify the comparison, what would justify switching, and whether the budget and any stated review date support it. Count eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window.",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "budget_usd": "207",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_stack_case_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_case_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_07"
+   },
+   "result": {
+    "found": true,
+    "file": "dailyobjects"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_598"
+   },
+   "result": [
+    {
+     "scope_id": "scope_303",
+     "region": "Mumbai",
+     "eligible": 1,
+     "max_spend_usd": 106.0
+    },
+    {
+     "scope_id": "scope_304",
+     "region": "Delhi NCR",
+     "eligible": 1,
+     "max_spend_usd": 82.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_303",
+    "as_of": "2026-05-13"
+   },
+   "result": [
+    "delivery_774",
+    "delivery_776"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_304",
+    "as_of": "2026-05-13"
+   },
+   "result": [
+    "delivery_775"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_303",
+     "spend": 100.0,
+     "outcomes": 20,
+     "primary": 5.0,
+     "secondary": 6.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_303",
+     "spend": 100.0,
+     "outcomes": 27,
+     "primary": 3.7,
+     "secondary": 12.73,
+     "meets": false,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 106.0
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_304",
+     "spend": 100.0,
+     "outcomes": 14,
+     "primary": 7.14,
+     "secondary": 6.82,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 82.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 207.0
+   },
+   "result": [
+    {
+     "ad": "ad_33",
+     "scope": "scope_303",
+     "usd": 60
+    },
+    {
+     "ad": "ad_34",
+     "scope": "scope_304",
+     "usd": 82
+    },
+    {
+     "unallocated": 65.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_598",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "allocation_usd": 82
+   }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_33",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 20,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.0,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_303"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 27,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.7,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 12.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": false
+    }
+   },
+   {
+    "ad_variant_id": "ad_34",
+    "scope": {
+     "scope_id": "scope_304"
+    },
+    "spend_usd": 100.0,
+    "qualifying_outcomes": 14,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.14,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_case_return_rate",
+     "value": 6.82,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_598",
+    "detail": "Budget $207, objective cost_per_outcome, eligible_case_return_rate <= 10%, cutoff 2026-05-13."
+   },
+   {
+    "source_id": "campaign_07",
+    "detail": "Campaign brief dailyobjects.md"
+   },
+   {
+    "source_id": "scope_303",
+    "detail": "Eligible Mumbai facebook_feed iOS placement; cap $106."
+   },
+   {
+    "source_id": "scope_304",
+    "detail": "Eligible Delhi NCR facebook_feed iOS placement; cap $82."
+   },
+   {
+    "source_id": "ad-limit_33",
+    "detail": "ad_33 limit $98 effective 2026-05-08: Provisional clearance before the placement review."
+   },
+   {
+    "source_id": "ad-limit_34",
+    "detail": "ad_33 limit $60 effective 2026-05-12: Signed placement clearance for the current rollout."
+   },
+   {
+    "source_id": "delivery_774",
+    "detail": "ad_33 ran in Mumbai on 2026-05-02: $100 spend, 6,655 impressions, 198 clicks."
+   },
+   {
+    "source_id": "delivery_775",
+    "detail": "ad_34 ran in Delhi NCR on 2026-05-02: $100 spend, 7,065 impressions, 237 clicks."
+   },
+   {
+    "source_id": "outcome-report_1547",
+    "detail": "Mumbai ad_33: 20 qualifying outcomes reported 2026-05-09."
+   },
+   {
+    "source_id": "secondary-report_843",
+    "detail": "Mumbai ad_33 eligible_case_return_rate: 3 of 47 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1551",
+    "detail": "Mumbai ad_34: 27 qualifying outcomes reported 2026-05-09."
+   },
+   {
+    "source_id": "secondary-report_845",
+    "detail": "Mumbai ad_34 eligible_case_return_rate: 7 of 55 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1549",
+    "detail": "Delhi NCR ad_34: 14 qualifying outcomes reported 2026-05-09."
+   },
+   {
+    "source_id": "secondary-report_844",
+    "detail": "Delhi NCR ad_34 eligible_case_return_rate: 3 of 44 over 7 days."
+   }
+  ],
+  "rationale": "Fund $60 to ad_33 in Mumbai ($5 per outcome, 6.38% eligible case return rate); $82 to ad_34 in Delhi NCR ($7.14 per outcome, 6.82% eligible case return rate). ad_34 in Mumbai ranks higher on the primary metric but misses the <= 10% limit at 12.73%. $65 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

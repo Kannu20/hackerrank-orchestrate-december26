@@ -1,0 +1,326 @@
+{
+ "case_id": "case_316",
+ "request": {
+  "case_id": "case_316",
+  "campaign_id": "campaign_05",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for unique intended PDF downloads? Explain which breakdown matters. Credit one download per eligible person when delivery of the guide advertised to them is confirmed.",
+  "as_of": "2026-02-21",
+  "decision_deadline": "2026-02-24",
+  "budget_usd": "140",
+  "objective": "cost_per_outcome",
+  "success_event": "unique_confirmed_intended_guide_download",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "failed_guide_delivery_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "8"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_05"
+   },
+   "result": {
+    "found": true,
+    "file": "postman"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_316"
+   },
+   "result": [
+    {
+     "scope_id": "scope_840",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 0.0
+    },
+    {
+     "scope_id": "scope_841",
+     "region": "United States",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    },
+    {
+     "scope_id": "scope_842",
+     "region": "Canada",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_843",
+     "region": "Canada",
+     "eligible": 1,
+     "max_spend_usd": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_840",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_1604"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_841",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_1605"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_842",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_1606"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_843",
+    "as_of": "2026-02-21"
+   },
+   "result": [
+    "delivery_1607"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_24",
+     "scope": "scope_840",
+     "spend": 269.55,
+     "outcomes": 115,
+     "primary": 2.34,
+     "secondary": 6.35,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 0.0
+    },
+    {
+     "ad": "ad_24",
+     "scope": "scope_841",
+     "spend": 269.55,
+     "outcomes": 75,
+     "primary": 3.59,
+     "secondary": 5.56,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_842",
+     "spend": 269.55,
+     "outcomes": 90,
+     "primary": 3.0,
+     "secondary": 5.77,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_25",
+     "scope": "scope_843",
+     "spend": 269.55,
+     "outcomes": 105,
+     "primary": 2.57,
+     "secondary": 5.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 140.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 140.0
+   },
+   "result": [
+    {
+     "ad": "ad_25",
+     "scope": "scope_843",
+     "usd": 140
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_316",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "allocation_usd": 140
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_840"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.34,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 6.35,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_24",
+    "scope": {
+     "scope_id": "scope_841"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.59,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.56,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_25",
+    "scope": {
+     "scope_id": "scope_843"
+    },
+    "spend_usd": 269.55,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 2.57,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "failed_guide_delivery_rate",
+     "value": 5.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 8.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_316",
+    "detail": "Budget $140, objective cost_per_outcome, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+   },
+   {
+    "source_id": "campaign_05",
+    "detail": "Campaign brief postman.md"
+   },
+   {
+    "source_id": "scope_840",
+    "detail": "Eligible United States facebook_feed iOS placement; cap $0."
+   },
+   {
+    "source_id": "scope_841",
+    "detail": "Eligible United States facebook_feed web placement; cap $140."
+   },
+   {
+    "source_id": "scope_843",
+    "detail": "Eligible Canada facebook_feed web placement; cap $140."
+   },
+   {
+    "source_id": "delivery_1607",
+    "detail": "ad_25 ran in Canada on 2026-02-05: $269.55 spend, 28,070 impressions, 1349 clicks."
+   },
+   {
+    "source_id": "outcome-report_3373",
+    "detail": "United States ad_24: 115 qualifying outcomes reported 2026-02-08."
+   },
+   {
+    "source_id": "secondary-report_1673",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 20 of 315 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3375",
+    "detail": "United States ad_24: 75 qualifying outcomes reported 2026-02-08."
+   },
+   {
+    "source_id": "secondary-report_1674",
+    "detail": "United States ad_24 failed_guide_delivery_rate: 25 of 450 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3379",
+    "detail": "Canada ad_25: 105 qualifying outcomes reported 2026-02-08."
+   },
+   {
+    "source_id": "secondary-report_1676",
+    "detail": "Canada ad_25 failed_guide_delivery_rate: 25 of 500 over 3 days."
+   }
+  ],
+  "rationale": "Fund $140 to ad_25 in Canada ($2.57 per outcome, 5.0% failed guide delivery rate). ad_24 in United States ranks higher on the primary metric but has no spend room."
+ }
+}

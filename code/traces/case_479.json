@@ -1,0 +1,381 @@
+{
+ "case_id": "case_479",
+ "request": {
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "question": "Review the A/B report for retained Soundgear Clips orders. Can the team apply the proposed creative edit in California before the next flight? Count paid, fulfilled Soundgear Clips orders that customers keep through the return window.",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "budget_usd": "150",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_soundgear_clips_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_soundgear_clips_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_25"
+   },
+   "result": {
+    "found": true,
+    "file": "jbl"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_479"
+   },
+   "result": [
+    {
+     "scope_id": "scope_227",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 150.0
+    },
+    {
+     "scope_id": "scope_228",
+     "region": "Florida",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_227",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    "delivery_675",
+    "delivery_676"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_228",
+    "as_of": "2026-07-17"
+   },
+   "result": [
+    "delivery_677"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_117",
+     "scope": "scope_227",
+     "spend": 1109.88,
+     "outcomes": 108,
+     "primary": 10.28,
+     "secondary": 9.32,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    },
+    {
+     "ad": "ad_118",
+     "scope": "scope_228",
+     "spend": 943.38,
+     "outcomes": 234,
+     "primary": 4.03,
+     "secondary": 9.09,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_181",
+     "scope": "scope_227",
+     "spend": 1109.88,
+     "outcomes": 189,
+     "primary": 5.87,
+     "secondary": 8.74,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 150.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 150.0
+   },
+   "result": [
+    {
+     "ad": "ad_181",
+     "scope": "scope_227",
+     "usd": 150
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": [
+    "ab-test_479"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1794,
+    "output_tokens": 314,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_181",
+      "element": "primary copy",
+      "reference": "See how the clip sits around your ear before choosing a pair.\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_181"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_181 primary copy",
+       "ad_181 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and eligible soundgear clips return rate stays at or below 10% once both arms settle; otherwise keep the current version."
+     },
+     "rationale": "Fund $150 to ad_181 in California, achieving 189 qualifying outcomes at $5.87 each with an eligible soundgear clips return rate of 8.74%. This outperforms ad_117, which spent $1,109.88 for 108 qualifying outcomes at $10.28 each with a 9.32% return rate."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_479",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "allocation_usd": 150
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_117",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 108,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 10.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 9.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_181",
+    "scope": {
+     "scope_id": "scope_227"
+    },
+    "spend_usd": 1109.88,
+    "qualifying_outcomes": 189,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.87,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_soundgear_clips_return_rate",
+     "value": 8.74,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_181",
+    "element": "primary copy",
+    "reference": "See how the clip sits around your ear before choosing a pair.\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_181"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_479",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” The button reads “Shop now”"
+    ],
+    "held_fixed": [
+     "audience eligibility",
+     "platform",
+     "placement",
+     "delivery dates",
+     "media asset",
+     "offer",
+     "original body copy",
+     "CTA label",
+     "total arm spend"
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_117"
+      ],
+      "delivery_ids": [
+       "delivery_675"
+      ],
+      "spend_usd": 1109.88,
+      "qualifying_outcomes": 108,
+      "cost_per_outcome_usd": 10.28,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 9.32,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_181"
+      ],
+      "delivery_ids": [
+       "delivery_676"
+      ],
+      "spend_usd": 1109.88,
+      "qualifying_outcomes": 189,
+      "cost_per_outcome_usd": 5.87,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.74,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_117) spent $1,109.88 for 108 qualifying outcomes ($10.28 each); eligible_soundgear_clips_return_rate 9.32% meets the <= 10% limit. arm_02 (ad_181) spent $1,109.88 for 189 qualifying outcomes ($5.87 each); eligible_soundgear_clips_return_rate 8.74% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_181 primary copy",
+     "ad_181 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if the revised version lowers cost per qualifying outcome and eligible soundgear clips return rate stays at or below 10% once both arms settle; otherwise keep the current version."
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_479",
+    "detail": "Budget $150, objective cost_per_outcome, eligible_soundgear_clips_return_rate <= 10%, cutoff 2026-07-17."
+   },
+   {
+    "source_id": "campaign_25",
+    "detail": "Campaign brief jbl.md"
+   },
+   {
+    "source_id": "scope_227",
+    "detail": "Eligible California instagram_feed iOS placement; cap $150."
+   },
+   {
+    "source_id": "delivery_676",
+    "detail": "ad_181 ran in California on 2026-05-10: $1,109.88 spend, 71,878 impressions, 2895 clicks."
+   },
+   {
+    "source_id": "outcome-report_1406",
+    "detail": "California ad_117: 108 qualifying outcomes reported 2026-05-17."
+   },
+   {
+    "source_id": "secondary-report_770",
+    "detail": "California ad_117 eligible_soundgear_clips_return_rate: 44 of 472 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1408",
+    "detail": "California ad_181: 189 qualifying outcomes reported 2026-05-17."
+   },
+   {
+    "source_id": "secondary-report_771",
+    "detail": "California ad_181 eligible_soundgear_clips_return_rate: 54 of 618 over 7 days."
+   },
+   {
+    "source_id": "ab-test_479",
+    "detail": "Completed comparison reported 2026-05-19: ” The button reads “Shop now”."
+   },
+   {
+    "source_id": "ad_181",
+    "detail": "Creative for ad_181: media/jbl/soundgear-sisters-getaway-1148597707925628.mp4; CTA 'Shop now'."
+   }
+  ],
+  "rationale": "Fund $150 to ad_181 in California, achieving 189 qualifying outcomes at $5.87 each with an eligible soundgear clips return rate of 8.74%. This outperforms ad_117, which spent $1,109.88 for 108 qualifying outcomes at $10.28 each with a 9.32% return rate."
+ }
+}

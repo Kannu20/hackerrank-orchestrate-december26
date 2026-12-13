@@ -1,0 +1,335 @@
+{
+ "case_id": "case_261",
+ "request": {
+  "case_id": "case_261",
+  "campaign_id": "campaign_01",
+  "question": "The latest performance deck credits one creative for verified eligible kit requests. Which version should we fund, where, and how much? Account note: Use the available room in each approved market where the delivery-level results support it. Count each eligible wall-anchoring kit request once, after fulfillment confirms it.",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "budget_usd": "120",
+  "objective": "cost_per_outcome",
+  "success_event": "confirmed_eligible_kit_request",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "kit_eligibility_rejection_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "12"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_01"
+   },
+   "result": {
+    "found": true,
+    "file": "ikea"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_261"
+   },
+   "result": [
+    {
+     "scope_id": "scope_804",
+     "region": "New York City",
+     "eligible": 1,
+     "max_spend_usd": 60.0
+    },
+    {
+     "scope_id": "scope_805",
+     "region": "Chicago",
+     "eligible": 1,
+     "max_spend_usd": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_804",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    "delivery_1551",
+    "delivery_1552"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_805",
+    "as_of": "2026-01-28"
+   },
+   "result": [
+    "delivery_1553"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 3
+   },
+   "result": [
+    {
+     "ad": "ad_01",
+     "scope": "scope_804",
+     "spend": 328.35,
+     "outcomes": 75,
+     "primary": 4.38,
+     "secondary": 9.46,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_804",
+     "spend": 328.35,
+     "outcomes": 105,
+     "primary": 3.13,
+     "secondary": 9.38,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 60.0
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_805",
+     "spend": 348.9,
+     "outcomes": 60,
+     "primary": 5.81,
+     "secondary": 9.73,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 35.0
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 120.0
+   },
+   "result": [
+    {
+     "ad": "ad_05",
+     "scope": "scope_804",
+     "usd": 60
+    },
+    {
+     "ad": "ad_05",
+     "scope": "scope_805",
+     "usd": 35
+    },
+    {
+     "unallocated": 25.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 3
+   },
+   "result": []
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied",
+    "issue": null,
+    "input_tokens": 1586,
+    "output_tokens": 214,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_05",
+      "element": "image",
+      "reference": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+      "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+      "reason": "Only a controlled image test can credit a single visual element.",
+      "source_id": "ad_05"
+     },
+     "proposed_test": null,
+     "rationale": "Fund $60 to ad_05 in New York City ($3.13 per outcome, 9.38% kit eligibility rejection rate); $35 to ad_05 in Chicago ($5.81 per outcome, 9.73% kit eligibility rejection rate). $25 stays unallocated because no further eligible, limit-passing room exists."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_261",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "allocation_usd": 60
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "allocation_usd": 35
+   }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_01",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 75,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.38,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.46,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_804"
+    },
+    "spend_usd": 328.35,
+    "qualifying_outcomes": 105,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 3.13,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.38,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_05",
+    "scope": {
+     "scope_id": "scope_805"
+    },
+    "spend_usd": 348.9,
+    "qualifying_outcomes": 60,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 5.81,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "kit_eligibility_rejection_rate",
+     "value": 9.73,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 12.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_05",
+    "element": "image",
+    "reference": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+    "proposed_change": "Test one image change against the current still, keeping caption and offer unchanged.",
+    "reason": "Only a controlled image test can credit a single visual element.",
+    "source_id": "ad_05"
+   }
+  ],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_261",
+    "detail": "Budget $120, objective cost_per_outcome, kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28."
+   },
+   {
+    "source_id": "campaign_01",
+    "detail": "Campaign brief ikea.md"
+   },
+   {
+    "source_id": "scope_804",
+    "detail": "Eligible New York City google_display iOS placement; cap $60."
+   },
+   {
+    "source_id": "scope_805",
+    "detail": "Eligible Chicago google_display Android placement; cap $35."
+   },
+   {
+    "source_id": "ad-limit_235",
+    "detail": "ad_05 limit $60 effective 2026-01-27: Placement approval for this variant and segment."
+   },
+   {
+    "source_id": "delivery_1552",
+    "detail": "ad_05 ran in New York City on 2025-03-10: $328.35 spend, 38,315 impressions, 1529 clicks."
+   },
+   {
+    "source_id": "delivery_1553",
+    "detail": "ad_05 ran in Chicago on 2025-03-10: $348.90 spend, 48,112 impressions, 1405 clicks."
+   },
+   {
+    "source_id": "outcome-report_3262",
+    "detail": "New York City ad_01: 75 qualifying outcomes reported 2025-03-13."
+   },
+   {
+    "source_id": "secondary-report_1620",
+    "detail": "New York City ad_01 kit_eligibility_rejection_rate: 70 of 740 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3264",
+    "detail": "New York City ad_05: 105 qualifying outcomes reported 2025-03-13."
+   },
+   {
+    "source_id": "secondary-report_1621",
+    "detail": "New York City ad_05 kit_eligibility_rejection_rate: 45 of 480 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3266",
+    "detail": "Chicago ad_05: 60 qualifying outcomes reported 2025-03-13."
+   },
+   {
+    "source_id": "secondary-report_1622",
+    "detail": "Chicago ad_05 kit_eligibility_rejection_rate: 55 of 565 over 3 days."
+   },
+   {
+    "source_id": "ad_05",
+    "detail": "Creative for ad_05: media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $60 to ad_05 in New York City ($3.13 per outcome, 9.38% kit eligibility rejection rate); $35 to ad_05 in Chicago ($5.81 per outcome, 9.73% kit eligibility rejection rate). $25 stays unallocated because no further eligible, limit-passing room exists."
+ }
+}

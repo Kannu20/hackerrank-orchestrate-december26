@@ -1,0 +1,412 @@
+{
+ "case_id": "case_596",
+ "request": {
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "question": "Samsung has a strong Fold8 challenger result. Decide which version earns the next California booking and which part of the gain can be carried forward. Use the experiment delivery and household eligibility audit to specify any rerun. Count the first paid and fulfilled switcher order still kept after the return window, once per eligible household.",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "retained_eligible_fold8_switcher_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "eligible_fold8_return_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_09"
+   },
+   "result": {
+    "found": true,
+    "file": "samsung"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_596"
+   },
+   "result": [
+    {
+     "scope_id": "scope_162",
+     "region": "California",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_163",
+     "region": "Texas",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_164",
+     "region": "California",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_162",
+    "as_of": "2026-03-27"
+   },
+   "result": [
+    "delivery_577",
+    "delivery_578"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_163",
+    "as_of": "2026-03-27"
+   },
+   "result": [
+    "delivery_580"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_164",
+    "as_of": "2026-03-27"
+   },
+   "result": [
+    "delivery_579"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 4
+   },
+   "result": [
+    {
+     "ad": "ad_156",
+     "scope": "scope_162",
+     "spend": 349.44,
+     "outcomes": 40,
+     "primary": 8.74,
+     "secondary": 8.0,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_156",
+     "scope": "scope_164",
+     "spend": 233.04,
+     "outcomes": 128,
+     "primary": 1.82,
+     "secondary": 9.52,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_41",
+     "scope": "scope_162",
+     "spend": 582.48,
+     "outcomes": 80,
+     "primary": 7.28,
+     "secondary": 8.7,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_42",
+     "scope": "scope_163",
+     "spend": 495.12,
+     "outcomes": 208,
+     "primary": 2.38,
+     "secondary": 8.6,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_41",
+     "scope": "scope_162",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 4
+   },
+   "result": [
+    "ab-test_596"
+   ]
+  },
+  {
+   "tool": "llm_refine",
+   "args": {
+    "model": "gemini:gemini-3.5-flash-lite"
+   },
+   "result": {
+    "status": "applied_partial",
+    "issue": "rationale mentions unknown ads [] or internal machinery; kept deterministic rationale",
+    "input_tokens": 1818,
+    "output_tokens": 286,
+    "model": "gemini-3.5-flash-lite",
+    "llm_output": {
+     "creative": {
+      "ad_variant_id": "ad_41",
+      "element": "primary copy",
+      "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+      "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+      "reason": "The copy is the only creative element available to vary for this ad.",
+      "source_id": "ad_41"
+     },
+     "proposed_test": {
+      "arms": [
+       "current ad_41 primary copy",
+       "ad_41 with revised primary copy"
+      ],
+      "varied": [
+       "primary copy"
+      ],
+      "held_fixed": [
+       "California audience",
+       "placement",
+       "offer",
+       "CTA",
+       "spend per arm",
+       "delivery dates"
+      ],
+      "decision_rule": "Switch if cost_per_outcome is lower and eligible_fold8_return_rate <= 10%"
+     },
+     "rationale": "Ad_41 earns the California booking with a cost of $7.28 per outcome and an eligible_fold8_return_rate of 8.7%, which successfully meets the secondary limit of <= 10%. Alternative candidate ad_156 was rejected because the engine allocated the $160 budget specifically to ad_41. The gain carried forward is the proven ability to achieve compliant switcher acquisition under the California cap."
+    }
+   }
+  }
+ ],
+ "output": {
+  "case_id": "case_596",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_156",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 349.44,
+    "qualifying_outcomes": 40,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 8.74,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.0,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_41",
+    "scope": {
+     "scope_id": "scope_162"
+    },
+    "spend_usd": 582.48,
+    "qualifying_outcomes": 80,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 7.28,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "eligible_fold8_return_rate",
+     "value": 8.7,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [
+   {
+    "ad_variant_id": "ad_41",
+    "element": "primary copy",
+    "reference": "Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.",
+    "proposed_change": "Test a revised first line that states the qualifying action plainly.",
+    "reason": "The copy is the only creative element available to vary for this ad.",
+    "source_id": "ad_41"
+   }
+  ],
+  "comparisons_json": [
+   {
+    "status": "analyzed",
+    "comparison_id": "ab-test_596",
+    "arms": [
+     "arm_01",
+     "arm_02"
+    ],
+    "varied": [
+     "” before the original first sentence"
+    ],
+    "held_fixed": [
+     "Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates."
+    ],
+    "arm_results": [
+     {
+      "arm_id": "arm_01",
+      "ad_ids": [
+       "ad_41"
+      ],
+      "delivery_ids": [
+       "delivery_577"
+      ],
+      "spend_usd": 582.48,
+      "qualifying_outcomes": 80,
+      "cost_per_outcome_usd": 7.28,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.7,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     },
+     {
+      "arm_id": "arm_02",
+      "ad_ids": [
+       "ad_156"
+      ],
+      "delivery_ids": [
+       "delivery_578",
+       "delivery_579"
+      ],
+      "spend_usd": 582.48,
+      "qualifying_outcomes": 168,
+      "cost_per_outcome_usd": 3.47,
+      "outcome_status": "confirmed",
+      "secondary_value_pct": 8.55,
+      "secondary_status": "confirmed",
+      "meets_limit": true
+     }
+    ],
+    "finding": "arm_01 (ad_41) spent $582.48 for 80 qualifying outcomes ($7.28 each); eligible_fold8_return_rate 8.7% meets the <= 10% limit. arm_02 (ad_156) spent $582.48 for 168 qualifying outcomes ($3.47 each); eligible_fold8_return_rate 8.55% meets the <= 10% limit. Among arms that clear the limit, arm_02 is the better result."
+   },
+   {
+    "status": "proposed",
+    "comparison_id": null,
+    "arms": [
+     "current ad_41 primary copy",
+     "ad_41 with revised primary copy"
+    ],
+    "varied": [
+     "primary copy"
+    ],
+    "held_fixed": [
+     "California audience",
+     "placement",
+     "offer",
+     "CTA",
+     "spend per arm",
+     "delivery dates"
+    ],
+    "decision_rule": "Switch if cost_per_outcome is lower and eligible_fold8_return_rate <= 10%"
+   }
+  ],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_596",
+    "detail": "Budget $160, objective cost_per_outcome, eligible_fold8_return_rate <= 10%, cutoff 2026-03-27."
+   },
+   {
+    "source_id": "campaign_09",
+    "detail": "Campaign brief samsung.md"
+   },
+   {
+    "source_id": "scope_162",
+    "detail": "Eligible California facebook_feed iOS placement; cap $160."
+   },
+   {
+    "source_id": "delivery_577",
+    "detail": "ad_41 ran in California on 2026-03-06: $582.48 spend, 42,497 impressions, 1642 clicks."
+   },
+   {
+    "source_id": "outcome-report_1212",
+    "detail": "California ad_156: 40 qualifying outcomes reported 2026-03-14."
+   },
+   {
+    "source_id": "secondary-report_669",
+    "detail": "California ad_156 eligible_fold8_return_rate: 48 of 600 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1210",
+    "detail": "California ad_41: 80 qualifying outcomes reported 2026-03-14."
+   },
+   {
+    "source_id": "secondary-report_668",
+    "detail": "California ad_41 eligible_fold8_return_rate: 48 of 552 over 7 days."
+   },
+   {
+    "source_id": "outcome-report_1214",
+    "detail": "A/B arm arm_02 (ad_156): 128 qualifying outcomes."
+   },
+   {
+    "source_id": "secondary-report_670",
+    "detail": "A/B arm arm_02 (ad_156): 32 of 336 eligible_fold8_return_rate."
+   },
+   {
+    "source_id": "ab-test_596",
+    "detail": "Completed comparison reported 2026-03-27: ” before the original first sentence."
+   },
+   {
+    "source_id": "ad_41",
+    "detail": "Creative for ad_41: media/samsung/fold8-keep-group-chats-1127073049896464.mp4; CTA 'Learn More'."
+   }
+  ],
+  "rationale": "Fund $160 to ad_41 in California ($7.28 per outcome, 8.7% eligible fold8 return rate)."
+ }
+}

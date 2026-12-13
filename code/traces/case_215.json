@@ -1,0 +1,302 @@
+{
+ "case_id": "case_215",
+ "request": {
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "question": "Where would the next spend be backed by the most efficient qualified delivery for fulfilled first grocery orders? Explain which breakdown matters. Count one paid and fulfilled first grocery order per eligible customer.",
+  "as_of": "2026-07-04",
+  "decision_deadline": "2026-07-08",
+  "budget_usd": "160",
+  "objective": "cost_per_outcome",
+  "success_event": "fulfilled_eligible_first_grocery_order",
+  "outcome_value_usd": "",
+  "incentive_cost_usd": "",
+  "secondary_metric": "substitution_rate",
+  "secondary_operator": "<=",
+  "secondary_limit_pct": "10"
+ },
+ "steps": [
+  {
+   "tool": "get_brief",
+   "args": {
+    "campaign_id": "campaign_18"
+   },
+   "result": {
+    "found": true,
+    "file": "amazon"
+   }
+  },
+  {
+   "tool": "get_case_scopes",
+   "args": {
+    "case_id": "case_215"
+   },
+   "result": [
+    {
+     "scope_id": "scope_780",
+     "region": "Atlanta",
+     "eligible": 0,
+     "max_spend_usd": null
+    },
+    {
+     "scope_id": "scope_781",
+     "region": "Atlanta",
+     "eligible": 1,
+     "max_spend_usd": 160.0
+    },
+    {
+     "scope_id": "scope_782",
+     "region": "Chicago",
+     "eligible": 0,
+     "max_spend_usd": null
+    }
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_780",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    "delivery_1511",
+    "delivery_1512"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_781",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    "delivery_1513",
+    "delivery_1514"
+   ]
+  },
+  {
+   "tool": "get_deliveries",
+   "args": {
+    "scope_id": "scope_782",
+    "as_of": "2026-07-04"
+   },
+   "result": [
+    "delivery_1515",
+    "delivery_1516"
+   ]
+  },
+  {
+   "tool": "compute_metrics",
+   "args": {
+    "n_candidates": 6
+   },
+   "result": [
+    {
+     "ad": "ad_81",
+     "scope": "scope_780",
+     "spend": 479.75,
+     "outcomes": 95,
+     "primary": 5.05,
+     "secondary": 7.27,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_781",
+     "spend": 479.75,
+     "outcomes": 50,
+     "primary": 9.6,
+     "secondary": 7.32,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_81",
+     "scope": "scope_782",
+     "spend": 1279.4,
+     "outcomes": 110,
+     "primary": 11.63,
+     "secondary": 7.74,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_780",
+     "spend": 479.75,
+     "outcomes": 55,
+     "primary": 8.72,
+     "secondary": 7.94,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_781",
+     "spend": 479.75,
+     "outcomes": 115,
+     "primary": 4.17,
+     "secondary": 7.55,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": 160.0
+    },
+    {
+     "ad": "ad_82",
+     "scope": "scope_782",
+     "spend": 906.2,
+     "outcomes": 155,
+     "primary": 5.85,
+     "secondary": 7.75,
+     "meets": true,
+     "status": [
+      "confirmed",
+      "confirmed"
+     ],
+     "cap": null
+    }
+   ]
+  },
+  {
+   "tool": "allocate",
+   "args": {
+    "budget": 160.0
+   },
+   "result": [
+    {
+     "ad": "ad_82",
+     "scope": "scope_781",
+     "usd": 160
+    },
+    {
+     "unallocated": 0.0
+    }
+   ]
+  },
+  {
+   "tool": "get_ab_tests",
+   "args": {
+    "n_deliveries": 6
+   },
+   "result": []
+  }
+ ],
+ "output": {
+  "case_id": "case_215",
+  "allocations_json": [
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "allocation_usd": 160
+   }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "decision_metrics_json": [
+   {
+    "ad_variant_id": "ad_81",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 50,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 9.6,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.32,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   },
+   {
+    "ad_variant_id": "ad_82",
+    "scope": {
+     "scope_id": "scope_781"
+    },
+    "spend_usd": 479.75,
+    "qualifying_outcomes": 115,
+    "primary": {
+     "name": "cost_per_outcome",
+     "value": 4.17,
+     "unit": "USD",
+     "status": "confirmed"
+    },
+    "secondary": {
+     "name": "substitution_rate",
+     "value": 7.55,
+     "unit": "percent",
+     "status": "confirmed",
+     "operator": "<=",
+     "limit": 10.0,
+     "meets_limit": true
+    }
+   }
+  ],
+  "creative_recommendations_json": [],
+  "comparisons_json": [],
+  "evidence_refs_json": [
+   {
+    "source_id": "case_215",
+    "detail": "Budget $160, objective cost_per_outcome, substitution_rate <= 10%, cutoff 2026-07-04."
+   },
+   {
+    "source_id": "campaign_18",
+    "detail": "Campaign brief amazon.md"
+   },
+   {
+    "source_id": "scope_781",
+    "detail": "Eligible Atlanta facebook_feed web placement; cap $160."
+   },
+   {
+    "source_id": "delivery_1514",
+    "detail": "ad_82 ran in Atlanta on 2026-06-18: $479.75 spend, 41,321 impressions, 1170 clicks."
+   },
+   {
+    "source_id": "outcome-report_3182",
+    "detail": "Atlanta ad_81: 50 qualifying outcomes reported 2026-06-22."
+   },
+   {
+    "source_id": "secondary-report_1582",
+    "detail": "Atlanta ad_81 substitution_rate: 15 of 205 over 3 days."
+   },
+   {
+    "source_id": "outcome-report_3184",
+    "detail": "Atlanta ad_82: 115 qualifying outcomes reported 2026-06-22."
+   },
+   {
+    "source_id": "secondary-report_1583",
+    "detail": "Atlanta ad_82 substitution_rate: 20 of 265 over 3 days."
+   }
+  ],
+  "rationale": "Fund $160 to ad_82 in Atlanta ($4.17 per outcome, 7.55% substitution rate)."
+ }
+}
